@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<!-- Founder's Desk Hero (Full-Bleed Infinity Background) -->
+<section class="position-relative overflow-hidden d-flex align-items-start py-5" style="min-height:460px;background:#EEF3FF;border-bottom:1px solid rgba(17,26,56,.08);">
+  <img src="{% static 'img/infinity_desktop.png' %}" alt="VMD Glass Infinity Sculpture" class="position-absolute top-0 start-0 w-100 h-100 d-none d-lg-block" style="object-fit:cover;object-position:center bottom;z-index:0;" loading="eager">
+  <img src="{% static 'img/infinity_mobile.png' %}" alt="VMD Glass Infinity Sculpture" class="position-absolute bottom-0 start-0 w-100 d-lg-none" style="height:240px;object-fit:cover;object-position:center bottom;z-index:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 28%);mask-image:linear-gradient(to bottom,transparent 0%,black 28%);" loading="eager">
+  <div class="container position-relative py-lg-3 pb-5 pb-lg-3" style="z-index:1;">
+    <div class="col-lg-6">
+      <span class="vmd-eyebrow mb-3" style="background:rgba(49,88,237,.14);color:#3158ED;">Founder's Desk</span>
+      <h1 class="vmd-h1 mb-3" style="color:#111A38;">A Note from the Founder</h1>
+      <p class="lead mb-0 ps-3 border-start border-3 border-primary" style="color:#1E293B;font-weight:500;">
+        Building technology with purpose.<br>Creating value that lasts.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Founder's Message & Pillars -->
+<section class="vmd-section bg-white">
+  <div class="container">
+    <div class="row g-4 align-items-start mb-5">
+      <!-- Left Navigation Tabs (2-col on mobile, 1-col on desktop) -->
+      <div class="col-lg-3">
+        <style>@media(max-width:991.98px){.vmd-fd-tablist{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}</style>
+        <div class="d-grid gap-2 vmd-fd-tablist" role="tablist" aria-label="Founder's Desk Sections">
+          <button type="button" class="btn text-start fw-semibold py-2 px-3 rounded-3 vmd-fd-tab active" data-fd-tab="message" style="background:#111A38;color:#FFFFFF;">
+            <i class="bi bi-house-door me-2" aria-hidden="true"></i>My Message
+          </button>
+          <button type="button" class="btn btn-light text-start fw-semibold py-2 px-3 rounded-3 border vmd-fd-tab" data-fd-tab="vision">
+            <i class="bi bi-bullseye text-primary me-2" aria-hidden="true"></i>My Vision
+          </button>
+          <button type="button" class="btn btn-light text-start fw-semibold py-2 px-3 rounded-3 border vmd-fd-tab" data-fd-tab="philosophy">
+            <i class="bi bi-feather text-primary me-2" aria-hidden="true"></i>My Philosophy
+          </button>
+          <button type="button" class="btn btn-light text-start fw-semibold py-2 px-3 rounded-3 border vmd-fd-tab" data-fd-tab="approach">
+            <i class="bi bi-layers text-primary me-2" aria-hidden="true"></i>Our Approach
+          </button>
+          <button type="button" class="btn btn-light text-start fw-semibold py-2 px-3 rounded-3 border vmd-fd-tab" data-fd-tab="commitment">
+            <i class="bi bi-shield-check text-primary me-2" aria-hidden="true"></i>My Commitment
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Content -->
+      <div class="col-lg-5">
+        <div data-fd-panel="message">
+          <h2 class="h3 fw-bold mb-3" style="color:#111A38;">My Message</h2>
+          <p class="fw-semibold mb-3">Hello, I'm <strong>Divy Mohan Singh</strong>, Founder &amp; CEO of VMD Online.</p>
+          <p class="vmd-muted mb-3">I believe technology should do more than make a business look modern. It should make businesses work smarter, operate better, connect with their customers and prepare for what comes next. That belief is at the heart of VMD Online.</p>
+          <p class="vmd-muted mb-4">I started building VMD around a simple idea: businesses deserve technology that is thoughtfully designed, strategically developed and genuinely useful. Not just another website or software solution, but digital systems that solve real problems and create meaningful opportunities.</p>
+        </div>
+        <div data-fd-panel="vision" hidden>
+          <h2 class="h3 fw-bold mb-3" style="color:#111A38;">My Vision</h2>
+          <p class="vmd-muted mb-3">My vision is to build VMD into a technology partner that businesses can rely on as they grow.</p>
+          <p class="vmd-muted mb-3">I want to bring together strategy, creativity, engineering and innovation under one ecosystem, helping organizations turn ideas into practical digital solutions.</p>
+          <p class="vmd-muted mb-4">For me, success is not simply about delivering a project. It is about creating something that continues to deliver value long after the project is complete.</p>
+        </div>
+        <div data-fd-panel="philosophy" hidden>
+          <h2 class="h3 fw-bold mb-3" style="color:#111A38;">My Philosophy</h2>
+          <p class="vmd-muted mb-3">I believe good technology begins with understanding. Before thinking about designs, platforms or lines of code, we must understand the business, its people, its challenges and its ambitions.</p>
+          <p class="vmd-muted mb-4">I value thoughtful execution over unnecessary complexity, long-term value over short-term impressions, and meaningful relationships over one-time transactions.</p>
+        </div>
+        <div data-fd-panel="approach" hidden>
+          <h2 class="h3 fw-bold mb-3" style="color:#111A38;">Our Approach</h2>
+          <ul class="d-grid gap-2 vmd-muted ps-3 mb-4">
+            <li><strong>Understand First:</strong> Every business has a different story. We begin by understanding its objectives and challenges.</li>
+            <li><strong>Build with Purpose:</strong> Every design, feature and technology decision should have a clear reason behind it.</li>
+            <li><strong>Think Beyond Delivery:</strong> We consider scalability, performance, usability and the future needs of the business.</li>
+          </ul>
+        </div>
+        <div data-fd-panel="commitment" hidden>
+          <h2 class="h3 fw-bold mb-3" style="color:#111A38;">My Commitment</h2>
+          <p class="vmd-muted mb-3">I want every client working with VMD to feel that they have more than a service provider. They have a technology partner who listens, thinks, communicates and takes responsibility for the work entrusted to us.</p>
+          <p class="vmd-muted mb-4">We are continuously learning, evolving and building. And I believe the most meaningful work is still ahead of us.</p>
+        </div>
+
+        <div class="pt-3 border-top">
+          <img src="{% static 'img/sign-divy.png' %}" alt="Divy Mohan Singh Signature" height="44" style="height:44px;width:auto;display:block;margin-bottom:6px;" loading="lazy">
+          <strong class="d-block" style="color:#111A38;">Divy Mohan Singh</strong>
+          <span class="small text-muted">Founder &amp; CEO | VMD Online</span>
+        </div>
+      </div>
+
+      <!-- Right Quote Card -->
+      <div class="col-lg-4">
+        <div class="p-4 rounded-4 border" style="background:linear-gradient(155deg,#F5F7FF 0%,#EEF3FF 100%);">
+          <i class="bi bi-quote fs-1 text-primary opacity-50 d-block mb-2" aria-hidden="true"></i>
+          <p class="fst-italic mb-3" style="color:#111A38;line-height:1.7;">
+            "For me, success is not simply about delivering a project. It is about creating something that continues to deliver value long after the project is complete."
+          </p>
+          <p class="small fw-semibold text-primary mb-0">Let's build something that moves your business forward.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Pillar Strip -->
+    <div class="text-center mb-4 pt-4 border-top">
+      <span class="vmd-mono small text-uppercase text-primary fw-semibold d-block mb-1">At the Core of VMD</span>
+      <h2 class="h4 fw-bold mb-0">My Vision, Philosophy &amp; Approach</h2>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3"><div class="p-4 rounded-4 border bg-light h-100"><div class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-bullseye text-primary fs-4"></i><h3 class="h6 fw-bold mb-0">My Vision</h3></div><p class="small text-muted mb-0">To build VMD into a technology partner that businesses can rely on as they grow.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="p-4 rounded-4 border bg-light h-100"><div class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-feather text-primary fs-4"></i><h3 class="h6 fw-bold mb-0">My Philosophy</h3></div><p class="small text-muted mb-0">Good technology begins with understanding, not just with code or design.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="p-4 rounded-4 border bg-light h-100"><div class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-layers text-primary fs-4"></i><h3 class="h6 fw-bold mb-0">Our Approach</h3></div><p class="small text-muted mb-0">Understand first, build with purpose and think beyond delivery.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="p-4 rounded-4 border bg-light h-100"><div class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-shield-check text-primary fs-4"></i><h3 class="h6 fw-bold mb-0">My Commitment</h3></div><p class="small text-muted mb-0">To be a responsible, reliable and long-term technology partner for every client.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-fd-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-fd-tab');
+      document.querySelectorAll('[data-fd-tab]').forEach((b) => {
+        b.style.background = ''; b.style.color = ''; b.classList.add('btn-light', 'border');
+      });
+      btn.classList.remove('btn-light', 'border');
+      btn.style.background = '#111A38'; btn.style.color = '#FFFFFF';
+      document.querySelectorAll('[data-fd-panel]').forEach((p) => {
+        p.hidden = p.getAttribute('data-fd-panel') !== target;
+      });
+    });
+  });
+</script>
+{% endblock %}

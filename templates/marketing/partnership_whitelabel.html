@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">Agency Partnership Program &bull; Strict Mutual NDA</span>
+    <h1 class="vmd-h1 text-white mb-3">Confidential White-Label Engineering Capacity for UAE &amp; USA Digital Agencies.</h1>
+    <p class="vmd-hero-lead mb-4">
+      Protect your client relationships while expanding delivery margins. VMD plugs senior Python/Django, UI/UX, and conversion website engineering directly behind your agency brand — zero end-client contact, 24–48h scoping, and full IP handover.
+    </p>
+    <div class="d-flex flex-wrap gap-3">
+      <button type="button" class="vmd-btn vmd-btn-warm" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="AGENCY_PARTNER" data-vmd-service="white_label">
+        Request Agency NDA &amp; Rate Card
+      </button>
+      <a href="{% url 'dedicated_teams' %}" class="vmd-btn vmd-btn-outline-dark">Explore Dedicated Pods</a>
+    </div>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="vmd-card">
+          <div class="vmd-icon-box"><i class="bi bi-incognito" aria-hidden="true"></i></div>
+          <h2 class="h5 mb-2">100% Invisible Delivery</h2>
+          <p class="small vmd-muted mb-0">Neutral staging URLs, agency-branded Git commits, and zero direct communication with your end clients unless invited as your technical lead.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="vmd-card">
+          <div class="vmd-icon-box"><i class="bi bi-stopwatch" aria-hidden="true"></i></div>
+          <h2 class="h5 mb-2">24–48h Technical Scoping</h2>
+          <p class="small vmd-muted mb-0">Send us a client brief or Figma link and receive clear effort estimates, risks, and milestone schedules ready to mark up for your proposal.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="vmd-card">
+          <div class="vmd-icon-box"><i class="bi bi-clock-history" aria-hidden="true"></i></div>
+          <h2 class="h5 mb-2">UAE &amp; US Overlap</h2>
+          <p class="small vmd-muted mb-0">Full working overlap with Dubai/Abu Dhabi (+1.5h) and dedicated US East/Central morning standup windows.</p>
+        </div>
+      </div>
+    </div>
+
+    {% if wl_tiers %}
+      <h2 class="vmd-h2 mb-4">White-Label &amp; Dedicated Pod Tiers</h2>
+      <div class="row g-4">
+        {% for tier in wl_tiers %}
+          <div class="col-lg-6">{% include "partials/_pricing_card.html" with tier=tier %}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

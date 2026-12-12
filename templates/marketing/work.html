@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">Verified Portfolio &amp; Architecture</span>
+    <h1 class="vmd-h1 text-white mb-3">Open Work Gallery — Live Sites, Anonymized Deliveries &amp; Blueprints.</h1>
+    <p class="vmd-hero-lead mb-0">
+      No gated PDF walls or fake client logos. Filter our verified live client websites, confidential anonymized contract builds, and clearly labeled Engineering Blueprints.
+    </p>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <div class="vmd-tab-group" role="group" aria-label="Filter portfolio records">
+        <button type="button" class="vmd-tab-btn is-active" data-work-filter="ALL">All Work</button>
+        <button type="button" class="vmd-tab-btn" data-work-filter="VERIFIED_LIVE">Verified Live Sites</button>
+        <button type="button" class="vmd-tab-btn" data-work-filter="ANONYMIZED_CASE">Anonymized Case Studies</button>
+        <button type="button" class="vmd-tab-btn" data-work-filter="ENGINEERING_BLUEPRINT">Engineering Blueprints (Demo)</button>
+      </div>
+      <span class="small vmd-muted">Showing <strong data-work-count>{{ projects|length }}</strong> records</span>
+    </div>
+
+    <div class="row g-4">
+      {% for project in projects %}
+        <div class="col-md-6 col-lg-4">{% include "partials/_project_card.html" with project=project %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

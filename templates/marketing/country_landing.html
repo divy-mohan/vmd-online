@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">{{ country_cfg.eyebrow }}</span>
+    <h1 class="vmd-h1 text-white mb-3">{{ country_cfg.headline }}</h1>
+    <p class="vmd-hero-lead mb-4">{{ country_cfg.subheadline }}</p>
+    <div class="d-flex flex-wrap gap-3 mb-4">
+      <button type="button" class="vmd-btn vmd-btn-warm" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-country="{{ country_cfg.iso }}" data-vmd-track="{{ country_cfg.buyer_track }}">
+        Book {{ country_cfg.name }} Consultation
+      </button>
+      <a href="{% url 'pricing' %}?country={{ country_cfg.iso }}" class="vmd-btn vmd-btn-outline-dark">
+        View {{ country_cfg.currency }} Pricing
+      </a>
+    </div>
+    <p class="small mb-0" style="color: #5EEAD4;">
+      <i class="bi bi-info-circle me-1" aria-hidden="true"></i> {{ country_cfg.honest_note }}
+    </p>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <div class="row g-4 mb-5">
+      <div class="col-lg-5">
+        <div class="vmd-card">
+          <h2 class="h4 mb-3">Who We Partner With in {{ country_cfg.name }}</h2>
+          <ul class="list-unstyled d-grid gap-2 small mb-0">
+            {% for target in country_cfg.targets %}
+              <li class="d-flex gap-2">
+                <i class="bi bi-check-circle-fill mt-1" style="color: var(--vmd-accent);" aria-hidden="true"></i>
+                <span>{{ target }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          {% for title, desc in country_cfg.offers %}
+            <div class="col-md-6">
+              <div class="vmd-card">
+                <h3 class="h6 mb-2">{{ title }}</h3>
+                <p class="small vmd-muted mb-0">{{ desc }}</p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {% if country_tiers %}
+      <h2 class="vmd-h2 mb-4">{{ country_cfg.name }} Packages ({{ country_cfg.currency }})</h2>
+      <div class="row g-4">
+        {% for tier in country_tiers %}
+          <div class="col-lg-4">{% include "partials/_pricing_card.html" with tier=tier %}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

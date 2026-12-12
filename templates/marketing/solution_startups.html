@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">Startup &amp; SaaS MVP Engineering</span>
+    <h1 class="vmd-h1 text-white mb-3">Ship Production Python/Django SaaS MVPs &amp; Mobile Backends — With 100% IP Ownership.</h1>
+    <p class="vmd-hero-lead mb-4">
+      Move past brittle no-code prototypes. VMD engineers multi-tenant PostgreSQL architectures, role-based access control, Stripe/Razorpay webhooks, and clean REST APIs ready for real paying users.
+    </p>
+    <button type="button" class="vmd-btn vmd-btn-warm" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="STARTUP_FOUNDER" data-vmd-service="technology">
+      Scope Your SaaS MVP
+    </button>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    {% if software_tiers %}
+      <h2 class="vmd-h2 mb-4">Startup &amp; Custom Software Packages</h2>
+      <div class="row g-4 mb-5">
+        {% for tier in software_tiers %}
+          <div class="col-lg-4">{% include "partials/_pricing_card.html" with tier=tier %}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if startup_projects %}
+      <h2 class="vmd-h2 mb-4">Relevant Engineering Builds &amp; Blueprints</h2>
+      <div class="row g-4">
+        {% for project in startup_projects %}
+          <div class="col-md-4">{% include "partials/_project_card.html" with project=project %}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

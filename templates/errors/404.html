@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-section">
+  <div class="container py-5 text-center" style="max-width: 680px;">
+    <span class="vmd-eyebrow mb-3">HTTP 404</span>
+    <h1 class="vmd-h1 mb-3">Page Not Found</h1>
+    <p class="vmd-muted mb-4">The link you followed may have moved or does not exist. Explore our service divisions, regional pricing, or book a strategy consultation below.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <a href="{% url 'home' %}" class="vmd-btn vmd-btn-primary">Back to Home</a>
+      <a href="{% url 'services_overview' %}" class="vmd-btn vmd-btn-outline-light">View 6 Divisions</a>
+      <a href="{% url 'contact' %}" class="vmd-btn vmd-btn-outline-light">Contact VMD</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

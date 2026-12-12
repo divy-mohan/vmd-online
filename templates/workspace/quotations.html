@@ -1,0 +1,37 @@
+{% extends "workspace/base_workspace.html" %}
+{% block workspace_content %}
+<h1 class="h3 mb-4">Multi-Currency Quotations (VMDO/QUO)</h1>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="vmd-card">
+      <div class="table-responsive">
+        <table class="table table-sm small mb-0">
+          <thead><tr><th>Quote #</th><th>Title</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for q in quotations %}
+              <tr>
+                <td class="vmd-mono fw-semibold">{{ q.quote_number }}</td>
+                <td>{{ q.title }}<br><span class="text-muted">{{ q.lead.contact_name }}</span></td>
+                <td>{{ q.currency_code }} {{ q.total_amount }}</td>
+                <td><span class="badge text-bg-secondary">{{ q.get_status_display }}</span></td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="text-muted">No quotations generated yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="vmd-card">
+      <h2 class="h5 mb-3">Generate New Quotation</h2>
+      <form method="post" class="d-grid gap-2 small">
+        {% csrf_token %}
+        {{ quote_form.as_p }}
+        <button type="submit" class="vmd-btn vmd-btn-primary btn-sm">Generate Quotation</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

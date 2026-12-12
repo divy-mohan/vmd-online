@@ -1,0 +1,53 @@
+<div class="row g-4">
+  {% for tier in tiers %}
+  <div class="col-md-6 col-lg-4">
+    <article class="vmd-card vmd-price-card {% if tier.is_popular %}is-popular{% endif %}">
+      <div>
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+          <span class="vmd-stack-tag">{{ tier.get_category_display }}</span>
+          {% if tier.is_popular %}
+            <span class="badge rounded-pill text-bg-primary px-2 py-1">Most Popular</span>
+          {% endif %}
+        </div>
+        <h3 class="h5 mb-2">{{ tier.tier_name }}</h3>
+        <p class="small text-muted mb-3">{{ tier.subtitle }}</p>
+        <div class="mb-1 vmd-price-amount">{{ tier.price_display }}</div>
+        <p class="small vmd-mono text-muted mb-4">{{ tier.billing_cycle }}</p>
+
+        <ul class="vmd-check-list mb-4">
+          {% for feat in tier.features %}
+          <li>
+            <i class="bi bi-check2-circle" aria-hidden="true"></i>
+            <span>{{ feat }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="pt-3 border-top">
+        {% if consultation_form %}
+        <button
+          type="button"
+          class="vmd-btn {% if tier.is_popular %}vmd-btn-primary{% else %}vmd-btn-outline-dark{% endif %} w-100"
+          data-bs-toggle="modal"
+          data-bs-target="#vmdConsultModal"
+          data-vmd-country="{{ tier.country_iso }}"
+          data-vmd-note="{{ tier.tier_name }} ({{ tier.price_display }})"
+        >
+          Request Proposal
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+        {% else %}
+        <a href="{% url 'book_consultation' %}?region={{ tier.country_iso|lower }}" class="vmd-btn vmd-btn-primary w-100">
+          Request Proposal
+        </a>
+        {% endif %}
+      </div>
+    </article>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="alert alert-light border">Pricing configurations for this tier are available upon technical discovery.</div>
+  </div>
+  {% endfor %}
+</div>

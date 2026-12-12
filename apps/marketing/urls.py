@@ -1,0 +1,50 @@
+from django.urls import path
+from django.views.generic.base import RedirectView
+from . import views
+
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("about/", views.about, name="about"),
+    path("founders-desk/", views.founders_desk_view, name="founders_desk"),
+    path("services/", views.services_overview, name="services_overview"),
+    # Clean 301 redirects for legacy /services/* routes must precede <slug:slug>/
+    path("services/web_design/", RedirectView.as_view(url="/services/digital/", permanent=True)),
+    path("services/graphic_design/", RedirectView.as_view(url="/services/creative/", permanent=True)),
+    path("services/seo_services/", RedirectView.as_view(url="/services/growth/", permanent=True)),
+    path("services/text_to_audio/", RedirectView.as_view(url="/services/creative/", permanent=True)),
+    path("services/audio_editing/", RedirectView.as_view(url="/services/creative/", permanent=True)),
+    path("services/video_editing/", RedirectView.as_view(url="/services/creative/", permanent=True)),
+    path("services/<slug:slug>/", views.division_detail, name="division_detail"),
+    path("partnerships/white-label/", views.partnership_whitelabel, name="partnership_whitelabel"),
+    path("dedicated-teams/", views.dedicated_teams, name="dedicated_teams"),
+    path("solutions/startups/", views.solution_startups, name="solution_startups"),
+    path("solutions/sme/", views.solution_sme, name="solution_sme"),
+    path("industries/", views.industries, name="industries"),
+    path("uae/", views.country_landing, {"country_key": "uae"}, name="country_uae"),
+    path("usa/", views.country_landing, {"country_key": "usa"}, name="country_usa"),
+    path("india/", views.country_landing, {"country_key": "india"}, name="country_india"),
+    path("work/", views.work_list, name="work_list"),
+    path("case-studies/", views.work_list, name="case_studies"),
+    path("work/<slug:slug>/", views.case_study_detail, name="case_study_detail"),
+    path("case-studies/<slug:slug>/", views.case_study_detail, name="case_study_detail_alt"),
+    path("pricing/", views.pricing, name="pricing"),
+    path("insights/", views.insights_list, name="insights_list"),
+    path("insights/<slug:slug>/", views.insight_detail, name="insight_detail"),
+    path("contact/", views.contact_view, name="contact"),
+    path("book-consultation/", views.book_consultation, name="book_consultation"),
+    path("api/v1/consultation/", views.consultation_submit_api, name="consultation_submit_api"),
+    path("api/v1/careers/check-duplicate/", views.career_check_duplicate_api, name="career_check_duplicate_api"),
+    path("careers/", views.careers_view, name="careers"),
+    path("careers/<slug:slug>/", views.job_detail_view, name="job_detail"),
+    path("thank-you/", views.thank_you_view, name="thank_you"),
+    path("privacy/", views.legal_view, {"doc_type": "privacy"}, name="privacy"),
+    path("terms/", views.legal_view, {"doc_type": "terms"}, name="terms"),
+    path("refund/", views.legal_view, {"doc_type": "refund"}, name="refund"),
+
+    # Clean 301 preservation redirects from legacy vmdonline / vedmata_web_designing URLs
+    path("about_us", RedirectView.as_view(pattern_name="about", permanent=True)),
+    path("about_us/", RedirectView.as_view(pattern_name="about", permanent=True)),
+    path("contact", RedirectView.as_view(pattern_name="contact", permanent=True)),
+    path("careers", RedirectView.as_view(pattern_name="careers", permanent=True)),
+    path("thank_you/", RedirectView.as_view(pattern_name="thank_you", permanent=True)),
+]

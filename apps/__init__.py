@@ -1,0 +1,1 @@
+"""VMD modular monolith applications."""

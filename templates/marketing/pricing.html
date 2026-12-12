@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">Transparent Regional Pricing</span>
+    <h1 class="vmd-h1 text-white mb-3">Clear Investment Bands Across UAE (AED), USA (USD) &amp; India (INR).</h1>
+    <p class="vmd-hero-lead mb-0">
+      Every engagement includes formal scope documentation, milestone-based payments (typically 50/50 or 30/40/30), 3 structured revision rounds, and 100% IP transfer upon clearance.
+    </p>
+  </div>
+</section>
+
+<section class="vmd-section" data-pricing-switcher>
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-5">
+      <div class="vmd-tab-group" role="tablist" aria-label="Select regional pricing currency">
+        <button type="button" class="vmd-tab-btn {% if active_country == 'AE' %}is-active{% endif %}" role="tab" aria-selected="{% if active_country == 'AE' %}true{% else %}false{% endif %}" data-pricing-tab="AE">UAE (AED)</button>
+        <button type="button" class="vmd-tab-btn {% if active_country == 'US' %}is-active{% endif %}" role="tab" aria-selected="{% if active_country == 'US' %}true{% else %}false{% endif %}" data-pricing-tab="US">USA (USD)</button>
+        <button type="button" class="vmd-tab-btn {% if active_country == 'IN' %}is-active{% endif %}" role="tab" aria-selected="{% if active_country == 'IN' %}true{% else %}false{% endif %}" data-pricing-tab="IN">India (INR)</button>
+      </div>
+      <span class="small vmd-muted">Need custom enterprise or multi-pod scope? <a href="{% url 'book_consultation' %}">Request custom proposal</a>.</span>
+    </div>
+
+    {% for iso, tiers in tiers_by_country.items %}
+      <div class="row g-4" data-pricing-panel="{{ iso }}" {% if iso != active_country %}hidden{% endif %}>
+        {% for tier in tiers %}
+          <div class="col-md-6 col-lg-3">
+            {% include "partials/_pricing_card.html" with tier=tier %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

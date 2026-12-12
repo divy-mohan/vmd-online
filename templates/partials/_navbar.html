@@ -1,0 +1,182 @@
+{% load static %}
+<style>
+  body{padding-top:72px}
+  .vmd-navbar{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:1030!important;background:rgba(11,18,40,.92)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)!important}
+  .vmd-navbar .vmd-brand-link .text-dark,.vmd-navbar .vmd-brand-link strong,.vmd-navbar .vmd-brand-link span{color:#F5F7FF!important}
+  .vmd-navbar .vmd-nav-link{color:#CBD5E1!important;transition:color .2s ease}
+  .vmd-navbar .vmd-nav-link:hover,.vmd-navbar .vmd-nav-link.is-active{color:#FFFFFF!important}
+  .vmd-navbar .vmd-trust-pill,.vmd-navbar .badge{background:rgba(49,88,237,.18)!important;color:#93C5FD!important;border:1px solid rgba(147,197,253,.28)!important}
+  .vmd-navbar .vmd-region-switcher{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.12)!important}
+  .vmd-navbar .vmd-region-switcher a{color:#CBD5E1!important}
+  .vmd-navbar .vmd-region-switcher a:hover{color:#FFFFFF!important}
+  .vmd-navbar .vmd-btn-amber,.vmd-navbar .btn-warning{background:#3158ED!important;border-color:#3158ED!important;color:#FFFFFF!important;border-radius:999px!important;box-shadow:0 6px 20px rgba(49,88,237,.35)}
+  .vmd-navbar .vmd-btn-amber:hover,.vmd-navbar .btn-warning:hover{background:#2546C7!important}
+  .vmd-navbar .vmd-mobile-toggle,.vmd-navbar .navbar-toggler,.vmd-navbar button[data-vmd-drawer-open]{flex-shrink:0;border-color:rgba(255,255,255,.25)!important;color:#F5F7FF!important;background:rgba(255,255,255,.08)!important}
+  .vmd-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+</style>
+<header class="vmd-navbar" data-vmd-navbar>
+  <div class="container">
+    <div class="vmd-nav-inner">
+      <a href="{% url 'home' %}" class="vmd-brand-link" aria-label="VMD Home">
+        <img src="{% static 'img/vmd-logo.png' %}" alt="VMD Digital Agency" height="44" style="height:44px!important;max-height:none!important;width:auto!important;filter:brightness(0) invert(1);" loading="eager">
+        <span class="vmd-brand-badge d-none d-xl-inline-block">Built by IITians</span>
+      </a>
+
+      <!-- Desktop Primary Navigation -->
+      <nav aria-label="Primary Navigation" class="d-none d-lg-block">
+        <ul class="vmd-nav-menu">
+          <li class="vmd-nav-item-dd">
+            <a href="{% url 'services_overview' %}" class="vmd-nav-link {% if '/services' in request.path %}is-active{% endif %}">
+              Services <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+            </a>
+            <div class="vmd-dropdown-panel">
+              <a href="{% url 'services_overview' %}" class="vmd-dropdown-link">
+                <i class="bi bi-grid-1x2 text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">All 6 Service Divisions</strong><span class="vmd-dropdown-sub">Strategy to Managed Services</span></span>
+              </a>
+              <a href="{% url 'division_detail' 'strategy' %}" class="vmd-dropdown-link">
+                <i class="bi bi-compass text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">VMD Strategy</strong><span class="vmd-dropdown-sub">Audits, Architecture &amp; Discovery</span></span>
+              </a>
+              <a href="{% url 'division_detail' 'creative' %}" class="vmd-dropdown-link">
+                <i class="bi bi-palette2 text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">VMD Creative</strong><span class="vmd-dropdown-sub">Brand Identity &amp; UI/UX Systems</span></span>
+              </a>
+              <a href="{% url 'division_detail' 'digital' %}" class="vmd-dropdown-link">
+                <i class="bi bi-globe2 text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">VMD Digital</strong><span class="vmd-dropdown-sub">Websites, Landings &amp; Storefronts</span></span>
+              </a>
+              <a href="{% url 'division_detail' 'technology' %}" class="vmd-dropdown-link">
+                <i class="bi bi-cpu text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">VMD Technology</strong><span class="vmd-dropdown-sub">Django SaaS, CRM, ERP &amp; EduCore OS</span></span>
+              </a>
+              <a href="{% url 'division_detail' 'growth' %}" class="vmd-dropdown-link">
+                <i class="bi bi-graph-up-arrow text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">VMD Growth</strong><span class="vmd-dropdown-sub">Technical SEO &amp; Conversion CRO</span></span>
+              </a>
+              <a href="{% url 'division_detail' 'managed-services' %}" class="vmd-dropdown-link">
+                <i class="bi bi-shield-check text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">VMD Managed Services</strong><span class="vmd-dropdown-sub">Cloud Hosting, Backups &amp; SLA</span></span>
+              </a>
+            </div>
+          </li>
+
+          <li class="vmd-nav-item-dd">
+            <a href="{% url 'partnership_whitelabel' %}" class="vmd-nav-link {% if '/partnerships' in request.path or '/dedicated-teams' in request.path %}is-active{% endif %}">
+              Partnerships <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+            </a>
+            <div class="vmd-dropdown-panel">
+              <a href="{% url 'partnership_whitelabel' %}" class="vmd-dropdown-link">
+                <i class="bi bi-briefcase text-warning mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">White-Label Agency Pod</strong><span class="vmd-dropdown-sub">NDA capacity for UAE &amp; US agencies</span></span>
+              </a>
+              <a href="{% url 'dedicated_teams' %}" class="vmd-dropdown-link">
+                <i class="bi bi-people text-warning mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">Dedicated Virtual Teams</strong><span class="vmd-dropdown-sub">Senior Django engineers &amp; UI designers</span></span>
+              </a>
+            </div>
+          </li>
+
+          <li class="vmd-nav-item-dd">
+            <a href="{% url 'solution_startups' %}" class="vmd-nav-link {% if '/solutions' in request.path or '/industries' in request.path %}is-active{% endif %}">
+              Solutions <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+            </a>
+            <div class="vmd-dropdown-panel">
+              <a href="{% url 'solution_startups' %}" class="vmd-dropdown-link">
+                <i class="bi bi-rocket-takeoff text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">For Startups</strong><span class="vmd-dropdown-sub">Production SaaS MVPs &amp; APIs</span></span>
+              </a>
+              <a href="{% url 'solution_sme' %}" class="vmd-dropdown-link">
+                <i class="bi bi-building text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">For SMEs &amp; Businesses</strong><span class="vmd-dropdown-sub">Websites, CRM &amp; workflow ERPs</span></span>
+              </a>
+              <a href="{% url 'industries' %}" class="vmd-dropdown-link">
+                <i class="bi bi-hospital text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">Industries &amp; EduCore OS</strong><span class="vmd-dropdown-sub">Schools, Clinics, Real Estate &amp; Travel</span></span>
+              </a>
+            </div>
+          </li>
+
+          <li><a href="{% url 'work_list' %}" class="vmd-nav-link {% if '/work' in request.path or '/case-studies' in request.path %}is-active{% endif %}">Work</a></li>
+          <li><a href="{% url 'pricing' %}" class="vmd-nav-link {% if '/pricing' in request.path %}is-active{% endif %}">Pricing</a></li>
+          <li><a href="{% url 'about' %}" class="vmd-nav-link {% if '/about' in request.path %}is-active{% endif %}">About</a></li>
+          <li><a href="{% url 'contact' %}" class="vmd-nav-link {% if '/contact' in request.path %}is-active{% endif %}">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Desktop Right Controls -->
+      <div class="d-none d-lg-flex align-items-center gap-2">
+        <div class="vmd-region-strip" aria-label="Regional market pages">
+          <a href="{% url 'country_uae' %}" class="vmd-region-pill {% if request.path == '/uae/' %}is-active{% endif %}">UAE</a>
+          <a href="{% url 'country_usa' %}" class="vmd-region-pill {% if request.path == '/usa/' %}is-active{% endif %}">USA</a>
+          <a href="{% url 'country_india' %}" class="vmd-region-pill {% if request.path == '/india/' %}is-active{% endif %}">India</a>
+        </div>
+        <button type="button" class="vmd-btn vmd-btn-warm py-2 px-3" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">
+          Book Strategy Call
+        </button>
+      </div>
+
+      <!-- Mobile Menu Trigger -->
+      <button type="button" class="btn btn-outline-dark d-lg-none px-3 py-2" style="min-height: 46px;" data-vmd-drawer-open aria-expanded="false" aria-controls="vmdMobileDrawer" aria-label="Open navigation menu">
+        <i class="bi bi-list fs-4" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Off-Canvas Drawer -->
+<div class="vmd-drawer-backdrop" data-vmd-drawer-backdrop></div>
+<aside id="vmdMobileDrawer" class="vmd-mobile-drawer" data-vmd-drawer aria-hidden="true" aria-label="Mobile navigation" style="background:linear-gradient(165deg,#0B1228 0%,#111A38 100%);color:#F5F7FF;transition:transform .38s cubic-bezier(.16,1,.3,1);">
+  <style>
+    #vmdMobileDrawer .vmd-drawer-grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 8px}
+    #vmdMobileDrawer .vmd-drawer-tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:13px 14px;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);color:#FFFFFF!important;text-decoration:none;font-size:12.5px;font-weight:600;transition:transform .32s cubic-bezier(.16,1,.3,1),box-shadow .32s ease;border:1px solid rgba(255,255,255,.18)}
+    #vmdMobileDrawer .vmd-drawer-tile i{color:#E0F2FE;font-size:17px;filter:drop-shadow(0 2px 6px rgba(255,255,255,.35))}
+    #vmdMobileDrawer .vmd-drawer-tile:hover{transform:translateY(-4px) scale(1.02);box-shadow:inset 0 1px 2px rgba(255,255,255,.7),0 18px 34px rgba(4,9,24,.52)}
+    #vmdMobileDrawer .vmd-drawer-tile:nth-child(4n+1){flex:1 1 54%;min-height:74px;border-radius:20px 10px 22px 12px;background:radial-gradient(ellipse 85% 60% at 16% 12%,rgba(49,88,237,.45) 0%,rgba(49,88,237,.16) 45%,transparent 75%),rgba(17,26,56,.65);color:#FFFFFF!important}
+    #vmdMobileDrawer .vmd-drawer-tile:nth-child(4n+2){flex:1 1 36%;min-height:66px;margin-top:8px;border-radius:12px 22px 10px 18px;background:radial-gradient(ellipse 80% 65% at 82% 18%,rgba(13,148,136,.42) 0%,rgba(13,148,136,.15) 50%,transparent 75%),rgba(17,26,56,.62);color:#FFFFFF!important}
+    #vmdMobileDrawer .vmd-drawer-tile:nth-child(4n+3){flex:1 1 38%;min-height:78px;margin-top:-2px;border-radius:14px 18px 10px 22px;background:radial-gradient(ellipse 75% 70% at 22% 85%,rgba(124,58,237,.40) 0%,rgba(124,58,237,.14) 48%,transparent 74%),rgba(17,26,56,.64);color:#FFFFFF!important}
+    #vmdMobileDrawer .vmd-drawer-tile:nth-child(4n){flex:1 1 52%;min-height:68px;margin-top:6px;border-radius:10px 20px 14px 16px;background:radial-gradient(ellipse 90% 55% at 50% 8%,rgba(255,255,255,.88) 0%,rgba(226,232,240,.75) 100%);color:#111A38!important}
+    #vmdMobileDrawer .vmd-drawer-tile:nth-child(4n) i{color:#3158ED!important}
+    .vmd-wa-float{position:fixed;right:18px;bottom:18px;z-index:1060;width:52px;height:52px;border-radius:999px;background:#16A34A;color:#FFFFFF!important;display:grid;place-items:center;font-size:24px;box-shadow:0 10px 28px rgba(22,163,74,.42);text-decoration:none;transition:transform .25s ease,bottom .3s ease}
+    .vmd-wa-float:hover{transform:translateY(-3px);color:#FFFFFF!important}
+  </style>
+  <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom border-secondary border-opacity-25">
+    <img src="{% static 'img/vmd-logo.png' %}" alt="VMD Digital Agency" height="36" style="height:36px!important;width:auto!important;filter:brightness(0) invert(1);">
+    <button type="button" class="btn btn-outline-light btn-sm px-2 py-1" style="min-height: 40px; min-width: 40px; border-color: rgba(245,247,255,0.28); color: #F5F7FF;" data-vmd-drawer-close aria-label="Close menu">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="vmd-drawer-grid mb-4">
+    <a href="{% url 'services_overview' %}" class="vmd-drawer-tile"><i class="bi bi-grid-1x2"></i><span>6 Divisions</span></a>
+    <a href="{% url 'partnership_whitelabel' %}" class="vmd-drawer-tile"><i class="bi bi-building-check"></i><span>White-Label</span></a>
+    <a href="{% url 'dedicated_teams' %}" class="vmd-drawer-tile"><i class="bi bi-people"></i><span>Dedicated Teams</span></a>
+    <a href="{% url 'solution_startups' %}" class="vmd-drawer-tile"><i class="bi bi-rocket-takeoff"></i><span>Startup MVPs</span></a>
+    <a href="{% url 'solution_sme' %}" class="vmd-drawer-tile"><i class="bi bi-shop"></i><span>SME Solutions</span></a>
+    <a href="{% url 'industries' %}" class="vmd-drawer-tile"><i class="bi bi-mortarboard"></i><span>Industries</span></a>
+    <a href="{% url 'work_list' %}" class="vmd-drawer-tile"><i class="bi bi-window-stack"></i><span>Portfolio</span></a>
+    <a href="{% url 'pricing' %}" class="vmd-drawer-tile"><i class="bi bi-currency-exchange"></i><span>Pricing</span></a>
+    <a href="{% url 'insights_list' %}" class="vmd-drawer-tile"><i class="bi bi-journal-text"></i><span>Insights</span></a>
+    <a href="{% url 'careers' %}" class="vmd-drawer-tile"><i class="bi bi-briefcase"></i><span>Careers</span></a>
+    <a href="{% url 'about' %}" class="vmd-drawer-tile"><i class="bi bi-info-circle"></i><span>About VMD</span></a>
+    <a href="{% url 'contact' %}" class="vmd-drawer-tile"><i class="bi bi-envelope"></i><span>Contact</span></a>
+  </div>
+
+  <p class="small text-uppercase fw-semibold mb-2" style="color: #94A3B8; letter-spacing: 0.08em;">Regional Hubs</p>
+  <div class="d-flex gap-2 mb-4">
+    <a href="{% url 'country_uae' %}" class="btn btn-outline-light btn-sm flex-fill">UAE (AED)</a>
+    <a href="{% url 'country_usa' %}" class="btn btn-outline-light btn-sm flex-fill">USA (USD)</a>
+    <a href="{% url 'country_india' %}" class="btn btn-outline-light btn-sm flex-fill">India (INR)</a>
+  </div>
+
+  <div class="d-grid gap-2">
+    <a href="{% url 'book_consultation' %}" class="vmd-btn vmd-btn-warm">Book Strategy Call</a>
+    <a href="https://wa.me/{{ vmd_brand.whatsapp_number }}" target="_blank" rel="noopener" class="vmd-btn vmd-btn-outline-dark">
+      <i class="bi bi-whatsapp text-success" aria-hidden="true"></i> WhatsApp Direct
+    </a>
+  </div>
+</aside>
+
+<a href="https://wa.me/{{ vmd_brand.whatsapp_number }}" target="_blank" rel="noopener" class="vmd-wa-float" aria-label="Chat on WhatsApp">
+  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+</a>

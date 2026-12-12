@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-section">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <span class="vmd-eyebrow mb-2">Tenant-Isolated Client &amp; Partner Portal</span>
+        <h1 class="vmd-h2 mb-0">Welcome, {{ request.user.get_full_name|default:request.user.username }}</h1>
+      </div>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-dark btn-sm">Sign Out</button>
+      </form>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-lg-8">
+        <div class="vmd-card">
+          <h2 class="h5 mb-3">Your Active Projects &amp; Milestones</h2>
+          {% for proj in projects %}
+            <div class="p-3 border rounded mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong>{{ proj.code }} — {{ proj.title }}</strong>
+                <span class="badge text-bg-primary">{{ proj.get_status_display }}</span>
+              </div>
+              <p class="small vmd-muted mb-2">Revisions Used: {{ proj.revisions_used }} / {{ proj.revision_limit }}</p>
+              {% for ms in proj.milestones.all %}
+                <div class="d-flex justify-content-between align-items-center py-1 border-top small">
+                  <span>{{ ms.title }} ({{ ms.currency_code }} {{ ms.amount }})</span>
+                  {% if ms.status == 'IN_REVIEW' %}
+                    <form method="post" action="{% url 'portal_approve_milestone' ms.id %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-sm btn-success">Approve Milestone</button>
+                    </form>
+                  {% else %}
+                    <span class="badge bg-light text-dark border">{{ ms.get_status_display }}</span>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% empty %}
+            <p class="small vmd-muted mb-0">No active projects assigned to your organization yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="vmd-card mb-4">
+          <h2 class="h5 mb-3">Invoices</h2>
+          {% for inv in invoices %}
+            <div class="d-flex justify-content-between small py-1 border-bottom">
+              <span class="vmd-mono">{{ inv.invoice_number }}</span>
+              <span>{{ inv.currency_code }} {{ inv.amount }} ({{ inv.get_status_display }})</span>
+            </div>
+          {% empty %}
+            <p class="small vmd-muted mb-0">No invoices available.</p>
+          {% endfor %}
+        </div>
+
+        {% if organizations %}
+        <div class="vmd-card">
+          <h2 class="h5 mb-3">Raise Support Ticket</h2>
+          <form method="post" action="{% url 'portal_create_ticket' %}" class="d-grid gap-2 small">
+            {% csrf_token %}
+            <select name="organization_id" class="form-select form-select-sm">
+              {% for org in organizations %}
+                <option value="{{ org.id }}">{{ org.name }}</option>
+              {% endfor %}
+            </select>
+            <input type="text" name="subject" class="form-control form-control-sm" placeholder="Subject" required>
+            <textarea name="description" rows="3" class="form-control form-control-sm" placeholder="Describe issue or request" required></textarea>
+            <button type="submit" class="vmd-btn vmd-btn-primary btn-sm">Submit Ticket</button>
+          </form>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

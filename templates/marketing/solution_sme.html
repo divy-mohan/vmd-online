@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">SME Digital Modernization</span>
+    <h1 class="vmd-h1 text-white mb-3">High-Converting Websites, Custom Business ERP &amp; Managed Infrastructure for SMEs.</h1>
+    <p class="vmd-hero-lead mb-4">
+      Eliminate slow templates and disconnected Excel sheets. VMD builds fast public websites that capture WhatsApp and email leads directly into structured operational workflows.
+    </p>
+    <button type="button" class="vmd-btn vmd-btn-warm" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="SME_OWNER" data-vmd-service="digital">
+      Modernize Your Business
+    </button>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    {% if sme_tiers %}
+      <h2 class="vmd-h2 mb-4">SME Website, EduCore OS &amp; Care Packages</h2>
+      <div class="row g-4 mb-5">
+        {% for tier in sme_tiers|slice:":6" %}
+          <div class="col-lg-4">{% include "partials/_pricing_card.html" with tier=tier %}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if sme_projects %}
+      <h2 class="vmd-h2 mb-4">Verified Live SME &amp; Organization Builds</h2>
+      <div class="row g-4">
+        {% for project in sme_projects %}
+          <div class="col-md-6 col-lg-3">{% include "partials/_project_card.html" with project=project %}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

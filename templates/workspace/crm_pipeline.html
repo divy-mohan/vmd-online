@@ -1,0 +1,83 @@
+{% extends "workspace/base_workspace.html" %}
+{% block workspace_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h1 class="h3 mb-0">Country-Wise CRM Pipelines</h1>
+  <div class="btn-group btn-group-sm">
+    <a href="?country=ALL" class="btn {% if selected_country == 'ALL' %}btn-dark{% else %}btn-outline-dark{% endif %}">All</a>
+    <a href="?country=AE" class="btn {% if selected_country == 'AE' %}btn-dark{% else %}btn-outline-dark{% endif %}">UAE</a>
+    <a href="?country=US" class="btn {% if selected_country == 'US' %}btn-dark{% else %}btn-outline-dark{% endif %}">USA</a>
+    <a href="?country=IN" class="btn {% if selected_country == 'IN' %}btn-dark{% else %}btn-outline-dark{% endif %}">India</a>
+  </div>
+</div>
+
+{% if unconverted_enquiries %}
+  <div class="vmd-card mb-4">
+    <h2 class="h5 mb-3">Inbound Website Enquiries Ready to Convert</h2>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle small mb-0">
+        <thead><tr><th>Name</th><th>Market</th><th>Track</th><th>Email</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for enq in unconverted_enquiries %}
+            <tr>
+              <td><strong>{{ enq.full_name }}</strong><br><span class="text-muted">{{ enq.company_name }}</span></td>
+              <td>{{ enq.country_interest }}</td>
+              <td>{{ enq.get_buyer_track_display }}</td>
+              <td>{{ enq.email }}</td>
+              <td>
+                <form method="post" action="{% url 'crm_convert_enquiry' enq.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-primary">Convert to Lead</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="vmd-card">
+      <h2 class="h5 mb-3">Active Pipeline Leads</h2>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle small mb-0">
+          <thead><tr><th>Contact</th><th>Market</th><th>Value</th><th>Stage</th></tr></thead>
+          <tbody>
+            {% for lead in leads %}
+              <tr>
+                <td><strong>{{ lead.contact_name }}</strong><br><span class="text-muted">{{ lead.email }}</span></td>
+                <td>{{ lead.country_iso }}</td>
+                <td>{{ lead.currency_code }} {{ lead.estimated_value }}</td>
+                <td>
+                  <form method="post" action="{% url 'crm_update_stage' lead.id %}" class="d-flex gap-1">
+                    {% csrf_token %}
+                    <select name="pipeline_stage" class="form-select form-select-sm" onchange="this.form.submit()">
+                      {% for val, label in stage_choices %}
+                        <option value="{{ val }}" {% if lead.pipeline_stage == val %}selected{% endif %}>{{ label }}</option>
+                      {% endfor %}
+                    </select>
+                  </form>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="text-muted">No leads found for this filter.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="vmd-card">
+      <h2 class="h5 mb-3">Add Outbound Lead</h2>
+      <form method="post" class="d-grid gap-2 small">
+        {% csrf_token %}
+        {{ lead_form.as_p }}
+        <button type="submit" class="vmd-btn vmd-btn-primary btn-sm">Add Lead</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

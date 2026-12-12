@@ -1,0 +1,136 @@
+<!-- Split Executive Strategy Consultation Modal -->
+<div class="modal fade" id="vmdConsultationModal" tabindex="-1" aria-labelledby="vmdModalHeading" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content overflow-hidden border-0 shadow-lg" style="border-radius: 1rem;">
+      <div class="row g-0">
+        <!-- Left Midnight Navy Credibility Aside -->
+        <div class="col-lg-5 vmd-modal-aside d-flex flex-column justify-content-between p-4 p-lg-5" style="background:linear-gradient(155deg,#111A38 0%,#172554 100%);color:#F5F7FF;">
+          <div>
+            <span class="vmd-eyebrow mb-3" style="background:#3158ED;color:#FFFFFF;border-color:rgba(255,255,255,0.2);">
+              <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> 4-Hour Business SLA
+            </span>
+            <h2 id="vmdModalHeading" class="h3 mb-3" style="color:#FFFFFF;">
+              Book a Scope &amp; Architecture Consultation
+            </h2>
+            <p class="small mb-4" style="color:#CBD5E1;">
+              Direct engineering access — never routed through pushy call-center scripts. Receive realistic milestone timelines, AED/USD/INR pricing clarity, and NDA protection.
+            </p>
+
+            <ul class="list-unstyled d-grid gap-3 small mb-4">
+              <li class="d-flex gap-2">
+                <i class="bi bi-shield-check fs-5" style="color:#93C5FD;" aria-hidden="true"></i>
+                <div>
+                  <strong class="d-block" style="color:#FFFFFF;">NDA &amp; 100% IP Ownership</strong>
+                  <span style="color:#94A3B8;">Confidential delivery for agencies and founders on milestone clearance.</span>
+                </div>
+              </li>
+              <li class="d-flex gap-2">
+                <i class="bi bi-clock-history fs-5" style="color:#93C5FD;" aria-hidden="true"></i>
+                <div>
+                  <strong class="d-block" style="color:#FFFFFF;">UAE (+1.5h) &amp; US Morning Overlap</strong>
+                  <span style="color:#94A3B8;">Same-day Slack/WhatsApp visibility across timezones.</span>
+                </div>
+              </li>
+              <li class="d-flex gap-2">
+                <i class="bi bi-patch-check fs-5" style="color:#93C5FD;" aria-hidden="true"></i>
+                <div>
+                  <strong class="d-block" style="color:#FFFFFF;">MSME Registered &amp; IIT Madras Led</strong>
+                  <span style="color:#94A3B8;">Operated by {{ vmd_brand.legal_name }}.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-3 border-top border-secondary border-opacity-25 small">
+            <p class="mb-2 text-white fw-semibold">Prefer Immediate Direct Contact?</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="https://wa.me/{{ vmd_brand.whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light">
+                <i class="bi bi-whatsapp text-success me-1" aria-hidden="true"></i> WhatsApp
+              </a>
+              <a href="tel:{{ vmd_brand.phone_tel }}" class="btn btn-sm btn-outline-light">
+                <i class="bi bi-telephone me-1" aria-hidden="true"></i> {{ vmd_brand.phone_display }}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Submission Form -->
+        <div class="col-lg-7 bg-white p-4 p-md-5 position-relative">
+          <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close modal"></button>
+
+          <div class="d-none text-center py-4" data-vmd-form-success>
+            <div class="vmd-icon-box mx-auto mb-3" style="width: 64px; height: 64px; background: rgba(13, 148, 136, 0.14); color: #0F766E;">
+              <i class="bi bi-check2-circle fs-2" aria-hidden="true"></i>
+            </div>
+            <h3 class="h4 mb-2">Consultation Brief Logged</h3>
+            <p class="vmd-muted mb-4">
+              Thank you! Our engineering and strategy team has recorded your brief and will respond within 4 business hours with relevant scope notes or slot options.
+            </p>
+            <button type="button" class="vmd-btn vmd-btn-primary" data-bs-dismiss="modal">Return to Page</button>
+          </div>
+
+          <form id="vmdModalForm" method="post" action="{% url 'consultation_submit_api' %}" novalidate>
+            {% csrf_token %}
+            {{ consultation_form.website_hp }}
+            {{ consultation_form.source_page }}
+
+            <div class="alert alert-danger d-none small" role="alert" data-vmd-form-errors></div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold" for="{{ consultation_form.full_name.id_for_label }}">Full Name *</label>
+                {{ consultation_form.full_name }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold" for="{{ consultation_form.company_name.id_for_label }}">Company / Agency</label>
+                {{ consultation_form.company_name }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold" for="{{ consultation_form.email.id_for_label }}">Work Email *</label>
+                {{ consultation_form.email }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold" for="{{ consultation_form.country_interest.id_for_label }}">Target Market</label>
+                {{ consultation_form.country_interest }}
+              </div>
+              <div class="col-md-5">
+                <label class="form-label small fw-semibold" for="{{ consultation_form.country_dial_code.id_for_label }}">Dial Code</label>
+                {{ consultation_form.country_dial_code }}
+              </div>
+              <div class="col-md-7">
+                <label class="form-label small fw-semibold" for="{{ consultation_form.phone_number.id_for_label }}">Phone / WhatsApp Number *</label>
+                {{ consultation_form.phone_number }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold" for="{{ consultation_form.buyer_track.id_for_label }}">Your Profile</label>
+                {{ consultation_form.buyer_track }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold" for="{{ consultation_form.budget_band.id_for_label }}">Estimated Scope Band</label>
+                {{ consultation_form.budget_band }}
+              </div>
+              <div class="col-12">
+                <span class="form-label d-block small fw-semibold mb-1">Divisions / Services Needed</span>
+                <div class="vmd-checkbox-grid">
+                  {{ consultation_form.services_interested }}
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold" for="{{ consultation_form.message.id_for_label }}">Project Goals or Partnership Details *</label>
+                {{ consultation_form.message }}
+              </div>
+              <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 pt-2">
+                <button type="submit" class="vmd-btn vmd-btn-warm">
+                  <i class="bi bi-send-check" aria-hidden="true"></i> Send Consultation Brief
+                </button>
+                <a href="{% url 'book_consultation' %}" class="small text-muted text-decoration-underline">
+                  Open full-page form instead
+                </a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

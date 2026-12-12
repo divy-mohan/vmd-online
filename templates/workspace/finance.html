@@ -1,0 +1,58 @@
+{% extends "workspace/base_workspace.html" %}
+{% block workspace_content %}
+<h1 class="h3 mb-4">Finance &amp; Multi-Currency Invoices</h1>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="vmd-card">
+      <div class="table-responsive">
+        <table class="table table-sm align-middle small mb-0">
+          <thead><tr><th>Invoice #</th><th>Client</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            {% for inv in invoices %}
+              <tr>
+                <td class="vmd-mono fw-semibold">{{ inv.invoice_number }}</td>
+                <td>{{ inv.organization.name }}</td>
+                <td>{{ inv.currency_code }} {{ inv.amount }}</td>
+                <td><span class="badge {% if inv.status == 'PAID' %}text-bg-success{% else %}text-bg-warning{% endif %}">{{ inv.get_status_display }}</span></td>
+                <td>
+                  {% if inv.status != 'PAID' %}
+                    <form method="post" action="{% url 'workspace_mark_paid' inv.id %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-sm btn-success">Mark Paid</button>
+                    </form>
+                  {% endif %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="text-muted">No invoices issued yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="vmd-card">
+      <h2 class="h5 mb-3">Issue Invoice</h2>
+      <form method="post" class="d-grid gap-2 small">
+        {% csrf_token %}
+        <label class="form-label fw-semibold mb-0">Organization</label>
+        <select name="organization_id" class="form-select" required>
+          {% for org in organizations %}
+            <option value="{{ org.id }}">{{ org.name }}</option>
+          {% endfor %}
+        </select>
+        <label class="form-label fw-semibold mb-0">Currency</label>
+        <select name="currency_code" class="form-select">
+          <option value="AED">AED</option>
+          <option value="USD">USD</option>
+          <option value="INR" selected>INR</option>
+        </select>
+        <label class="form-label fw-semibold mb-0">Amount</label>
+        <input type="number" name="amount" step="0.01" class="form-control" required>
+        <button type="submit" class="vmd-btn vmd-btn-primary btn-sm mt-2">Issue Invoice</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb mb-0 small" style="--bs-breadcrumb-divider-color:#0f172a;">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-white-50 text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'careers' %}" class="text-white-50 text-decoration-none">Careers</a></li>
+        <li class="breadcrumb-item active text-white" aria-current="page">{{ job.title }}</li>
+      </ol>
+    </nav>
+    <span class="vmd-eyebrow mb-3">{{ job.department }} &bull; {{ job.work_mode }}</span>
+    <h1 class="vmd-h1 text-white mb-3">{{ job.title }}</h1>
+    <p class="vmd-hero-lead mb-0">{{ job.location }} &bull; {{ job.salary_display }} &bull; {{ job.experience_level }}</p>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container" style="max-width: 860px;">
+    <div class="p-3 p-sm-4 p-lg-5 rounded-4 bg-white border shadow-sm">
+      <p class="lead mb-4">{{ job.summary }}</p>
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <h2 class="h6 fw-bold mb-2">Key Responsibilities</h2>
+          <p class="small text-muted mb-0" style="white-space:pre-line;">{{ job.responsibilities }}</p>
+        </div>
+        {% if job.solutions_sold %}
+        <div class="col-md-6">
+          <h2 class="h6 fw-bold mb-2">Solutions &amp; Scope</h2>
+          <p class="small text-muted mb-0" style="white-space:pre-line;">{{ job.solutions_sold }}</p>
+        </div>
+        {% endif %}
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="#apply-job-form" class="vmd-btn vmd-btn-navy">Apply Now <i class="bi bi-arrow-down ms-1"></i></a>
+        <a href="https://wa.me/{{ vmd_brand.whatsapp_number }}?text=Application%20%E2%80%93%20{{ job.title|urlencode }}" target="_blank" rel="noopener" class="vmd-btn vmd-btn-outline-light"><i class="bi bi-whatsapp text-success me-1"></i> WhatsApp</a>
+        <button type="button" class="btn btn-outline-primary rounded-pill px-3 fw-semibold" onclick="if(navigator.share){navigator.share({title:'{{ job.title|escapejs }}',url:window.location.href})}else{navigator.clipboard.writeText(window.location.href);this.innerText='Link Copied!';}"><i class="bi bi-share-fill me-1"></i> Share Job</button>
+      </div>
+    </div>
+
+    <!-- Job-Specific Application Form -->
+    <div class="vmd-card mt-4" id="apply-job-form">
+      <h2 class="h4 fw-bold mb-1">Apply for {{ job.title }}</h2>
+      <p class="small text-muted mb-4">{{ job.work_mode }} ({{ job.location }}) &bull; {{ job.salary_display }}</p>
+      <form method="post" enctype="multipart/form-data" data-vmd-validate onsubmit="const b=this.querySelector('[type=submit]');if(b){b.disabled=true;b.innerHTML='<span class=\'spinner-border spinner-border-sm me-2\'></span>Submitting...';}">
+        {% csrf_token %}
+        <input type="hidden" name="role_applied" value="SALES_COMMISSION_IN">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label small fw-semibold">Full Name <span class="text-danger">*</span></label>{{ form.full_name }}<div class="text-danger small mt-1" data-err="full_name"></div></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Email <span class="text-danger">*</span></label>{{ form.email }}<div class="text-danger small mt-1" data-err="email"></div></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Gender</label>{{ form.gender }}<div class="text-danger small mt-1" data-err="gender"></div></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Date of Birth</label>{{ form.date_of_birth }}<div class="text-danger small mt-1" data-err="date_of_birth"></div></div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Country <span class="text-danger">*</span></label>
+            <input type="search" id="vmdCountrySearch" class="form-control form-control-sm mb-1" placeholder="Search country..." autocomplete="off">
+            <select name="country_iso" id="vmdCountrySelect" class="form-select vmd-input" required>
+              <option value="IN" selected>India</option>
+              <option value="AE">United Arab Emirates</option>
+              <option value="US">United States</option>
+              <option value="GB">United Kingdom</option>
+              <option value="SA">Saudi Arabia</option>
+              <option value="QA">Qatar</option>
+              <option value="SG">Singapore</option>
+              <option value="AU">Australia</option>
+              <option value="CA">Canada</option>
+              <option value="DE">Germany</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Phone / WhatsApp <span class="text-danger">*</span></label>{{ form.phone_number }}<div class="text-danger small mt-1" data-err="phone_number"></div></div>
+          {% if job.resume_required %}
+          <div class="col-md-6"><label class="form-label small fw-semibold">Resume (PDF or Image, max 5 MB) <span class="text-danger">*</span></label>{{ form.resume }}<div class="text-danger small mt-1" data-err="resume">{% if form.resume.errors %}{{ form.resume.errors.0 }}{% endif %}</div></div>
+          {% endif %}
+          <div class="col-12"><label class="form-label small fw-semibold">LinkedIn / Portfolio URL (Optional)</label>{{ form.portfolio_url }}<div class="text-danger small mt-1" data-err="portfolio_url"></div></div>
+          <div class="col-12"><label class="form-label small fw-semibold">Note (Optional)</label>{{ form.experience_summary }}</div>
+          <div class="col-12"><button type="submit" class="vmd-btn vmd-btn-primary w-100 w-md-auto">Submit Application for {{ job.title }}</button></div>
+        </div>
+      </form>
+      <script>
+        const cSearch = document.getElementById('vmdCountrySearch');
+        const cSelect = document.getElementById('vmdCountrySelect');
+        if (cSearch && cSelect) {
+          cSearch.addEventListener('input', () => {
+            const q = cSearch.value.trim().toLowerCase();
+            Array.from(cSelect.options).forEach((o) => {
+              o.hidden = q && !o.text.toLowerCase().includes(q);
+            });
+          });
+        }
+        const minAge = {{ job.min_age|default:18 }};
+        const dobInput = document.querySelector('#apply-job-form input[name="date_of_birth"]');
+        const submitBtn = document.querySelector('#apply-job-form button[type="submit"]');
+        const maxDobDate = new Date();
+        maxDobDate.setFullYear(maxDobDate.getFullYear() - minAge);
+        const maxDobStr = maxDobDate.toISOString().split('T')[0];
+        if (dobInput) {
+          dobInput.setAttribute('max', maxDobStr);
+        }
+        function updateSubmitState() {
+          if (!submitBtn) return;
+          const form = document.querySelector('#apply-job-form form');
+          const hasErr = Array.from(document.querySelectorAll('#apply-job-form [data-err]')).some((el) => el.textContent.trim() !== '');
+          submitBtn.disabled = hasErr || (form && !form.checkValidity());
+        }
+        document.querySelectorAll('#apply-job-form input, #apply-job-form select').forEach((inp) => {
+          const err = document.querySelector(`[data-err="${inp.name}"]`);
+          const validateField = () => {
+            if (!err) { updateSubmitState(); return; }
+            if (inp.name === 'phone_number') {
+              const v = inp.value.trim();
+              const digits = v.replace(/\D/g, '');
+              if (v && /[^+\d\s\-()]/.test(v)) {
+                err.textContent = 'Please enter a valid phone number (digits only, no letters).';
+              } else if (v && digits.length < 7) {
+                err.textContent = 'Please enter at least 7 digits.';
+              } else {
+                err.textContent = inp.validity.valid ? '' : (inp.validationMessage || 'Invalid value');
+              }
+            } else if (inp.name === 'date_of_birth') {
+              if (inp.value && inp.value > maxDobStr) {
+                err.textContent = `Minimum age required is ${minAge} years.`;
+              } else {
+                err.textContent = inp.validity.valid ? '' : (inp.validationMessage || 'Invalid date');
+              }
+            } else {
+              err.textContent = inp.validity.valid ? '' : (inp.validationMessage || 'Invalid value');
+            }
+            updateSubmitState();
+          };
+          inp.addEventListener('input', validateField);
+          inp.addEventListener('change', validateField);
+        });
+        let dupTimer;
+        function checkDuplicate(field) {
+          clearTimeout(dupTimer);
+          dupTimer = setTimeout(() => {
+            const emailEl = document.querySelector('#apply-job-form input[name="email"]');
+            const phoneEl = document.querySelector('#apply-job-form input[name="phone_number"]');
+            const emailVal = emailEl ? emailEl.value.trim() : '';
+            const phoneVal = phoneEl ? phoneEl.value.trim() : '';
+            if (!emailVal && !phoneVal) return;
+            fetch(`{% url 'career_check_duplicate_api' %}?email=${encodeURIComponent(emailVal)}&phone=${encodeURIComponent(phoneVal)}`)
+              .then((r) => r.json())
+              .then((d) => {
+                const emailErr = document.querySelector('[data-err="email"]');
+                const phoneErr = document.querySelector('[data-err="phone_number"]');
+                if (emailErr && d.email_exists) {
+                  emailErr.textContent = 'An application with this email has already been submitted.';
+                }
+                if (phoneErr && d.phone_exists) {
+                  phoneErr.textContent = 'An application with this phone number has already been submitted.';
+                }
+                updateSubmitState();
+              })
+              .catch(() => {});
+          }, 300);
+        }
+        const emailInp = document.querySelector('#apply-job-form input[name="email"]');
+        const phoneInp = document.querySelector('#apply-job-form input[name="phone_number"]');
+        if (emailInp) emailInp.addEventListener('input', () => checkDuplicate('email'));
+        if (phoneInp) phoneInp.addEventListener('input', () => checkDuplicate('phone'));
+        updateSubmitState();
+      </script>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "JobPosting",
+  "title": "{{ job.title|escapejs }}",
+  "description": "{{ job.summary|escapejs }}",
+  "datePosted": "{{ job.created_at|date:'Y-m-d' }}",
+  "employmentType": "{{ job.employment_type|escapejs }}",
+  "hiringOrganization": { "@type": "Organization", "name": "VMD Online Services", "sameAs": "https://vmdonline.in" },
+  "jobLocationType": "TELECOMMUTE",
+  "applicantLocationRequirements": { "@type": "Country", "name": "IN" },
+  "baseSalary": { "@type": "MonetaryAmount", "currency": "INR", "value": { "@type": "QuantitativeValue", "value": {{ job.salary_min_inr }}, "unitText": "MONTH" } }
+}
+</script>
+{% endblock %}

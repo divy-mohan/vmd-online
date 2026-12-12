@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">Legal &amp; Governance &bull; {{ vmd_brand.legal_name }}</span>
+    <h1 class="vmd-h1 text-white mb-2">{{ legal_heading }}</h1>
+    <p class="small mb-0" style="color: #CBD5E1;">MSME Registration: {{ vmd_brand.udyam_no }} &bull; Effective {{ current_year }}</p>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container" style="max-width: 820px;">
+    {% if doc_type == "privacy" %}
+      <h2 class="h4 mb-2">1. Data Collection &amp; Purpose</h2>
+      <p class="vmd-muted mb-4">VMD (operated by {{ vmd_brand.legal_name }}) collects contact and project inquiry details submitted voluntarily via our consultation, contact, and career forms solely to evaluate and deliver requested services.</p>
+      <h2 class="h4 mb-2">2. Confidentiality &amp; Security</h2>
+      <p class="vmd-muted mb-4">We do not sell or rent client data to third parties. All agency white-label briefs and client specifications are protected under strict confidentiality.</p>
+    {% elif doc_type == "terms" %}
+      <h2 class="h4 mb-2">1. Scope, Milestones &amp; Revisions</h2>
+      <p class="vmd-muted mb-4">All engagements are governed by written scope quotations (e.g., 50/50 or 30/40/30 milestone schedules) and include up to 3 structured revision rounds per milestone unless otherwise agreed in writing.</p>
+      <h2 class="h4 mb-2">2. Intellectual Property Ownership</h2>
+      <p class="vmd-muted mb-4">Upon full clearance of milestone invoices, 100% of custom source code and project deliverables transfer to the client or white-label agency partner.</p>
+    {% else %}
+      <h2 class="h4 mb-2">1. Milestone Cancellation &amp; Refund Policy</h2>
+      <p class="vmd-muted mb-4">Project kickoffs begin upon deposit clearance. If a project is cancelled prior to engineering commencement, unutilized milestone balances are refunded net of completed discovery work. Completed and approved milestones are non-refundable.</p>
+    {% endif %}
+    <p class="small vmd-muted">Questions? Contact <a href="mailto:{{ vmd_brand.email_support }}">{{ vmd_brand.email_support }}</a>.</p>
+  </div>
+</section>
+{% endblock %}

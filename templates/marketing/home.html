@@ -1,0 +1,1349 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_head %}
+<style>
+  .vmd-cinema-hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    padding: 72px 0 64px;
+    background: #05070E;
+    color: #FFFFFF;
+    overflow: hidden;
+    text-align: left
+  }
+
+  .vmd-cinema-hero::before,
+  .vmd-cinema-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 64px;
+    pointer-events: none;
+    z-index: 1
+  }
+
+  .vmd-cinema-hero::before {
+    top: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .08) 0%, transparent 100%)
+  }
+
+  .vmd-cinema-hero::after {
+    bottom: 0;
+    background: linear-gradient(0deg, rgba(255, 255, 255, .06) 0%, transparent 100%)
+  }
+
+  #vmdHero3D {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    z-index: 0
+  }
+
+  .vmd-cinema-hero .container {
+    position: relative;
+    z-index: 2
+  }
+
+  .vmd-cinema-h1 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -.035em;
+    color: #FFFFFF;
+    margin: 0 0 20px;
+    max-width: 14ch
+  }
+
+  .vmd-cinema-lead {
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    line-height: 1.65;
+    color: #94A3B8;
+    max-width: 44ch;
+    margin: 0 0 32px
+  }
+
+  .vmd-ember-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 22px 6px 6px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #05070E;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 12px 36px rgba(49, 88, 237, .28);
+    transition: transform .2s, box-shadow .2s
+  }
+
+  .vmd-ember-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 42px rgba(49, 88, 237, .42);
+    color: #05070E
+  }
+
+  .vmd-ember-cta-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 7px;
+    background: #3158ED;
+    color: #FFFFFF;
+    display: grid;
+    place-items: center;
+    font-size: 16px
+  }
+
+  .vmd-ember-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 48px
+  }
+
+  .vmd-ember-card {
+    background: rgba(10, 14, 28, .62);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 12px;
+    padding: 18px 20px
+  }
+
+  .vmd-ember-val {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.1;
+    margin-bottom: 6px
+  }
+
+  .vmd-ember-lbl {
+    font-size: 12.5px;
+    color: #94A3B8;
+    margin: 0
+  }
+
+  @media(max-width:991.98px) {
+    .vmd-cinema-hero {
+      min-height: auto;
+      padding: 56px 0 48px
+    }
+
+    .vmd-ember-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 28px
+    }
+
+    .vmd-ember-card {
+      padding: 12px 10px;
+      border-radius: 10px
+    }
+
+    .vmd-ember-val {
+      font-size: clamp(1.15rem, 4.5vw, 1.5rem);
+      margin-bottom: 4px
+    }
+
+    .vmd-ember-lbl {
+      font-size: 10.5px;
+      line-height: 1.25
+    }
+  }
+
+  @media(max-width:359.98px) {
+    .vmd-cinema-hero {
+      padding: 40px 0 36px
+    }
+
+    .vmd-ember-cards {
+      gap: 6px;
+      margin-top: 22px
+    }
+
+    .vmd-ember-card {
+      padding: 9px 7px
+    }
+
+    .vmd-ember-val {
+      font-size: 1.05rem
+    }
+
+    .vmd-ember-lbl {
+      font-size: 9.5px
+    }
+
+    .vmd-ember-cta {
+      padding: 8px 14px 8px 8px;
+      font-size: 0.88rem
+    }
+  }
+</style>
+{% endblock %}
+{% block content %}
+<!-- 1. Emberline-Inspired WebGL Neural Filament Hero -->
+<section class="vmd-cinema-hero" id="home" aria-label="VMD Hero">
+  <canvas id="vmdHero3D" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="row align-items-end">
+      <div class="col-lg-6">
+        <h1 class="vmd-cinema-h1">We build what moves business forward.</h1>
+        <p class="vmd-cinema-lead">Strategy, design and technology working together to create digital experiences that
+          move businesses ahead.</p>
+        <button type="button" class="vmd-ember-cta" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal"
+          data-vmd-modal-trigger data-vmd-track="GENERAL">
+          <span class="vmd-ember-cta-icon"><i class="bi bi-chevron-right" aria-hidden="true"></i></span>
+          <span>Start a Project</span>
+        </button>
+      </div>
+      <div class="col-lg-6">
+        <div class="vmd-ember-cards">
+          <div class="vmd-ember-card">
+            <div class="vmd-ember-val">6</div>
+            <p class="vmd-ember-lbl">Integrated divisions</p>
+          </div>
+          <div class="vmd-ember-card">
+            <div class="vmd-ember-val">3</div>
+            <p class="vmd-ember-lbl">Markets (UAE &bull; USA &bull; IN)</p>
+          </div>
+          <div class="vmd-ember-card">
+            <div class="vmd-ember-val">100%</div>
+            <p class="vmd-ember-lbl">Client IP ownership</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Trust & Positioning Strip -->
+<div class="vmd-capability-strip" aria-label="Core VMD Capabilities">
+  <div class="vmd-capability-track">
+    <span class="vmd-capability-item"><i class="bi bi-code-slash" aria-hidden="true"></i>Python &amp; Django</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+    <span class="vmd-capability-item"><i class="bi bi-database" aria-hidden="true"></i>PostgreSQL &amp; Redis</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+    <span class="vmd-capability-item"><i class="bi bi-palette2" aria-hidden="true"></i>Custom UI/UX Systems</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+    <span class="vmd-capability-item"><i class="bi bi-people" aria-hidden="true"></i>White-Label Agency Pods</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+    <span class="vmd-capability-item"><i class="bi bi-mortarboard" aria-hidden="true"></i>EduCore OS</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+    <span class="vmd-capability-item"><i class="bi bi-heart-pulse" aria-hidden="true"></i>CareFlow OS</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+    <span class="vmd-capability-item"><i class="bi bi-cloud-check" aria-hidden="true"></i>Technical SEO &amp; Cloud</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+    <span class="vmd-capability-item" aria-hidden="true"><i class="bi bi-code-slash" aria-hidden="true"></i>Python &amp; Django</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+    <span class="vmd-capability-item" aria-hidden="true"><i class="bi bi-database" aria-hidden="true"></i>PostgreSQL &amp; Redis</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+    <span class="vmd-capability-item" aria-hidden="true"><i class="bi bi-palette2" aria-hidden="true"></i>Custom UI/UX Systems</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+    <span class="vmd-capability-item" aria-hidden="true"><i class="bi bi-people" aria-hidden="true"></i>White-Label Agency Pods</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+    <span class="vmd-capability-item" aria-hidden="true"><i class="bi bi-mortarboard" aria-hidden="true"></i>EduCore OS</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+    <span class="vmd-capability-item" aria-hidden="true"><i class="bi bi-heart-pulse" aria-hidden="true"></i>CareFlow OS</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+    <span class="vmd-capability-item" aria-hidden="true"><i class="bi bi-cloud-check" aria-hidden="true"></i>Technical SEO &amp; Cloud</span><span class="vmd-capability-dot" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- 2.5 Native & Web Platform Strip -->
+<section class="py-4 bg-white border-bottom">
+  <div class="container text-center">
+    <p class="vmd-mono small text-uppercase text-primary fw-semibold mb-3">Engineered for Every Platform</p>
+    <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 gap-md-5">
+      <div class="d-flex align-items-center gap-2"><i class="bi bi-google-play fs-4" style="color:#3158ED;"></i><strong class="small" style="color:#111A38;">Play Store</strong></div>
+      <div class="d-flex align-items-center gap-2"><i class="bi bi-globe2 fs-4" style="color:#3158ED;"></i><strong class="small" style="color:#111A38;">Websites &amp; SaaS</strong></div>
+      <div class="d-flex align-items-center gap-2"><i class="bi bi-apple fs-4" style="color:#3158ED;"></i><strong class="small" style="color:#111A38;">App Store</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Services Overview — Editorial Left/Right Split (No Generic Card Grid) -->
+<section class="vmd-section position-relative overflow-hidden">
+  <svg class="position-absolute top-0 start-0 w-100" height="220" viewBox="0 0 1440 220" preserveAspectRatio="none"
+    fill="none" aria-hidden="true" style="pointer-events:none;z-index:0;opacity:.16;">
+    <defs>
+      <linearGradient id="vmdWireFade" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#3158ED" stop-opacity="0.85" />
+        <stop offset="100%" stop-color="#3158ED" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M480 0 C380 85, 180 145, 0 220 M620 0 C540 90, 360 155, 180 220 M760 0 C700 95, 580 160, 440 220 M900 0 C880 100, 820 165, 760 220 M1040 0 C1060 100, 1120 165, 1180 220 M1180 0 C1230 90, 1320 155, 1400 220 M1320 0 C1380 80, 1420 140, 1440 210"
+      stroke="url(#vmdWireFade)" stroke-width="1.2" />
+  </svg>
+  <div class="container position-relative" style="z-index:1;">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5 vmd-reveal vmd-sticky-col">
+        <span class="vmd-eyebrow mb-3">6 Integrated Divisions</span>
+        <h2 class="vmd-h2 vmd-display-xl mb-4">Everything Required to Build, <span class="vmd-pencil-wrap">Launch<svg class="vmd-pencil-svg" viewBox="0 0 240 20" fill="none" aria-hidden="true">
+              <path class="vmd-pencil-path" d="M4 11 Q 120 4 236 10" stroke="#2563EB" stroke-width="3"
+                stroke-linecap="round" />
+              <path class="vmd-pencil-path" d="M18 16 Q 120 11 222 15" stroke="#0D9488" stroke-width="2"
+                stroke-linecap="round" opacity="0.75" />
+            </svg></span> &amp; <span class="vmd-scale-rubber">Scale</span></h2>
+        <p class="vmd-muted mb-4">Strategy, design, engineering, growth, and managed care — delivered by one accountable
+          team without agency bloat.</p>
+        <div class="d-flex justify-content-center justify-content-lg-start">
+          <a href="{% url 'services_overview' %}" class="vmd-btn vmd-btn-navy rounded-pill px-4 shadow-sm">
+            Explore All Services <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-7 vmd-reveal">
+        <div class="vmd-editorial-list">
+          {% for div in divisions %}
+          <a href="{% url 'division_detail' div.slug %}" class="vmd-editorial-row">
+            <span class="vmd-mono small text-primary fw-bold">0{{ forloop.counter }}</span>
+            <div class="flex-grow-1">
+              <strong class="d-block h5 mb-1" style="color: #0B1228;">{{ div.name }}</strong>
+              <span class="small vmd-muted d-block">{{ div.short_summary|truncatewords:18 }}</span>
+            </div>
+            <span class="vmd-arrow-circle" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3.5 Client Logo Strip (Category-Labeled, Cardless) -->
+<section class="py-4 bg-white border-top border-bottom">
+  <div class="vmd-client-marquee-wrap" aria-label="Verified Client Deployments">
+    <div class="vmd-client-marquee-track">
+      {% for _ in "12" %}
+      <a href="http://swawlamban.in/" target="_blank" rel="noopener" class="vmd-client-pill"><img src="{% static 'img/clients/swawlamban.png' %}" alt="Swawlamban logo" loading="lazy" width="100" height="44" style="height:44px;width:auto;max-width:120px;object-fit:contain;margin-bottom:4px;"><strong>Swawlamban</strong><span>E-Commerce</span></a>
+      <a href="https://swastinaturals.com/" target="_blank" rel="noopener" class="vmd-client-pill"><img src="{% static 'img/clients/swastinaturals.png' %}" alt="Swasti Naturals logo" loading="lazy" width="100" height="44" style="height:44px;width:auto;max-width:120px;object-fit:contain;margin-bottom:4px;"><strong>Swasti Naturals</strong><span>E-Commerce</span></a>
+      <a href="https://indianyaatra.com/" target="_blank" rel="noopener" class="vmd-client-pill"><img src="{% static 'img/clients/indianyaatra.webp' %}" alt="Indian Yaatra logo" loading="lazy" width="100" height="44" style="height:44px;width:auto;max-width:120px;object-fit:contain;margin-bottom:4px;"><strong>Indian Yaatra</strong><span>Travel &amp; Tourism</span></a>
+      <a href="https://www.naturoayurved.com/" target="_blank" rel="noopener" class="vmd-client-pill"><img src="{% static 'img/clients/naturoayurved.png' %}" alt="Naturo Ayurved logo" loading="lazy" width="100" height="44" style="height:44px;width:auto;max-width:120px;object-fit:contain;margin-bottom:4px;"><strong>Naturo Ayurved</strong><span>Healthcare</span></a>
+      <a href="https://diyadelhi.com/" target="_blank" rel="noopener" class="vmd-client-pill"><img src="{% static 'img/clients/diyadelhi.png' %}" alt="Diya Delhi logo" loading="lazy" width="100" height="44" style="height:44px;width:auto;max-width:120px;object-fit:contain;margin-bottom:4px;"><strong>Diya Delhi</strong><span>NGO &amp; Social</span></a>
+      <a href="http://youth.awgp.org/" target="_blank" rel="noopener" class="vmd-client-pill"><i class="bi bi-people-fill" style="color:#D97706;"></i><strong>Youth AWGP</strong><span>Youth Wing</span></a>
+      <a href="https://www.uppyp.in/" target="_blank" rel="noopener" class="vmd-client-pill"><i class="bi bi-flower1" style="color:#0D9488;"></i><strong>UP PYP</strong><span>Wellness &amp; Yoga</span></a>
+      <a href="https://autrinn.com/" target="_blank" rel="noopener" class="vmd-client-pill"><i class="bi bi-cpu-fill" style="color:#6366F1;"></i><strong>Autrinn</strong><span>Business Tech</span></a>
+      <a href="http://hospital.vmdonline.cloud/" target="_blank" rel="noopener" class="vmd-client-pill"><i class="bi bi-hospital-fill" style="color:#DC2626;"></i><strong>Hospital SaaS</strong><span>SaaS System</span></a>
+      <a href="https://edtech.vmdonline.cloud/" target="_blank" rel="noopener" class="vmd-client-pill"><i class="bi bi-mortarboard-fill" style="color:#7C3AED;"></i><strong>EdTech Portal</strong><span>SaaS System</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 4. Featured Work / Case Studies — Editorial Alternating Spotlight (No Card Grid) -->
+<section class="vmd-section vmd-section-subtle">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-5 pb-4 border-bottom vmd-reveal">
+      <div>
+        <span class="vmd-mono small text-uppercase text-primary fw-semibold d-block mb-2">Selected Deployments</span>
+        <h2 class="vmd-h2 mb-2">Shipped Client Platforms &amp; <span class="vmd-pencil-wrap">Architecture<svg
+              class="vmd-pencil-svg" viewBox="0 0 240 20" fill="none" aria-hidden="true">
+              <path class="vmd-pencil-path" d="M4 11 Q 120 4 236 10" stroke="#0B1228"
+                stroke-width="2.8" stroke-linecap="round" />
+              <path class="vmd-pencil-path-2" d="M18 16 Q 120 11 222 15" stroke="#2563EB" stroke-width="2"
+                stroke-linecap="round" opacity="0.8" />
+            </svg></span></h2>
+        <p class="vmd-muted mb-0">Live production builds and verified engineering blueprints — zero fabricated metrics.</p>
+      </div>
+      <a href="{% url 'work_list' %}" class="vmd-btn vmd-btn-navy">
+        View Full Archive <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="d-flex flex-column gap-5">
+      {% for project in featured_projects|slice:":3" %}
+      <article class="row g-4 g-lg-5 align-items-center {% if not forloop.last %}pb-5 border-bottom{% endif %} vmd-reveal">
+        <div class="col-lg-7 {% if forloop.counter|divisibleby:2 %}order-lg-2 d-flex justify-content-center{% endif %}" style="perspective:1200px;">
+          <div data-vmd-3d-stand class="{% if forloop.counter|divisibleby:2 %}rounded-5 border border-4 border-dark bg-white shadow-sm overflow-hidden{% else %}rounded-4 overflow-hidden border bg-white shadow-sm{% endif %}" style="{% if forloop.counter|divisibleby:2 %}width:100%;max-width:290px;{% endif %}transform-origin:center bottom;will-change:transform;transition:transform .08s linear;">
+            {% if forloop.counter|divisibleby:2 %}
+            <div class="d-flex align-items-center justify-content-center py-2 bg-dark">
+              <span class="rounded-pill bg-secondary opacity-50" style="width:48px;height:4px;"></span>
+            </div>
+            {% else %}
+            <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom bg-light">
+              <div class="d-flex gap-1"><span class="rounded-circle bg-secondary opacity-25" style="width:9px;height:9px;"></span><span class="rounded-circle bg-secondary opacity-25" style="width:9px;height:9px;"></span><span class="rounded-circle bg-secondary opacity-25" style="width:9px;height:9px;"></span></div>
+              <span class="vmd-mono text-muted" style="font-size:11px;">{{ project.live_url|default:"vmd-blueprint" }}</span>
+              <span style="width:24px;"></span>
+            </div>
+            {% endif %}
+            {% if project.slug == "youthcell-up-portal" %}
+            <img src="{% static 'img/portfolio/youthcell-up-portal.webp' %}" alt="Youthcell UP live website hero screenshot" class="w-100 d-block" style="height:auto;aspect-ratio:{% if forloop.counter|divisibleby:2 %}9/16{% else %}16/9{% endif %};object-fit:cover;object-position:top;" loading="lazy" width="1440" height="810">
+            {% elif project.live_url == "http://swawlamban.in/" or "neem-karoli" in project.slug %}
+            <img src="{% static 'img/swawlamban-desktop-view.jpeg' %}" alt="Swawlamban live desktop view screenshot" class="w-100 d-block" style="height:auto;aspect-ratio:{% if forloop.counter|divisibleby:2 %}9/16{% else %}16/9{% endif %};object-fit:cover;object-position:top;" loading="lazy" width="1440" height="810">
+            {% elif project.slug == "swasti-naturals-brand-storefront" %}
+            <img src="{% static 'img/portfolio/swasti-naturals-brand-storefront.webp' %}" alt="Swasti Naturals live desktop storefront screenshot" class="w-100 d-block" style="height:auto;aspect-ratio:{% if forloop.counter|divisibleby:2 %}9/16{% else %}16/9{% endif %};object-fit:cover;object-position:top;" loading="lazy" width="1440" height="810">
+            {% else %}
+            <div class="p-5 text-center bg-light" style="aspect-ratio:{% if forloop.counter|divisibleby:2 %}9/16{% else %}16/9{% endif %};display:grid;place-items:center;">
+              <div>
+                <span class="vmd-mono small text-primary d-block mb-1">{{ project.category }}</span>
+                <strong class="h5 mb-0">{{ project.title }}</strong>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="col-lg-5 {% if forloop.counter|divisibleby:2 %}order-lg-1{% endif %}">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="vmd-mono small text-primary fw-semibold">0{{ forloop.counter }}</span>
+            <span class="text-muted">&bull;</span>
+            <span class="vmd-mono small text-muted text-uppercase">{{ project.category }}</span>
+            {% if project.is_verified_live %}<span class="badge rounded-pill text-bg-success-subtle text-success border border-success-subtle ms-auto">Verified Live</span>{% endif %}
+          </div>
+          <h3 class="h3 fw-bold mb-3" style="letter-spacing:-0.02em;">{{ project.title }}</h3>
+          <p class="vmd-muted mb-4">{{ project.summary }}</p>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            {% for tech in project.tech_stack %}
+            <span class="vmd-mono px-2 py-1 rounded border bg-white text-muted" style="font-size:11.5px;">{{ tech }}</span>
+            {% endfor %}
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="{% url 'case_study_detail' project.slug %}" class="vmd-btn vmd-btn-navy btn-sm">Read Architecture <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener" class="vmd-btn vmd-btn-outline-light btn-sm">Live Site <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 4.5 Design & Creative Toolchain Strip -->
+<section class="py-4 bg-white border-top border-bottom">
+  <div class="container text-center">
+    <p class="vmd-mono small text-uppercase text-primary fw-semibold mb-3">Design &amp; Creative Toolchain</p>
+    <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 gap-md-5">
+      <div class="d-flex align-items-center gap-2"><span class="vmd-mono fw-bold px-2 py-1 rounded" style="background:#330000;color:#FF9A00;font-size:13px;">Ai</span><strong class="small" style="color:#111A38;">Adobe Illustrator</strong></div>
+      <div class="d-flex align-items-center gap-2"><span class="vmd-mono fw-bold px-2 py-1 rounded" style="background:#001E36;color:#31A8FF;font-size:13px;">Ps</span><strong class="small" style="color:#111A38;">Adobe Photoshop</strong></div>
+      <div class="d-flex align-items-center gap-2"><span class="vmd-mono fw-bold px-2 py-1 rounded" style="background:#052E16;color:#4ADE80;font-size:13px;">Cd</span><strong class="small" style="color:#111A38;">CorelDRAW</strong></div>
+      <div class="d-flex align-items-center gap-2"><i class="bi bi-stars fs-5" style="color:#3158ED;"></i><strong class="small" style="color:#111A38;">AI Workflows</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Industries Served & 6. Our Process -->
+<section class="vmd-architecture" aria-label="Industries served and our delivery process">
+  <div class="container vmd-architecture-grid">
+    <article class="vmd-industries vmd-reveal-left">
+      <div>
+        <span class="vmd-kicker">Industries served</span>
+        <h2 class="vmd-arch-heading">Domain-Specific <em>Digital Architecture</em></h2>
+        <p class="small vmd-muted mb-0">Purpose-built digital systems, tailored to real industry workflows and growth
+          goals.</p>
+      </div>
+      <ul class="vmd-industry-list">
+        <li><span class="vmd-industry-icon"><i class="bi bi-mortarboard"
+              aria-hidden="true"></i></span><span><strong>Education &amp; EdTech</strong><small>EduCore OS (Website +
+              Admissions + Fees + Parent Portal)</small></span></li>
+        <li><span class="vmd-industry-icon"><i class="bi bi-hospital"
+              aria-hidden="true"></i></span><span><strong>Healthcare &amp; Clinics</strong><small>CareFlow OS (OPD
+              Scheduling, Records &amp; Billing)</small></span></li>
+        <li><span class="vmd-industry-icon"><i class="bi bi-building" aria-hidden="true"></i></span><span><strong>Real
+              Estate &amp; Advisory</strong><small>Fast property showcases &amp; WhatsApp routing</small></span></li>
+        <li><span class="vmd-industry-icon"><i class="bi bi-briefcase"
+              aria-hidden="true"></i></span><span><strong>Digital Agencies</strong><small>Confidential white-label
+              engineering pods</small></span></li>
+      </ul>
+      <a class="vmd-arch-link" href="{% url 'industries' %}">Explore Vertical Solutions <span>&rarr;</span></a>
+      <div class="vmd-stack-art" aria-hidden="true"><i class="layer"></i><i class="layer"></i><i class="layer"></i>
+      </div>
+    </article>
+
+    <div class="vmd-reveal-right">
+      <span class="vmd-kicker">Our process</span>
+      <h2 class="vmd-arch-heading">Structured Delivery Without Agency Bloat</h2>
+      <div class="vmd-steps">
+        <article class="vmd-step">
+          <div class="vmd-step-number">01</div>
+          <div>
+            <h3>Discover</h3>
+            <p>Understand your business, goals, users, and milestone requirements.</p>
+          </div>
+        </article>
+        <article class="vmd-step is-featured">
+          <div class="vmd-step-number">02</div>
+          <div>
+            <h3>Strategize &amp; Build</h3>
+            <p>Define scope, architecture, and ship weekly staging sprints with 3 revision rounds.</p>
+          </div>
+        </article>
+        <article class="vmd-step">
+          <div class="vmd-step-number">03</div>
+          <div>
+            <h3>Launch &amp; Handover</h3>
+            <p>100% IP transfer on completion plus optional SLA care.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Global Delivery Model — Panoramic 3:1 World Map -->
+<section class="vmd-global" aria-label="Global delivery model">
+  <div class="container mb-4">
+    <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 vmd-reveal">
+      <div>
+        <span class="vmd-kicker">Global delivery model</span>
+        <h2 class="vmd-arch-heading mb-2">Localized Delivery &amp; Pricing Across <em>Three Markets</em></h2>
+        <p class="vmd-muted mb-0">One engineering team, distributed delivery and business support for India, UAE and
+          USA.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold"
+          data-market-node="usa">USA &bull; USD (+1)</button>
+        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold"
+          data-market-node="uae">UAE &bull; AED (+971)</button>
+        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold"
+          data-market-node="india">India &bull; INR (+91)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Width High-Res Global Reach Visual with Soft Top/Bottom Edges -->
+  <div class="vmd-global-img-wrap mb-4" oncontextmenu="return false;">
+    <img src="{% static 'img/global_reach.webp' %}" alt="VMD Global Delivery across USA, UAE and India"
+      class="vmd-global-img" loading="lazy" draggable="false">
+  </div>
+
+  <div class="container mt-4">
+    <div class="vmd-market-grid vmd-reveal">
+      {% for c in country_snapshots %}
+      <article class="vmd-market">
+        <div class="vmd-market-visual {{ c.slug }}">
+          <div class="vmd-skyline"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="vmd-market-content">
+          <div class="vmd-market-top"><span class="vmd-currency">{{ c.currency }}</span><span class="vmd-code">{{ c.dial }}</span></div>
+          <h3>{{ c.name }}</h3>
+          <div class="vmd-region">{{ c.eyebrow }}</div>
+          <p>{{ c.subheadline }}</p>
+          <a class="vmd-market-cta" href="/{{ c.slug }}/">View {{ c.name }} Funnel <span>&rarr;</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 8.5 Performance & Growth Channels Strip -->
+<section class="py-4 bg-white border-top border-bottom">
+  <div class="container text-center">
+    <p class="vmd-mono small text-uppercase text-primary fw-semibold mb-3">Performance &amp; Growth Channels</p>
+    <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 gap-md-5">
+      <div class="d-flex align-items-center gap-2"><i class="bi bi-meta fs-4" style="color:#0866FF;"></i><strong class="small" style="color:#111A38;">Meta Ads</strong></div>
+      <div class="d-flex align-items-center gap-2"><i class="bi bi-google fs-4" style="color:#EA4335;"></i><strong class="small" style="color:#111A38;">Google Ads</strong></div>
+      <div class="d-flex align-items-center gap-2"><i class="bi bi-whatsapp fs-4" style="color:#16A34A;"></i><strong class="small" style="color:#111A38;">WhatsApp</strong></div>
+      <div class="d-flex align-items-center gap-2"><i class="bi bi-linkedin fs-4" style="color:#0A66C2;"></i><strong class="small" style="color:#111A38;">LinkedIn</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Engagement Models ("Three ways in.") -->
+<section class="vmd-section vmd-section-decorated">
+  <div class="container">
+    <div class="mb-5 vmd-reveal">
+      <span class="vmd-eyebrow mb-2">Engagement Models</span>
+      <h2 class="vmd-h2 mb-2">Three ways <span class="vmd-pencil-wrap"><em>in.</em><svg class="vmd-pencil-svg"
+            viewBox="0 0 120 18" fill="none" aria-hidden="true">
+            <path class="vmd-pencil-path" d="M3 10 Q 60 2 117 9" stroke="#2563EB" stroke-width="3"
+              stroke-linecap="round" />
+            <path class="vmd-pencil-path-2" d="M12 15 Q 65 9 108 14" stroke="#0B1228" stroke-width="2"
+              stroke-linecap="round" opacity="0.7" />
+          </svg></span></h2>
+      <p class="vmd-muted mb-0">Project-based builds, monthly retainers, dedicated resources, and white-label agency
+        partnerships.</p>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-lg-4 vmd-reveal">
+        <div class="vmd-editorial-col">
+          <span class="small vmd-mono text-uppercase vmd-muted mb-2"><i
+              class="bi bi-lightning-charge-fill text-primary me-1" aria-hidden="true"></i> 2–4 Weeks &bull; Fast
+            Track</span>
+          <h3 class="h4 mb-2">Sprint</h3>
+          <p class="small vmd-muted mb-4 flex-grow-1">Focused discovery, UX audit, or high-converting landing
+            architecture shipped fast with zero bloat.</p>
+          <ul class="list-unstyled d-grid gap-2 small mb-4">
+            <li><i class="bi bi-check2 text-primary me-2" aria-hidden="true"></i>Single-scope deliverable</li>
+            <li><i class="bi bi-check2 text-primary me-2" aria-hidden="true"></i>Direct engineering standups</li>
+            <li><i class="bi bi-check2 text-primary me-2" aria-hidden="true"></i>Full source &amp; asset handoff</li>
+          </ul>
+          <button type="button" class="vmd-btn vmd-btn-outline-light w-100" data-bs-toggle="modal"
+            data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="SME_OWNER">
+            Enquire <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-4 vmd-reveal">
+        <div class="vmd-editorial-col is-featured">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small vmd-mono text-uppercase text-primary fw-semibold"><i
+                class="bi bi-rocket-takeoff-fill me-1" aria-hidden="true"></i> 6–12 Weeks &bull; Full Build</span>
+            <span class="badge text-bg-primary">Recommended</span>
+          </div>
+          <h3 class="h4 mb-2">Project</h3>
+          <p class="small vmd-muted mb-4 flex-grow-1">End-to-end Strategy, Design, Django Engineering &amp; Launch — our
+            standard milestone engagement.</p>
+          <ul class="list-unstyled d-grid gap-2 small mb-4">
+            <li><i class="bi bi-check2 text-primary me-2" aria-hidden="true"></i>Full strategy + design + build</li>
+            <li><i class="bi bi-check2 text-primary me-2" aria-hidden="true"></i>3 structured revision rounds</li>
+            <li><i class="bi bi-check2 text-primary me-2" aria-hidden="true"></i>100% IP transfer on completion</li>
+          </ul>
+          <button type="button" class="vmd-btn vmd-btn-navy w-100" data-bs-toggle="modal"
+            data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="STARTUP_FOUNDER">
+            Start a Project <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-4 vmd-reveal">
+        <div class="vmd-editorial-col">
+          <span class="small vmd-mono text-uppercase vmd-muted mb-2"><i class="bi bi-people-fill text-primary me-1"
+              aria-hidden="true"></i> Monthly / Quarterly</span>
+          <h3 class="h4 mb-2">Partnership</h3>
+          <p class="small vmd-muted mb-4 flex-grow-1">Dedicated virtual engineers, designers, or confidential
+            white-label agency pods under NDA.</p>
+          <ul class="list-unstyled d-grid gap-2 small mb-4">
+            <li><i class="bi bi-check2 text-primary me-2" aria-hidden="true"></i>Dedicated UAE / US overlap</li>
+            <li><i class="bi bi-check2 text-primary me-2" aria-hidden="true"></i>24–48h white-label scoping</li>
+            <li><i class="bi bi-check2 text-primary me-2" aria-hidden="true"></i>Direct Slack &amp; Git integration</li>
+          </ul>
+          <a href="{% url 'partnership_whitelabel' %}" class="vmd-btn vmd-btn-outline-light w-100">
+            Explore Partnerships <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9.5 Client Highlights & Infinite Logo Marquee -->
+<section class="py-5 bg-white border-top">
+  <div class="container mb-4 text-center">
+    <span class="vmd-mono small text-uppercase text-primary fw-semibold d-block mb-2">Trusted Across Industries</span>
+    <h2 class="h3 fw-bold mb-2">A Few of Our Live Client Deployments</h2>
+    <p class="vmd-muted small mx-auto mb-0" style="max-width:58ch;">From E-Commerce and Healthcare to EdTech, Travel, and Social Impact — these are a few highlights from our portfolio, with many more delivered under NDA.</p>
+  </div>
+  <div class="vmd-client-marquee-wrap py-2" aria-label="Verified Client Deployments">
+    <div class="vmd-client-marquee-track">
+      {% for _ in "12" %}
+      <a href="http://swawlamban.in/" target="_blank" rel="noopener" class="vmd-client-pill"><img src="{% static 'img/clients/swawlamban.png' %}" alt="Swawlamban logo" loading="lazy" width="100" height="44" style="height:44px;width:auto;max-width:120px;object-fit:contain;margin-bottom:4px;"><strong>Swawlamban</strong><span>E-Commerce</span></a>
+      <a href="https://swastinaturals.com/" target="_blank" rel="noopener" class="vmd-client-pill"><img src="{% static 'img/clients/swastinaturals.png' %}" alt="Swasti Naturals logo" loading="lazy" width="100" height="44" style="height:44px;width:auto;max-width:120px;object-fit:contain;margin-bottom:4px;"><strong>Swasti Naturals</strong><span>E-Commerce</span></a>
+      <a href="https://indianyaatra.com/" target="_blank" rel="noopener" class="vmd-client-pill"><img src="{% static 'img/clients/indianyaatra.webp' %}" alt="Indian Yaatra logo" loading="lazy" width="100" height="44" style="height:44px;width:auto;max-width:120px;object-fit:contain;margin-bottom:4px;"><strong>Indian Yaatra</strong><span>Travel &amp; Tourism</span></a>
+      <a href="https://www.naturoayurved.com/" target="_blank" rel="noopener" class="vmd-client-pill"><img src="{% static 'img/clients/naturoayurved.png' %}" alt="Naturo Ayurved logo" loading="lazy" width="100" height="44" style="height:44px;width:auto;max-width:120px;object-fit:contain;margin-bottom:4px;"><strong>Naturo Ayurved</strong><span>Healthcare</span></a>
+      <a href="https://diyadelhi.com/" target="_blank" rel="noopener" class="vmd-client-pill"><img src="{% static 'img/clients/diyadelhi.png' %}" alt="Diya Delhi logo" loading="lazy" width="100" height="44" style="height:44px;width:auto;max-width:120px;object-fit:contain;margin-bottom:4px;"><strong>Diya Delhi</strong><span>NGO &amp; Social</span></a>
+      <a href="http://youth.awgp.org/" target="_blank" rel="noopener" class="vmd-client-pill"><i class="bi bi-people-fill" style="color:#D97706;"></i><strong>Youth AWGP</strong><span>Youth Wing</span></a>
+      <a href="https://www.uppyp.in/" target="_blank" rel="noopener" class="vmd-client-pill"><i class="bi bi-flower1" style="color:#0D9488;"></i><strong>UP PYP</strong><span>Wellness &amp; Yoga</span></a>
+      <a href="https://autrinn.com/" target="_blank" rel="noopener" class="vmd-client-pill"><i class="bi bi-cpu-fill" style="color:#6366F1;"></i><strong>Autrinn</strong><span>Business Tech</span></a>
+      <a href="http://hospital.vmdonline.cloud/" target="_blank" rel="noopener" class="vmd-client-pill"><i class="bi bi-hospital-fill" style="color:#DC2626;"></i><strong>Hospital SaaS</strong><span>SaaS System</span></a>
+      <a href="https://edtech.vmdonline.cloud/" target="_blank" rel="noopener" class="vmd-client-pill"><i class="bi bi-mortarboard-fill" style="color:#7C3AED;"></i><strong>EdTech Portal</strong><span>SaaS System</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 10. Transparent Regional Pricing Preview -->
+<section class="vmd-section vmd-section-decorated vmd-pricing-split-bg" data-pricing-switcher>
+  <div class="container">
+    <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4 vmd-reveal">
+      <div>
+        <span class="vmd-eyebrow mb-2">Transparent Starting Tiers</span>
+        <h2 class="vmd-h2 mb-2">Clear Regional Pricing in <span class="vmd-pencil-wrap">AED, USD &amp; INR<svg
+              class="vmd-pencil-svg" viewBox="0 0 220 20" fill="none" aria-hidden="true">
+              <path class="vmd-pencil-path" d="M4 12 C 65 18, 145 3, 214 10" stroke="#2563EB" stroke-width="3"
+                stroke-linecap="round" />
+              <path class="vmd-pencil-path-2" d="M18 16 C 85 20, 155 8, 206 15" stroke="#0D9488" stroke-width="2"
+                stroke-linecap="round" opacity="0.75" />
+            </svg></span></h2>
+        <p class="vmd-muted mb-0">Switch currency below to inspect starting milestone packages.</p>
+      </div>
+      <div class="vmd-tab-group" role="tablist" aria-label="Currency selector">
+        <button type="button" class="vmd-tab-btn is-active" role="tab" aria-selected="true" data-pricing-tab="AE">UAE
+          (AED)</button>
+        <button type="button" class="vmd-tab-btn" role="tab" aria-selected="false" data-pricing-tab="US">USA
+          (USD)</button>
+        <button type="button" class="vmd-tab-btn" role="tab" aria-selected="false" data-pricing-tab="IN">India
+          (INR)</button>
+      </div>
+    </div>
+
+    {% for iso, tiers in pricing_by_country.items %}
+    <div class="row g-4" data-pricing-panel="{{ iso }}" {% if iso != "AE" %}hidden{% endif %}>
+      {% for tier in tiers %}
+      <div class="col-lg-4">
+        {% include "partials/_pricing_card.html" with tier=tier %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+
+    <div class="text-center mt-4">
+      <a href="{% url 'pricing' %}" class="vmd-btn vmd-btn-outline-light">
+        Compare Full Pricing Matrix <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Insights / Resources -->
+{% if insights %}
+<section class="vmd-section vmd-section-subtle">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4 vmd-reveal">
+      <div>
+        <span class="vmd-eyebrow mb-2">Engineering &amp; Growth Notes</span>
+        <h2 class="vmd-h2 mb-0">Latest Insights <span class="vmd-pencil-wrap">from VMD<svg class="vmd-pencil-svg"
+              viewBox="0 0 180 20" fill="none" aria-hidden="true">
+              <path class="vmd-pencil-path" d="M4 12 Q 82 3 156 9" stroke="#2563EB" stroke-width="3"
+                stroke-linecap="round" />
+              <path class="vmd-pencil-path-2" d="M14 17 Q 85 10 148 15" stroke="#0B1228" stroke-width="2"
+                stroke-linecap="round" opacity="0.75" />
+              <circle cx="168" cy="10" r="2.8" fill="#2563EB" />
+            </svg></span></h2>
+      </div>
+      <a href="{% url 'insights_list' %}" class="vmd-btn vmd-btn-outline-light">All Insights</a>
+    </div>
+
+    <div class="row g-5">
+      {% for post in insights %}
+      <div class="col-lg-4 vmd-reveal">
+        <article class="vmd-editorial-col position-relative">
+          <div class="d-flex align-items-center justify-content-between small vmd-muted mb-2">
+            <span class="fw-semibold" style="color: var(--vmd-primary);">{{ post.category }}</span>
+            <span>{{ post.read_minutes }} min read</span>
+          </div>
+          <h3 class="h5 mb-2">
+            <a href="{% url 'insight_detail' post.slug %}" class="text-dark stretched-link">{{ post.title }}</a>
+          </h3>
+          <p class="small vmd-muted mb-0 flex-grow-1">{{ post.excerpt }}</p>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 11. Staggered Left/Right Partnership Bands (White-Label + Dedicated Teams) -->
+<section class="vmd-section">
+  <div class="container">
+    <div class="text-center mb-5 vmd-reveal">
+      <span class="vmd-eyebrow mb-2">Agency &amp; Team Capacity</span>
+      <h2 class="vmd-h2 mb-0">Scale Without <span class="vmd-pencil-wrap">Overhead<svg class="vmd-pencil-svg"
+            viewBox="0 0 180 18" fill="none" aria-hidden="true">
+            <path class="vmd-pencil-path" d="M3 13 Q 85 2 172 10 M163 5 L174 10 L164 15" stroke="#2563EB"
+              stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></span></h2>
+    </div>
+
+    <div class="d-grid gap-4">
+      <div class="vmd-band vmd-band-left vmd-reveal-left">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="badge bg-white text-primary fw-bold mb-2">WHITE-LABEL PODS</span>
+            <h3 class="h3 text-white mb-2">Confidential Agency Delivery Under Your Brand</h3>
+            <p class="small mb-3" style="color: #DBEAFE;">24–48h scoping, neutral staging URLs, strict mutual NDA, and
+              zero end-client contact.</p>
+            <a href="{% url 'partnership_whitelabel' %}" class="vmd-btn vmd-btn-outline-light btn-sm">Explore
+              White-Label Pods &rarr;</a>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <span class="vmd-mono small text-white-50">UAE (+1.5h) &bull; US Morning Overlap</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hand-drawn Pencil Wire Connector between White-Label Pods & Dedicated Teams -->
+      <div class="d-none d-lg-flex justify-content-center my-n2 vmd-reveal">
+        <svg class="vmd-wire-between" width="240" height="58" viewBox="0 0 240 58" fill="none" aria-hidden="true">
+          <path class="vmd-pencil-path" d="M36 4 C 55 34, 185 22, 204 52 M194 47 L205 53 L207 41" stroke="#2563EB"
+            stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="vmd-band vmd-band-right vmd-reveal-right">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <span class="vmd-mono small text-white-50">Slack &bull; GitHub &bull; Weekly Sprints</span>
+          </div>
+          <div class="col-lg-7 text-lg-end">
+            <span class="badge bg-white text-dark fw-bold mb-2">DEDICATED TEAMS</span>
+            <h3 class="h3 text-white mb-2">Virtual Dedicated Engineers &amp; UI/UX Designers</h3>
+            <p class="small mb-3" style="color: #CBD5E1;">Senior Python/Django and frontend talent embedded directly
+              into your workflow.</p>
+            <a href="{% url 'dedicated_teams' %}" class="vmd-btn vmd-btn-outline-light btn-sm">Explore Dedicated Teams
+              &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11.5 Founder's Desk Preview (Full-Bleed Infinity Background) -->
+<section class="position-relative overflow-hidden py-5 border-top d-flex align-items-start align-items-lg-center" style="min-height:440px;background:#EEF3FF;">
+  <img src="{% static 'img/infinity_desktop.png' %}" alt="VMD Glass Infinity Sculpture" class="position-absolute top-0 start-0 w-100 h-100 d-none d-lg-block" style="object-fit:cover;object-position:center;z-index:0;" loading="lazy">
+  <img src="{% static 'img/infinity_mobile.png' %}" alt="VMD Glass Infinity Sculpture" class="position-absolute bottom-0 start-0 w-100 d-lg-none" style="height:260px;object-fit:cover;object-position:center bottom;z-index:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 28%);mask-image:linear-gradient(to bottom,transparent 0%,black 28%);" loading="lazy">
+  <div class="container position-relative py-lg-3 pb-5 pb-lg-3" style="z-index:1;margin-bottom:170px;">
+    <div class="col-lg-6">
+      <span class="vmd-eyebrow mb-2" style="background:rgba(49,88,237,.14);color:#3158ED;">Founder's Desk</span>
+      <h2 class="vmd-h2 mb-3">A Note from the Founder</h2>
+      <p class="mb-3" style="color:#1E293B;max-width:52ch;font-weight:500;">
+        "I started building VMD around a simple idea: businesses deserve technology that is thoughtfully designed, strategically developed and genuinely useful — digital systems that continue to deliver value long after launch."
+      </p>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2">
+        <div>
+          <img src="{% static 'img/sign-divy.png' %}" alt="Divy Mohan Singh Signature" height="38" style="height:38px;width:auto;display:block;margin-bottom:4px;" loading="lazy">
+          <strong class="d-block small" style="color:#111A38;">Divy Mohan Singh</strong>
+          <span class="small" style="color:#475569;">Founder &amp; CEO | VMD Online</span>
+        </div>
+        <a href="{% url 'founders_desk' %}" class="vmd-btn vmd-btn-navy rounded-pill px-4">
+          Read Full Note <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Strong Consultation CTA with Hand-Drawn Curly Pencil Pointer -->
+<section class="vmd-section vmd-section-dark">
+  <div class="container text-center" style="max-width: 760px;">
+    <span class="vmd-eyebrow mb-3">Ready to Scope?</span>
+    <h2 class="vmd-h2 mb-3">Turn Scattered Ideas into Shipped, Revenue-Ready Systems.</h2>
+    <p class="vmd-muted mb-4">Schedule a 20-minute architecture or partnership call — receive clear deliverables,
+      timeline, and AED/USD/INR investment within 48 hours.</p>
+    <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 position-relative">
+      <button type="button" class="vmd-btn vmd-btn-navy" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal"
+        data-vmd-modal-trigger data-vmd-track="GENERAL">
+        Start Your Project <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+      </button>
+      <svg class="d-none d-md-inline-block" width="64" height="44" viewBox="0 0 64 44" fill="none" aria-hidden="true">
+        <path d="M58 6 C 42 4, 34 20, 44 26 C 52 30, 50 16, 36 18 C 22 20, 16 30, 8 34 M16 28 L6 35 L17 39"
+          stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <a href="https://wa.me/{{ vmd_brand.whatsapp_number }}" target="_blank" rel="noopener"
+        class="vmd-btn vmd-btn-outline-light">
+        <i class="bi bi-whatsapp text-primary" aria-hidden="true"></i> Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+<script type="module">
+  (async () => {
+    const canvas = document.getElementById('vmdHero3D');
+    if (!canvas) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(44, canvas.clientWidth / (canvas.clientHeight || 1), 0.5, 100);
+      camera.position.set(0, 0, 9.2);
+
+      const group = new THREE.Group();
+      group.position.x = window.innerWidth >= 992 ? 0.9 : 0.55;
+
+      // Single merged LineSegments + 1 ShaderMaterial (1 draw call, 0 WebGL uniform errors)
+      const streamCount = 140;
+      const segs = 48;
+      const lineUniforms = { uTime: { value: 0 } };
+      const lineColors = [new THREE.Color(0x60A5FA), new THREE.Color(0x3158ED), new THREE.Color(0x93C5FD), new THREE.Color(0x3B82F6)];
+      const positions = [];
+      const uAttrs = [];
+      const cAttrs = [];
+
+      for (let s = 0; s < streamCount; s++) {
+        const angle = (s / streamCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+        const spreadTop = 2.8 + Math.random() * 2.8;
+        const spreadBot = 2.4 + Math.random() * 2.4;
+        const waist = 0.04 + Math.random() * 0.16;
+        const pts = [];
+        for (let i = 0; i <= 40; i++) {
+          const u = i / 40;
+          const y = (u - 0.5) * 9.6;
+          const pinch = Math.pow(Math.abs(u - 0.5) * 2, 2.1);
+          const r = waist + pinch * (u > 0.5 ? spreadTop : spreadBot);
+          const twist = angle + (u - 0.5) * 1.65;
+          pts.push(new THREE.Vector3(Math.cos(twist) * r, y, Math.sin(twist) * r));
+        }
+        const sampled = new THREE.CatmullRomCurve3(pts).getPoints(segs);
+        const col = lineColors[s % lineColors.length];
+        for (let i = 0; i < sampled.length - 1; i++) {
+          const p0 = sampled[i], p1 = sampled[i + 1];
+          positions.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z);
+          uAttrs.push(i / (sampled.length - 1), (i + 1) / (sampled.length - 1));
+          cAttrs.push(col.r, col.g, col.b, col.r, col.g, col.b);
+        }
+      }
+
+      const mergedGeo = new THREE.BufferGeometry();
+      mergedGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      mergedGeo.setAttribute('aU', new THREE.Float32BufferAttribute(uAttrs, 1));
+      mergedGeo.setAttribute('aColor', new THREE.Float32BufferAttribute(cAttrs, 3));
+
+      const mergedMat = new THREE.ShaderMaterial({
+        uniforms: lineUniforms,
+        vertexShader: `
+          attribute float aU;
+          attribute vec3 aColor;
+          varying float vU;
+          varying vec3 vColor;
+          void main() {
+            vU = aU;
+            vColor = aColor;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          varying float vU;
+          varying vec3 vColor;
+          void main() {
+            float wave = pow(0.5 + 0.5 * cos((vU - uTime * 0.18) * 6.2831853), 6.0);
+            vec3 col = mix(vColor, vec3(1.0), wave * 0.8);
+            float alpha = 0.06 + wave * 0.48;
+            gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.65));
+          }
+        `,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      group.add(new THREE.LineSegments(mergedGeo, mergedMat));
+
+      // Subtle starfield particles
+      const pCount = 180;
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        pPos[i * 3] = (Math.random() - 0.5) * 14;
+        pPos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+        pPos[i * 3 + 2] = (Math.random() - 0.5) * 5;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const starCanvas = document.createElement('canvas');
+      starCanvas.width = 64; starCanvas.height = 64;
+      const sCtx = starCanvas.getContext('2d');
+      const sGrad = sCtx.createRadialGradient(32, 32, 0, 32, 32, 30);
+      sGrad.addColorStop(0, 'rgba(255,255,255,1)');
+      sGrad.addColorStop(0.22, 'rgba(147,197,253,0.75)');
+      sGrad.addColorStop(1, 'rgba(147,197,253,0)');
+      sCtx.fillStyle = sGrad;
+      sCtx.beginPath();
+      sCtx.moveTo(32, 2); sCtx.quadraticCurveTo(34, 30, 62, 32);
+      sCtx.quadraticCurveTo(34, 34, 32, 62); sCtx.quadraticCurveTo(30, 34, 2, 32);
+      sCtx.quadraticCurveTo(30, 30, 32, 2);
+      sCtx.fill();
+      const stars = new THREE.Points(pGeo, new THREE.PointsMaterial({
+        map: new THREE.CanvasTexture(starCanvas),
+        size: window.innerWidth < 768 ? 0.19 : 0.14,
+        transparent: true,
+        opacity: 0.78,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      scene.add(stars, group);
+
+      let targetX = 0, targetY = 0;
+      window.addEventListener('pointermove', (e) => {
+        if (reduced) return;
+        targetX = ((e.clientX / window.innerWidth) - 0.5) * 1.1;
+        targetY = ((e.clientY / window.innerHeight) - 0.5) * 0.7;
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (reduced || !e.touches || !e.touches[0]) return;
+        targetX = ((e.touches[0].clientX / window.innerWidth) - 0.5) * 1.4;
+        targetY = ((e.touches[0].clientY / window.innerHeight) - 0.5) * 0.9;
+      }, { passive: true });
+
+      const resize = () => {
+        const w = canvas.clientWidth || 800;
+        const h = canvas.clientHeight || 600;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        group.position.x = window.innerWidth >= 992 ? 0.9 : 0.55;
+      };
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      const animate = (now) => {
+        lineUniforms.uTime.value = (now || performance.now()) * 0.001;
+        if (!reduced) {
+          group.rotation.y += 0.0008;
+          stars.rotation.y -= 0.00025;
+          stars.rotation.x += 0.00008;
+          stars.position.x += (targetX * 1.2 - stars.position.x) * 0.04;
+          stars.position.y += (-targetY * 0.9 - stars.position.y) * 0.04;
+        }
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      };
+      animate();
+    } catch (e) { /* graceful no-op if offline */ }
+    const rubber = document.querySelector('.vmd-scale-rubber');
+    if (rubber && 'IntersectionObserver' in window) {
+      const rIo = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            rubber.classList.remove('is-stretch');
+            void rubber.offsetWidth;
+            rubber.classList.add('is-stretch');
+          }
+        });
+      }, { threshold: 0.2, rootMargin: '0px 0px -30% 0px' });
+      rIo.observe(rubber);
+    }
+    document.querySelectorAll('.vmd-client-marquee-wrap').forEach((wrap) => {
+      wrap.addEventListener('touchstart', () => wrap.classList.add('is-paused'), { passive: true });
+      wrap.addEventListener('touchend', () => wrap.classList.remove('is-paused'), { passive: true });
+      wrap.addEventListener('pointerdown', () => wrap.classList.add('is-paused'), { passive: true });
+      wrap.addEventListener('pointerup', () => wrap.classList.remove('is-paused'), { passive: true });
+    });
+  })();
+</script>
+<script type="module">
+  (async () => {
+    const canvas = document.getElementById('vmdHero3D');
+    if (!canvas) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(44, canvas.clientWidth / (canvas.clientHeight || 1), 0.5, 100);
+      camera.position.set(0, 0, 9.2);
+
+      const group = new THREE.Group();
+      group.position.x = window.innerWidth >= 992 ? 0.9 : 0.55;
+
+      // Single merged LineSegments + 1 ShaderMaterial (1 draw call, 0 WebGL uniform errors)
+      const streamCount = 140;
+      const segs = 48;
+      const lineUniforms = { uTime: { value: 0 } };
+      const lineColors = [new THREE.Color(0x60A5FA), new THREE.Color(0x3158ED), new THREE.Color(0x93C5FD), new THREE.Color(0x3B82F6)];
+      const positions = [];
+      const uAttrs = [];
+      const cAttrs = [];
+
+      for (let s = 0; s < streamCount; s++) {
+        const angle = (s / streamCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+        const spreadTop = 2.8 + Math.random() * 2.8;
+        const spreadBot = 2.4 + Math.random() * 2.4;
+        const waist = 0.04 + Math.random() * 0.16;
+        const pts = [];
+        for (let i = 0; i <= 40; i++) {
+          const u = i / 40;
+          const y = (u - 0.5) * 9.6;
+          const pinch = Math.pow(Math.abs(u - 0.5) * 2, 2.1);
+          const r = waist + pinch * (u > 0.5 ? spreadTop : spreadBot);
+          const twist = angle + (u - 0.5) * 1.65;
+          pts.push(new THREE.Vector3(Math.cos(twist) * r, y, Math.sin(twist) * r));
+        }
+        const sampled = new THREE.CatmullRomCurve3(pts).getPoints(segs);
+        const col = lineColors[s % lineColors.length];
+        for (let i = 0; i < sampled.length - 1; i++) {
+          const p0 = sampled[i], p1 = sampled[i + 1];
+          positions.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z);
+          uAttrs.push(i / (sampled.length - 1), (i + 1) / (sampled.length - 1));
+          cAttrs.push(col.r, col.g, col.b, col.r, col.g, col.b);
+        }
+      }
+
+      const mergedGeo = new THREE.BufferGeometry();
+      mergedGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      mergedGeo.setAttribute('aU', new THREE.Float32BufferAttribute(uAttrs, 1));
+      mergedGeo.setAttribute('aColor', new THREE.Float32BufferAttribute(cAttrs, 3));
+
+      const mergedMat = new THREE.ShaderMaterial({
+        uniforms: lineUniforms,
+        vertexShader: `
+          attribute float aU;
+          attribute vec3 aColor;
+          varying float vU;
+          varying vec3 vColor;
+          void main() {
+            vU = aU;
+            vColor = aColor;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          varying float vU;
+          varying vec3 vColor;
+          void main() {
+            float wave = pow(0.5 + 0.5 * cos((vU - uTime * 0.18) * 6.2831853), 6.0);
+            vec3 col = mix(vColor, vec3(1.0), wave * 0.8);
+            float alpha = 0.06 + wave * 0.48;
+            gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.65));
+          }
+        `,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      group.add(new THREE.LineSegments(mergedGeo, mergedMat));
+
+      // Subtle starfield particles
+      const pCount = 180;
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        pPos[i * 3] = (Math.random() - 0.5) * 14;
+        pPos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+        pPos[i * 3 + 2] = (Math.random() - 0.5) * 5;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const starCanvas = document.createElement('canvas');
+      starCanvas.width = 64; starCanvas.height = 64;
+      const sCtx = starCanvas.getContext('2d');
+      const sGrad = sCtx.createRadialGradient(32, 32, 0, 32, 32, 30);
+      sGrad.addColorStop(0, 'rgba(255,255,255,1)');
+      sGrad.addColorStop(0.22, 'rgba(147,197,253,0.75)');
+      sGrad.addColorStop(1, 'rgba(147,197,253,0)');
+      sCtx.fillStyle = sGrad;
+      sCtx.beginPath();
+      sCtx.moveTo(32, 2); sCtx.quadraticCurveTo(34, 30, 62, 32);
+      sCtx.quadraticCurveTo(34, 34, 32, 62); sCtx.quadraticCurveTo(30, 34, 2, 32);
+      sCtx.quadraticCurveTo(30, 30, 32, 2);
+      sCtx.fill();
+      const stars = new THREE.Points(pGeo, new THREE.PointsMaterial({
+        map: new THREE.CanvasTexture(starCanvas),
+        size: window.innerWidth < 768 ? 0.19 : 0.14,
+        transparent: true,
+        opacity: 0.78,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      scene.add(stars, group);
+
+      let targetX = 0, targetY = 0;
+      window.addEventListener('pointermove', (e) => {
+        if (reduced) return;
+        targetX = ((e.clientX / window.innerWidth) - 0.5) * 1.1;
+        targetY = ((e.clientY / window.innerHeight) - 0.5) * 0.7;
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (reduced || !e.touches || !e.touches[0]) return;
+        targetX = ((e.touches[0].clientX / window.innerWidth) - 0.5) * 1.4;
+        targetY = ((e.touches[0].clientY / window.innerHeight) - 0.5) * 0.9;
+      }, { passive: true });
+
+      const resize = () => {
+        const w = canvas.clientWidth || 800;
+        const h = canvas.clientHeight || 600;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        group.position.x = window.innerWidth >= 992 ? 0.9 : 0.55;
+      };
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      const animate = (now) => {
+        lineUniforms.uTime.value = (now || performance.now()) * 0.001;
+        if (!reduced) {
+          group.rotation.y += 0.0008;
+          stars.rotation.y -= 0.00025;
+          stars.rotation.x += 0.00008;
+          stars.position.x += (targetX * 1.2 - stars.position.x) * 0.04;
+          stars.position.y += (-targetY * 0.9 - stars.position.y) * 0.04;
+        }
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      };
+      animate();
+    } catch (e) { /* graceful no-op if offline */ }
+    const rubber = document.querySelector('.vmd-scale-rubber');
+    if (rubber && 'IntersectionObserver' in window) {
+      const rIo = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            rubber.classList.remove('is-stretch');
+            void rubber.offsetWidth;
+            rubber.classList.add('is-stretch');
+          }
+        });
+      }, { threshold: 0.2, rootMargin: '0px 0px -30% 0px' });
+      rIo.observe(rubber);
+    }
+    document.querySelectorAll('.vmd-client-marquee-wrap').forEach((wrap) => {
+      wrap.addEventListener('touchstart', () => wrap.classList.add('is-paused'), { passive: true });
+      wrap.addEventListener('touchend', () => wrap.classList.remove('is-paused'), { passive: true });
+      wrap.addEventListener('pointerdown', () => wrap.classList.add('is-paused'), { passive: true });
+      wrap.addEventListener('pointerup', () => wrap.classList.remove('is-paused'), { passive: true });
+    });
+  })();
+</script>
+<script>
+  (() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = document.querySelectorAll('[data-vmd-3d-stand]');
+    if (!els.length) return;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight || 800;
+      const center = vh * 0.5;
+      els.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const elCenter = rect.top + rect.height * 0.5;
+        const raw = (elCenter - center) / (vh * 0.55);
+        const clamped = Math.max(-1, Math.min(1, raw));
+        if (clamped >= 0) {
+          const maxAngle = window.innerWidth < 768 ? 48 : 78;
+          const rotX = (clamped * maxAngle).toFixed(2);
+          const rotY = (-clamped * 8).toFixed(2);
+          const rotZ = (clamped * 4).toFixed(2);
+          const scale = (1 - clamped * 0.1).toFixed(3);
+          el.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
+        } else {
+          const rotX = (clamped * 18).toFixed(2);
+          const scale = (1 + clamped * 0.04).toFixed(3);
+          el.style.transform = `rotateX(${rotX}deg) scale(${scale})`;
+        }
+      });
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+    const rubber = document.querySelector('.vmd-scale-rubber');
+    if (rubber && 'IntersectionObserver' in window) {
+      const rIo = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            rubber.classList.remove('is-stretch');
+            void rubber.offsetWidth;
+            rubber.classList.add('is-stretch');
+          }
+        });
+      }, { threshold: 0.2, rootMargin: '0px 0px -30% 0px' });
+      rIo.observe(rubber);
+    }
+    document.querySelectorAll('.vmd-client-marquee-wrap').forEach((wrap) => {
+      wrap.addEventListener('touchstart', () => wrap.classList.add('is-paused'), { passive: true });
+      wrap.addEventListener('touchend', () => wrap.classList.remove('is-paused'), { passive: true });
+      wrap.addEventListener('pointerdown', () => wrap.classList.add('is-paused'), { passive: true });
+      wrap.addEventListener('pointerup', () => wrap.classList.remove('is-paused'), { passive: true });
+    });
+  })();
+</script>
+<style>
+  .vmd-industry-list{overflow:hidden}
+  .vmd-industry-item{opacity:0;transition:transform 1.25s cubic-bezier(.16,1,.3,1),opacity 1.1s ease;will-change:transform,opacity}
+  .vmd-editorial-list{overflow:hidden}
+  .vmd-editorial-row{opacity:0;transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity .95s ease;will-change:transform,opacity}
+  .vmd-editorial-row:nth-child(odd){transform:translateX(-40px)}
+  .vmd-editorial-row:nth-child(even){transform:translateX(40px)}
+  .vmd-editorial-row.is-in{opacity:1;transform:translateX(0)}
+  .vmd-industry-item:nth-child(odd){transform:translateX(-36px)}
+  .vmd-industry-item:nth-child(even){transform:translateX(36px)}
+  .vmd-industry-item.is-in{opacity:1;transform:translateX(0)}
+  .vmd-stages{perspective:1000px;transform-style:preserve-3d}
+  .vmd-stage{transform-origin:center bottom;will-change:transform;transition:transform .12s linear}
+  .vmd-editorial-col{background:#FFFFFF;border:1px solid rgba(17,26,56,.09);border-radius:16px;padding:28px;box-shadow:0 12px 30px rgba(17,26,56,.05);transition:transform .25s ease,box-shadow .25s ease}
+  .vmd-editorial-col:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(17,26,56,.09)}
+  .vmd-editorial-col.is-featured{background:linear-gradient(155deg,#111A38 0%,#172554 100%);color:#F5F7FF;border-color:rgba(49,88,237,.45);box-shadow:0 24px 52px rgba(17,26,56,.22)}
+  .vmd-editorial-col.is-featured h3,.vmd-editorial-col.is-featured li{color:#F5F7FF!important}
+  .vmd-editorial-col.is-featured .vmd-muted{color:#CBD5E1!important}
+  .vmd-editorial-col.is-featured .text-primary{color:#93C5FD!important}
+  .vmd-editorial-col.is-featured .vmd-btn-navy{background:#3158ED;border-color:#3158ED;color:#FFFFFF}
+  .vmd-editorial-col.is-featured .vmd-btn-navy:hover{background:#2546C7}
+  /* Thematic Section Background Animations (GPU-composited, pointer-events:none) */
+  .vmd-section-subtle,.vmd-architecture{position:relative;overflow:hidden}
+  .vmd-section-subtle::before{content:"";position:absolute;inset:-40px;background-image:linear-gradient(rgba(49,88,237,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(49,88,237,.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0;animation:vmdBlueprintDrift 24s linear infinite}
+  .vmd-section-subtle>.container,.vmd-architecture>.container{position:relative;z-index:1}
+  .vmd-architecture::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-80px;border-radius:50%;background:radial-gradient(circle,rgba(49,88,237,.08) 0%,transparent 70%);pointer-events:none;z-index:0;animation:vmdNodePulse 9s ease-in-out infinite alternate}
+  @keyframes vmdBlueprintDrift{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(48px,48px,0)}}
+  @keyframes vmdNodePulse{0%{transform:scale(.92) translateY(0);opacity:.6}100%{transform:scale(1.12) translateY(24px);opacity:1}}
+  .vmd-scale-rubber{display:inline-block;transform-origin:left center}
+  .vmd-scale-rubber.is-stretch{animation:vmdRubberSnap .95s cubic-bezier(.22,1,.36,1)}
+  .vmd-client-marquee-wrap{overflow:hidden;position:relative;z-index:1}
+  .vmd-client-marquee-track{display:flex;align-items:center;gap:14px;width:max-content;animation:vmdLogoMarquee 32s linear infinite}
+  .vmd-client-marquee-wrap:hover .vmd-client-marquee-track{animation-play-state:paused}
+  .vmd-client-pill{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:140px;padding:10px 18px;border:none;background:transparent;color:#111A38;text-decoration:none;font-size:13.5px;white-space:nowrap;transition:transform .2s,opacity .2s}
+  .vmd-client-pill i{font-size:34px;color:#3158ED;margin-bottom:4px}
+  .vmd-client-pill span{color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  .vmd-client-pill:hover{transform:translateY(-3px);opacity:.85;color:#111A38}
+  @keyframes vmdLogoMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  @keyframes vmdRubberSnap{0%{transform:scaleX(1)}30%{transform:scaleX(1.22) scaleY(.9)}55%{transform:scaleX(.94) scaleY(1.04)}75%{transform:scaleX(1.05)}100%{transform:scaleX(1)}}
+  @media(prefers-reduced-motion:reduce){.vmd-section-subtle::before,.vmd-architecture::before,.vmd-scale-rubber.is-stretch{animation:none}}
+  .vmd-capability-strip{padding:14px 0!important;font-weight:700;color:#111A38}
+  .vmd-market-content h3{font-size:1.45rem!important}
+  .vmd-market-content .vmd-region{font-size:.95rem!important}
+  .vmd-market-content p{font-size:1.02rem!important;line-height:1.65!important}
+  .vmd-capability-strip i{color:#3158ED;font-size:15px}
+  .vmd-three-bang{display:inline-block;animation:vmdThreeBang .7s cubic-bezier(.16,1,.3,1) both}
+  @keyframes vmdThreeBang{0%{opacity:0;transform:translateY(-24px) scale(1.22)}100%{opacity:1;transform:translateY(0) scale(1)}}
+  @media(max-width:575.98px){.vmd-cinema-hero{min-height:auto;padding:44px 0 40px!important}.vmd-ember-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin-top:24px!important}.vmd-ember-card{padding:12px 10px!important}.vmd-ember-val{font-size:1.25rem!important}.vmd-ember-lbl{font-size:10.5px!important;line-height:1.3}.vmd-capability-track span{font-size:13px!important;font-weight:700;color:#111A38}}
+  @media(max-width:991.98px){.vmd-architecture{padding-bottom:24px!important}.vmd-global-section{padding-top:24px!important;padding-bottom:8px!important}.vmd-global-markets{margin-bottom:0!important;padding-bottom:0!important}.vmd-market-card{min-height:auto!important;padding-bottom:16px!important}.vmd-market-content{padding-bottom:12px!important}.vmd-section{padding-top:24px!important;padding-bottom:28px!important}}
+  @media(prefers-reduced-motion:reduce){.vmd-industry-item{opacity:1!important;transform:none!important;transition:none!important}.vmd-stage{transform:none!important}}
+</style>
+<script>
+  (() => {
+    const items = document.querySelectorAll('.vmd-industry-item, .vmd-editorial-row');
+    if (items.length) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -30% 0px' });
+        items.forEach((el) => io.observe(el));
+      }
+    }
+
+    const stages = document.querySelectorAll('.vmd-stage');
+    if (stages.length) {
+      let ticking = false;
+      const updateStages = () => {
+        ticking = false;
+        const vh = window.innerHeight || 800;
+        const thresholdY = vh * 0.72;
+        stages.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          const progress = Math.max(0, Math.min(1, (thresholdY - rect.top) / (vh * 0.35)));
+          const rotX = ((1 - progress) * 65).toFixed(2);
+          const transZ = ((1 - progress) * -36).toFixed(1);
+          el.style.transform = `perspective(900px) rotateX(${rotX}deg) translateZ(${transZ}px)`;
+        });
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateStages); }
+      }, { passive: true });
+      updateStages();
+    }
+    const rubber = document.querySelector('.vmd-scale-rubber');
+    if (rubber && 'IntersectionObserver' in window) {
+      const rIo = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            rubber.classList.remove('is-stretch');
+            void rubber.offsetWidth;
+            rubber.classList.add('is-stretch');
+          }
+        });
+      }, { threshold: 0.2, rootMargin: '0px 0px -30% 0px' });
+      rIo.observe(rubber);
+    }
+    document.querySelectorAll('.vmd-client-marquee-wrap').forEach((wrap) => {
+      wrap.addEventListener('touchstart', () => wrap.classList.add('is-paused'), { passive: true });
+      wrap.addEventListener('touchend', () => wrap.classList.remove('is-paused'), { passive: true });
+      wrap.addEventListener('pointerdown', () => wrap.classList.add('is-paused'), { passive: true });
+      wrap.addEventListener('pointerup', () => wrap.classList.remove('is-paused'), { passive: true });
+    });
+  })();
+</script>
+{% endblock %}

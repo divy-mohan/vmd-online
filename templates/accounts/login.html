@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-section">
+  <div class="container py-4" style="max-width: 460px;">
+    <div class="vmd-card">
+      <span class="vmd-eyebrow mb-2 align-self-start">Authenticated Access</span>
+      <h1 class="h3 mb-2">VMD Workspace &amp; Client Portal</h1>
+      <p class="small vmd-muted mb-4">Sign in to access internal agency operations or your isolated client deliverable portal.</p>
+      <form method="post">
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <div class="mb-3">
+          <label class="form-label small fw-semibold" for="id_username">Username</label>
+          <input type="text" name="username" id="id_username" class="form-control vmd-input" required autofocus>
+        </div>
+        <div class="mb-4">
+          <label class="form-label small fw-semibold" for="id_password">Password</label>
+          <input type="password" name="password" id="id_password" class="form-control vmd-input" required>
+        </div>
+        <button type="submit" class="vmd-btn vmd-btn-primary w-100">Sign In</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

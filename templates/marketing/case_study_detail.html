@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="mb-3 small">
+      <a href="{% url 'home' %}" class="text-white-50">Home</a> <span class="text-white-50 mx-1">/</span>
+      <a href="{% url 'work_list' %}" class="text-white-50">Work</a> <span class="text-white-50 mx-1">/</span>
+      <span class="text-white">{{ project.title }}</span>
+    </nav>
+    <span class="vmd-eyebrow mb-3">{{ project.get_record_type_display }} &bull; {{ project.industry }}</span>
+    <h1 class="vmd-h1 text-white mb-3">{{ project.title }}</h1>
+    <p class="vmd-hero-lead mb-4">{{ project.summary }}</p>
+    <div class="d-flex flex-wrap gap-3">
+      {% if project.live_url %}
+        <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="vmd-btn vmd-btn-warm">
+          Visit Live Site <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        </a>
+      {% endif %}
+      <button type="button" class="vmd-btn vmd-btn-outline-dark" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger>
+        Discuss Similar Scope
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <div class="row g-4 mb-5">
+      <div class="col-lg-6">
+        <div class="vmd-card">
+          <h2 class="h4 mb-3">Problem Context</h2>
+          <p class="vmd-muted mb-0">{{ project.problem }}</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="vmd-card">
+          <h2 class="h4 mb-3">Solution Architecture</h2>
+          <p class="vmd-muted mb-0">{{ project.solution }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-lg-7">
+        <div class="vmd-card">
+          <h2 class="h4 mb-3">Key Deliverables</h2>
+          <ul class="list-unstyled d-grid gap-2 mb-0">
+            {% for d in project.deliverables %}
+              <li class="d-flex gap-2">
+                <i class="bi bi-check-circle-fill mt-1" style="color: var(--vmd-accent);" aria-hidden="true"></i>
+                <span>{{ d }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="vmd-card">
+          <h2 class="h4 mb-3">Stack &amp; Verification</h2>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            {% for s in project.stack %}
+              <span class="badge bg-light text-dark border px-2 py-2">{{ s }}</span>
+            {% endfor %}
+          </div>
+          <p class="small vmd-muted mb-0"><strong>Note:</strong> {{ project.outcome_note }}</p>
+        </div>
+      </div>
+    </div>
+
+    {% if related_projects %}
+      <h2 class="vmd-h2 mb-4">More Work &amp; Blueprints</h2>
+      <div class="row g-4">
+        {% for rel in related_projects %}
+          <div class="col-md-4">{% include "partials/_project_card.html" with project=rel %}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

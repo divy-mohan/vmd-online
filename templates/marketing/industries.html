@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">Industry &amp; Vertical Platforms</span>
+    <h1 class="vmd-h1 text-white mb-3">Domain-Specific Architecture: EduCore OS, CareFlow OS &amp; Executive Real Estate.</h1>
+    <p class="vmd-hero-lead mb-4">
+      Our Engineering Blueprints solve industry bottlenecks with single-source-of-truth databases — clearly labeled as demo architectures ready to deploy and customize for your organization.
+    </p>
+    <button type="button" class="vmd-btn vmd-btn-warm" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="EDUCORE_INSTITUTION">
+      Request Live Architecture Walkthrough
+    </button>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <h2 class="vmd-h2 mb-4">Engineering Blueprints (Reference Systems)</h2>
+    <div class="row g-4 mb-5">
+      {% for project in blueprints %}
+        <div class="col-lg-4">{% include "partials/_project_card.html" with project=project %}</div>
+      {% endfor %}
+    </div>
+
+    {% if live_examples %}
+      <h2 class="vmd-h2 mb-4">Verified Live Sector Deployments</h2>
+      <div class="row g-4">
+        {% for project in live_examples %}
+          <div class="col-md-6 col-lg-3">{% include "partials/_project_card.html" with project=project %}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

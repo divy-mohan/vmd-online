@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">About VMD &bull; {{ vmd_brand.legal_name }}</span>
+    <h1 class="vmd-h1 text-white mb-3">Engineering-Led Digital Agency Built on Verifiable Craft.</h1>
+    <p class="vmd-hero-lead mb-4">
+      VMD is the global digital agency brand of <strong>{{ vmd_brand.legal_name }}</strong> (MSME UDYAM: <span class="vmd-mono">{{ vmd_brand.udyam_no }}</span>, incorporated {{ vmd_brand.incorporation_date }}), serving organizations across UAE, USA, and India.
+    </p>
+    <div class="vmd-trust-bar">
+      <span class="vmd-trust-item"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i> IIT Madras Engineering Leadership</span>
+      <span class="vmd-trust-item"><i class="bi bi-shield-check" aria-hidden="true"></i> Zero Fabricated Metrics</span>
+      <span class="vmd-trust-item"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Lucknow &amp; Sitapur Base</span>
+    </div>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <div class="row g-4 align-items-center mb-5">
+      <div class="col-lg-7">
+        <span class="vmd-eyebrow mb-2">Leadership &amp; Accountability</span>
+        <h2 class="vmd-h2 mb-3">Real People, Real Registration, Direct Ownership.</h2>
+        <p class="vmd-muted">
+          Instead of hiding behind anonymous agency shells or inflated "500+ projects" claims, VMD operates transparently. Every client engagement is backed by formal quotations, milestone scope agreements, 3 structured revision rounds, and full source-code ownership upon payment clearance.
+        </p>
+      </div>
+      <div class="col-lg-5">
+        <div class="vmd-card">
+          <h3 class="h6 text-uppercase text-muted mb-3">Verified Registration</h3>
+          <ul class="list-unstyled d-grid gap-2 small mb-0">
+            <li><strong>Brand:</strong> VMD (vmdonline.in)</li>
+            <li><strong>Legal Name:</strong> {{ vmd_brand.legal_name }}</li>
+            <li><strong>UDYAM Reg.:</strong> <span class="vmd-mono">{{ vmd_brand.udyam_no }}</span></li>
+            <li><strong>Lucknow Office:</strong> {{ vmd_brand.lucknow_office }}</li>
+          </ul>
+          <a href="{% url 'founders_desk' %}" class="vmd-btn vmd-btn-navy btn-sm mt-3">
+            Read Founder's Desk <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="vmd-card">
+          <span class="badge text-bg-primary align-self-start mb-3">Founder &amp; Lead Engineer</span>
+          <h3 class="h4 mb-1">Divya Mohan Singh</h3>
+          <p class="small fw-semibold mb-3" style="color: var(--vmd-accent);">IIT Madras Alumnus &bull; Systems &amp; Django Architecture</p>
+          <p class="small vmd-muted mb-0">
+            Leads technical architecture, Python/Django SaaS &amp; ERP builds, security hardening, and white-label engineering pods for UAE, US, and Indian clients.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="vmd-card">
+          <span class="badge text-bg-secondary align-self-start mb-3">Creative &amp; Experience Head</span>
+          <h3 class="h4 mb-1">Shreya Singh</h3>
+          <p class="small fw-semibold mb-3" style="color: var(--vmd-accent);">Brand Identity &bull; UI/UX Systems &amp; Client Experience</p>
+          <p class="small vmd-muted mb-0">
+            Directs visual identity systems, responsive Figma UI/UX interfaces, conversion copy clarity, and intuitive role-based layouts across VMD Creative and EduCore OS.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container" style="max-width: 860px;">
+    <nav aria-label="Breadcrumb" class="mb-3 small">
+      <a href="{% url 'home' %}" class="text-white-50">Home</a> <span class="text-white-50 mx-1">/</span>
+      <a href="{% url 'insights_list' %}" class="text-white-50">Insights</a>
+    </nav>
+    <span class="vmd-eyebrow mb-3">{{ article.category }} &bull; {{ article.read_minutes }} min read</span>
+    <h1 class="vmd-h1 text-white mb-3">{{ article.title }}</h1>
+    <p class="small mb-0" style="color: #CBD5E1;">By <strong>{{ article.author_name }}</strong> ({{ article.author_role }}) &bull; {{ article.published_at|date:"F j, Y" }}</p>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container" style="max-width: 820px;">
+    <p class="lead mb-4">{{ article.excerpt }}</p>
+    <div class="d-grid gap-4">
+      {% for sec in article.sections %}
+        <div>
+          <h2 class="h4 mb-2">{{ sec.heading }}</h2>
+          <p class="vmd-muted mb-0">{{ sec.body }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="vmd-card mt-5 bg-light">
+      <h3 class="h5 mb-2">Need Architecture Advice for Your Project?</h3>
+      <p class="small vmd-muted mb-3">Speak directly with our engineering team — zero sales pressure.</p>
+      <div>
+        <button type="button" class="vmd-btn vmd-btn-primary" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger>
+          Book a 20-Min Strategy Call
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

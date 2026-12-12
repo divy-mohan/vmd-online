@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">Virtual Dedicated Resources</span>
+    <h1 class="vmd-h1 text-white mb-3">Dedicated Python/Django Engineers, UI/UX Designers &amp; Growth Specialists.</h1>
+    <p class="vmd-hero-lead mb-4">
+      Scale engineering output without local payroll overhead or unreliable freelance marketplaces. Embed VMD specialists directly into your Slack, GitHub, and sprint boards.
+    </p>
+    <button type="button" class="vmd-btn vmd-btn-warm" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="DEDICATED_TEAM" data-vmd-service="dedicated">
+      Book Resource Allocation Call
+    </button>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    {% if dedicated_tiers %}
+      <h2 class="vmd-h2 mb-4">Dedicated Monthly Allocation</h2>
+      <div class="row g-4">
+        {% for tier in dedicated_tiers %}
+          <div class="col-lg-6">{% include "partials/_pricing_card.html" with tier=tier %}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

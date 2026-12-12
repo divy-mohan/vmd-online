@@ -1,0 +1,125 @@
+{% load static %}
+<footer class="vmd-footer position-relative overflow-hidden" style="background:linear-gradient(160deg,#0B1228 0%,#111A38 55%,#172554 100%);color:#CBD5E1;padding:64px 0 32px;">
+  <style>
+    .vmd-footer h3,.vmd-footer h4,.vmd-footer .text-white{color:#F5F7FF!important}
+    .vmd-footer .vmd-muted{color:#94A3B8!important}
+    .vmd-footer .vmd-footer-link{color:#CBD5E1!important;text-decoration:none;display:inline-block;transition:transform .2s ease,color .2s ease}
+    .vmd-footer .vmd-footer-link:hover{color:#FFFFFF!important;transform:translateX(4px)}
+    .vmd-footer-waves{position:absolute;left:0;bottom:0;width:200%;height:120px;pointer-events:none;z-index:0;opacity:.32}
+    .vmd-wave-1{animation:vmdRiverFlow 12s linear infinite}
+    .vmd-wave-2{animation:vmdRiverFlow 18s linear infinite reverse}
+    @keyframes vmdRiverFlow{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    @media(prefers-reduced-motion:reduce){.vmd-wave-1,.vmd-wave-2{animation:none}}
+    .vmd-footer-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+    .vmd-footer-acc summary::-webkit-details-marker{display:none}
+    .vmd-footer-acc[open] summary .bi-chevron-down{transform:rotate(180deg)}
+    .vmd-footer-acc summary .bi-chevron-down{transition:transform .2s ease}
+  </style>
+  <svg class="vmd-footer-waves vmd-wave-1" viewBox="0 0 2880 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <path d="M0 70 Q 360 15 720 70 T 1440 70 T 2160 70 T 2880 70 L2880 120 L0 120 Z" fill="rgba(49,88,237,0.36)"/>
+  </svg>
+  <svg class="vmd-footer-waves vmd-wave-2" viewBox="0 0 2880 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <path d="M0 86 Q 360 40 720 86 T 1440 86 T 2160 86 T 2880 86 L2880 120 L0 120 Z" fill="rgba(147,197,253,0.22)"/>
+  </svg>
+  <div class="container position-relative" style="z-index:1;">
+    <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+      <!-- Column 1: Brand & Verified Legal Entity -->
+      <div class="col-lg-4 col-md-6">
+        <a href="{% url 'home' %}" class="vmd-brand-link mb-3">
+          <img src="{% static 'img/vmd-logo.png' %}" alt="VMD Digital Agency" height="68" style="height:68px!important;max-height:none!important;width:auto!important;filter:brightness(0) invert(1);" loading="lazy">
+        </a>
+        <p class="small vmd-muted mb-3">
+          {{ vmd_brand.sub_tagline }}
+        </p>
+        <div class="p-3 rounded-3 mb-3" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);">
+          <p class="small mb-1 text-white fw-semibold">Legal Entity: {{ vmd_brand.legal_name }}</p>
+          <p class="small mb-0" style="color: #5EEAD4;"><i class="bi bi-patch-check-fill me-1" aria-hidden="true"></i> {{ vmd_brand.heritage }}</p>
+        </div>
+        <div class="small vmd-muted d-grid gap-1">
+          <span><i class="bi bi-geo-alt me-1 text-info" aria-hidden="true"></i> <strong>Lucknow:</strong> {{ vmd_brand.lucknow_office }}</span>
+        </div>
+      </div>
+
+      <!-- Column 2: 6 Service Divisions -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <details class="vmd-footer-acc" open>
+          <summary class="h6 text-white text-uppercase fw-bold mb-3" style="letter-spacing: 0.06em;">6 Divisions <i class="bi bi-chevron-down d-md-none" aria-hidden="true"></i></summary>
+        <ul class="list-unstyled d-grid gap-1 small mb-0">
+          <li><a href="{% url 'division_detail' 'strategy' %}" class="vmd-footer-link">VMD Strategy</a></li>
+          <li><a href="{% url 'division_detail' 'creative' %}" class="vmd-footer-link">VMD Creative</a></li>
+          <li><a href="{% url 'division_detail' 'digital' %}" class="vmd-footer-link">VMD Digital</a></li>
+          <li><a href="{% url 'division_detail' 'technology' %}" class="vmd-footer-link">VMD Technology</a></li>
+          <li><a href="{% url 'division_detail' 'growth' %}" class="vmd-footer-link">VMD Growth</a></li>
+          <li><a href="{% url 'division_detail' 'managed-services' %}" class="vmd-footer-link">VMD Managed Care</a></li>
+        </ul>
+        </details>
+      </div>
+
+      <!-- Column 3: Funnels & Markets -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <details class="vmd-footer-acc" open>
+          <summary class="h6 text-white text-uppercase fw-bold mb-3" style="letter-spacing: 0.06em;">Solutions &amp; Markets <i class="bi bi-chevron-down d-md-none" aria-hidden="true"></i></summary>
+        <ul class="list-unstyled d-grid gap-1 small mb-0">
+          <li><a href="{% url 'partnership_whitelabel' %}" class="vmd-footer-link">White-Label Agency Partnerships</a></li>
+          <li><a href="{% url 'dedicated_teams' %}" class="vmd-footer-link">Virtual Dedicated Resources</a></li>
+          <li><a href="{% url 'solution_startups' %}" class="vmd-footer-link">Startup MVP Development</a></li>
+          <li><a href="{% url 'solution_sme' %}" class="vmd-footer-link">SME Digital Transformation</a></li>
+          <li><a href="{% url 'industries' %}" class="vmd-footer-link">Industries &amp; EduCore OS</a></li>
+          <li><a href="{% url 'country_uae' %}" class="vmd-footer-link">UAE Funnel (AED Pricing)</a></li>
+          <li><a href="{% url 'country_usa' %}" class="vmd-footer-link">USA Funnel (USD Pricing)</a></li>
+          <li><a href="{% url 'country_india' %}" class="vmd-footer-link">India Funnel (INR Pricing)</a></li>
+        </ul>
+        </details>
+      </div>
+
+      <!-- Column 4: Direct Contact & Separated Portals -->
+      <div class="col-lg-3 col-md-6">
+        <h3 class="h6 text-white text-uppercase fw-bold mb-3" style="letter-spacing: 0.06em;">Direct Connect</h3>
+        <ul class="list-unstyled d-grid gap-2 small mb-4">
+          <li>
+            <a href="tel:{{ vmd_brand.phone_tel }}" class="vmd-footer-link text-white fw-semibold">
+              <i class="bi bi-telephone me-1 text-warning" aria-hidden="true"></i> {{ vmd_brand.phone_display }}
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/{{ vmd_brand.whatsapp_number }}" target="_blank" rel="noopener" class="vmd-footer-link">
+              <i class="bi bi-whatsapp me-1 text-success" aria-hidden="true"></i> WhatsApp Direct Chat
+            </a>
+          </li>
+          <li>
+            <a href="mailto:{{ vmd_brand.email_primary }}" class="vmd-footer-link">
+              <i class="bi bi-envelope me-1 text-info" aria-hidden="true"></i> {{ vmd_brand.email_primary }}
+            </a>
+          </li>
+        </ul>
+
+        <h4 class="h6 text-white text-uppercase fw-bold mb-2" style="font-size: 0.75rem; letter-spacing: 0.06em;">Ecosystem &amp; Portals</h4>
+        <ul class="list-unstyled d-grid gap-1 small mb-0">
+          <li><a href="{% url 'work_list' %}" class="vmd-footer-link">Portfolio &amp; Blueprints</a></li>
+          <li><a href="{% url 'insights_list' %}" class="vmd-footer-link">Engineering Insights</a></li>
+          <li><a href="{% url 'careers' %}" class="vmd-footer-link">Careers &amp; Sales Partners</a></li>
+          <li><a href="{% url 'client_portal_gateway' %}" class="vmd-footer-link"><i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i> Client Portal Gateway</a></li>
+          <li><a href="{% url 'workspace_gateway' %}" class="vmd-footer-link"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i> VMD Workspace (Staff)</a></li>
+        </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2 pt-4 small vmd-muted">
+      <p class="mb-0">
+        &copy; {{ current_year }} VMD &bull; Operated by {{ vmd_brand.legal_name }}. All rights reserved.
+      </p>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="{% url 'privacy' %}" class="vmd-footer-link">Privacy Policy</a>
+        <a href="{% url 'terms' %}" class="vmd-footer-link">Terms of Service</a>
+        <a href="{% url 'refund' %}" class="vmd-footer-link">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  if (window.innerWidth < 768) {
+    document.querySelectorAll('.vmd-footer-acc').forEach((d) => d.removeAttribute('open'));
+  }
+</script>

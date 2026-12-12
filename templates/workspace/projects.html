@@ -1,0 +1,50 @@
+{% extends "workspace/base_workspace.html" %}
+{% block workspace_content %}
+<h1 class="h3 mb-4">Projects &amp; 3-Revision Governance</h1>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="vmd-card">
+      <div class="table-responsive">
+        <table class="table table-sm align-middle small mb-0">
+          <thead><tr><th>Code</th><th>Project</th><th>Client</th><th>Revisions</th><th>Action</th></tr></thead>
+          <tbody>
+            {% for p in projects %}
+              <tr>
+                <td class="vmd-mono fw-semibold">{{ p.code }}</td>
+                <td>{{ p.title }}<br><span class="text-muted">{{ p.get_status_display }}</span></td>
+                <td>{{ p.organization.name }}</td>
+                <td>{{ p.revisions_used }} / {{ p.revision_limit }}</td>
+                <td>
+                  <form method="post" action="{% url 'workspace_increment_revision' p.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-primary">+1 Revision</button>
+                  </form>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="text-muted">No projects created yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="vmd-card">
+      <h2 class="h5 mb-3">Create Project</h2>
+      <form method="post" class="d-grid gap-2 small">
+        {% csrf_token %}
+        <label class="form-label fw-semibold mb-0">Project Title</label>
+        <input type="text" name="title" class="form-control" required>
+        <label class="form-label fw-semibold mb-0">Organization</label>
+        <select name="organization_id" class="form-select" required>
+          {% for org in organizations %}
+            <option value="{{ org.id }}">{{ org.name }} ({{ org.country_iso }})</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="vmd-btn vmd-btn-primary btn-sm mt-2">Create Project</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

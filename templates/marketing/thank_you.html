@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-section">
+  <div class="container py-5 text-center" style="max-width: 680px;">
+    <div class="vmd-icon-box mx-auto mb-3" style="width: 68px; height: 68px; background: rgba(13, 148, 136, 0.14); color: #0F766E;">
+      <i class="bi bi-check2-circle fs-1" aria-hidden="true"></i>
+    </div>
+    <h1 class="vmd-h1 mb-3">Submission Received</h1>
+    <p class="vmd-muted mb-4">Thank you for reaching out to VMD ({{ vmd_brand.legal_name }}). Our team will review your details and respond within 4 business hours.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="{% url 'home' %}" class="vmd-btn vmd-btn-primary">Return to VMD Home</a>
+      <a href="{% url 'work_list' %}" class="vmd-btn vmd-btn-outline-light">Explore Verified Work</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

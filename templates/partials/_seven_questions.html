@@ -1,0 +1,71 @@
+<!-- 7-Question Conversion Discipline Matrix (Per docs/instruction.md Principle 3B) -->
+<section class="vmd-section {% if alt_bg %}vmd-section-alt{% endif %}">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width:740px;">
+      <span class="vmd-eyebrow vmd-eyebrow-light mb-2">Clarity Before Contract</span>
+      <h2 class="vmd-section-title mb-3">{{ heading|default:"Everything You Need to Evaluate Before Booking a Call" }}</h2>
+      <p class="text-muted mb-0">Clear scope, verifiable engineering, transparent pricing, and predictable communication across every time zone.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="vmd-card">
+          <div class="vmd-icon-badge"><i class="bi bi-exclamation-diamond" aria-hidden="true"></i></div>
+          <h3 class="h5">1. Problem We Solve</h3>
+          <p class="mb-0">{{ q_problem }}</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="vmd-card">
+          <div class="vmd-icon-badge"><i class="bi bi-person-check" aria-hidden="true"></i></div>
+          <h3 class="h5">2. Who This Is Built For</h3>
+          <p class="mb-0">{{ q_audience }}</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="vmd-card">
+          <div class="vmd-icon-badge vmd-icon-badge-teal"><i class="bi bi-box-seam" aria-hidden="true"></i></div>
+          <h3 class="h5">3. Tangible Deliverables</h3>
+          <p class="mb-0">{{ q_deliver }}</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="vmd-card">
+          <div class="vmd-icon-badge vmd-icon-badge-teal"><i class="bi bi-diagram-3" aria-hidden="true"></i></div>
+          <h3 class="h5">4. How We Deliver</h3>
+          <p class="mb-0">{{ q_process }}</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="vmd-card">
+          <div class="vmd-icon-badge"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></div>
+          <h3 class="h5">5. Commercial Engagement</h3>
+          <p class="mb-0">{{ q_engagement }}</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="vmd-card">
+          <div class="vmd-icon-badge vmd-icon-badge-teal"><i class="bi bi-award" aria-hidden="true"></i></div>
+          <h3 class="h5">6. Why Trust VMD</h3>
+          <p class="mb-0">{{ q_trust }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 vmd-card-dark p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <span class="vmd-mono small text-info d-block mb-1">7. Clear Next Action</span>
+        <p class="mb-0 text-white fw-semibold">{{ q_next|default:"Share your brief and receive an architecture & fixed-price plan within 48 hours." }}</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        {% if consultation_form %}
+        <button type="button" class="vmd-btn vmd-btn-warm" data-bs-toggle="modal" data-bs-target="#vmdConsultModal">
+          Start Conversation <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+        {% else %}
+        <a href="{% url 'book_consultation' %}" class="vmd-btn vmd-btn-warm">Start Conversation</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

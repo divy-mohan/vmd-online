@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">VMD Insights</span>
+    <h1 class="vmd-h1 text-white mb-3">Engineering Architecture, White-Label Operations &amp; Digital Growth.</h1>
+    <p class="vmd-hero-lead mb-0">Practical guides written by VMD's leadership — zero fluff, focused on measurable engineering and conversion decisions.</p>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <div class="row g-4">
+      {% for post in articles %}
+        <div class="col-lg-4">
+          <article class="vmd-card">
+            <div class="d-flex align-items-center justify-content-between small vmd-muted mb-2">
+              <span class="fw-semibold" style="color: var(--vmd-primary);">{{ post.category }}</span>
+              <span>{{ post.read_minutes }} min read</span>
+            </div>
+            <h2 class="h5 mb-2">
+              <a href="{% url 'insight_detail' post.slug %}" class="text-dark stretched-link">{{ post.title }}</a>
+            </h2>
+            <p class="small vmd-muted mb-3 flex-grow-1">{{ post.excerpt }}</p>
+            <div class="small vmd-muted pt-3 border-top">
+              {{ post.author_name }} &bull; {{ post.published_at|date:"M j, Y" }}
+            </div>
+          </article>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-section">
+  <div class="container py-5 text-center" style="max-width: 640px;">
+    <span class="vmd-eyebrow mb-3">HTTP 403</span>
+    <h1 class="vmd-h1 mb-3">Access Restricted</h1>
+    <p class="vmd-muted mb-4">Your current account or session does not have permission to view this page.</p>
+    <a href="{% url 'home' %}" class="vmd-btn vmd-btn-primary">Return to VMD Home</a>
+  </div>
+</section>
+{% endblock %}

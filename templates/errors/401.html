@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-section">
+  <div class="container py-5 text-center" style="max-width: 640px;">
+    <span class="vmd-eyebrow mb-3">HTTP 401</span>
+    <h1 class="vmd-h1 mb-3">Authentication Required</h1>
+    <p class="vmd-muted mb-4">You must sign in with valid credentials to access this protected VMD resource.</p>
+    <a href="{% url 'home' %}" class="vmd-btn vmd-btn-primary">Return to VMD Home</a>
+  </div>
+</section>
+{% endblock %}

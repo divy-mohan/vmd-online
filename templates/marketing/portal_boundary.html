@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">{{ boundary_badge }}</span>
+    <h1 class="vmd-h1 text-white mb-3">{{ boundary_title }}</h1>
+    <p class="vmd-hero-lead mb-4">{{ boundary_desc }}</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{% url 'home' %}" class="vmd-btn vmd-btn-warm">Back to Public Website</a>
+      <a href="{% url 'book_consultation' %}" class="vmd-btn vmd-btn-outline-dark">Request Client Access / Scope</a>
+    </div>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <div class="row g-4">
+      {% for title, desc in modules %}
+        <div class="col-md-6">
+          <div class="vmd-card">
+            <div class="vmd-icon-box"><i class="bi bi-shield-lock" aria-hidden="true"></i></div>
+            <h2 class="h5 mb-2">{{ title }}</h2>
+            <p class="small vmd-muted mb-0">{{ desc }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

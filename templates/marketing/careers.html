@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">Careers &amp; Regional Partners</span>
+    <h1 class="vmd-h1 text-white mb-3">Build Production Systems &amp; Grow International Partnerships.</h1>
+    <p class="vmd-hero-lead mb-0">Openings for Python/Django engineers, UI/UX designers, SEO specialists, and UAE/USA/India sales partners.</p>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container" style="max-width: 920px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 fw-bold mb-0">Open Positions</h2>
+      <span class="vmd-mono small text-muted">{{ jobs|length }} Active Role{{ jobs|length|pluralize }}</span>
+    </div>
+
+    <div class="d-grid gap-3 mb-5">
+      {% for job in jobs %}
+      <div class="p-3 p-md-4 rounded-4 bg-white border shadow-sm d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+            <strong class="h5 fw-bold mb-0">{{ job.title }}</strong>
+            {% if job.is_featured %}<span class="badge text-bg-primary">Featured</span>{% endif %}
+          </div>
+          <div class="d-flex flex-wrap gap-3 small text-muted">
+            <span><i class="bi bi-briefcase me-1 text-primary"></i>{{ job.department }}</span>
+            <span><i class="bi bi-geo-alt me-1 text-primary"></i>{{ job.work_mode }} ({{ job.location }})</span>
+            <span class="badge text-bg-success-subtle text-success border border-success-subtle"><i class="bi bi-cash-coin me-1"></i>{{ job.salary_display }}</span>
+          </div>
+        </div>
+        <div class="d-flex gap-2 flex-shrink-0">
+          <button type="button" class="btn btn-outline-primary rounded-pill px-3 btn-sm fw-semibold" onclick="const u='{{ vmd_brand.domain }}{% url 'job_detail' job.slug %}';if(navigator.share){navigator.share({title:'{{ job.title|escapejs }}',url:u})}else{navigator.clipboard.writeText(u);this.innerText='Copied!';}" aria-label="Share {{ job.title }}">
+            <i class="bi bi-share-fill me-1" aria-hidden="true"></i> Share
+          </button>
+          <a href="{% url 'job_detail' job.slug %}" class="vmd-btn vmd-btn-navy btn-sm">
+            View &amp; Apply <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Job Detail Modal -->
+      <div class="modal fade" id="vmdJobModal-{{ job.id }}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+          <div class="modal-content rounded-4 border-0 shadow-lg">
+            <div class="modal-header border-bottom">
+              <div>
+                <span class="vmd-mono small text-primary d-block">{{ job.department }} &bull; {{ job.work_mode }}</span>
+                <h3 class="h5 fw-bold mb-0">{{ job.title }}</h3>
+              </div>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+              <p class="vmd-muted mb-3">{{ job.summary }}</p>
+              <div class="p-3 rounded-3 bg-light border mb-3 small">
+                <strong>Compensation:</strong> {{ job.salary_display }} &nbsp;&bull;&nbsp; <strong>Experience:</strong> {{ job.experience_level }}
+              </div>
+              <h4 class="h6 fw-bold mb-2">Key Responsibilities</h4>
+              <p class="small text-muted mb-3" style="white-space:pre-line;">{{ job.responsibilities }}</p>
+              {% if job.solutions_sold %}
+              <h4 class="h6 fw-bold mb-2">Solutions &amp; Scope</h4>
+              <p class="small text-muted mb-0" style="white-space:pre-line;">{{ job.solutions_sold }}</p>
+              {% endif %}
+            </div>
+            <div class="modal-footer border-top">
+              <a href="https://wa.me/{{ vmd_brand.whatsapp_number }}?text=Application%20%E2%80%93%20{{ job.title|urlencode }}" target="_blank" rel="noopener" class="vmd-btn vmd-btn-outline-light btn-sm"><i class="bi bi-whatsapp text-success me-1"></i> WhatsApp</a>
+              <a href="#apply-form" class="vmd-btn vmd-btn-navy btn-sm" onclick="bootstrap.Modal.getInstance(document.getElementById('vmdJobModal-{{ job.id }}')).hide();">Apply Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org/",
+        "@type": "JobPosting",
+        "title": "{{ job.title|escapejs }}",
+        "description": "{{ job.summary|escapejs }}",
+        "datePosted": "{{ job.created_at|date:'Y-m-d' }}",
+        "employmentType": "{{ job.employment_type|escapejs }}",
+        "hiringOrganization": { "@type": "Organization", "name": "VMD Online Services", "sameAs": "https://vmdonline.in" },
+        "jobLocationType": "TELECOMMUTE",
+        "applicantLocationRequirements": { "@type": "Country", "name": "IN" },
+        "baseSalary": { "@type": "MonetaryAmount", "currency": "INR", "value": { "@type": "QuantitativeValue", "value": {{ job.salary_min_inr }}, "unitText": "MONTH" } }
+      }
+      </script>
+      {% empty %}
+      <p class="vmd-muted">No open positions listed right now. Submit your profile below for upcoming roles.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

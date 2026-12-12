@@ -1,0 +1,75 @@
+{% load static %}
+<article class="vmd-card vmd-spotlight p-0 overflow-hidden" data-work-item data-record-type="{{ project.record_type }}">
+  <!-- Refined Browser-Frame Preview Container (16:10 Desktop Viewport Ratio) -->
+  <div class="vmd-browser-stage">
+    <div class="vmd-browser-chrome">
+      <div class="vmd-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span class="vmd-browser-url text-truncate">
+        {% if project.live_url %}{{ project.live_url }}{% else %}{{ project.industry }}{% endif %}
+      </span>
+    </div>
+
+    <div class="vmd-browser-viewport">
+      {% if project.slug == "youthcell-up-portal" %}
+        <img src="{% static 'img/portfolio/youthcell-up-portal.webp' %}" alt="Youthcell UP (प्रांतीय युवा प्रकोष्ठ उत्तर प्रदेश) live website hero screenshot" loading="lazy" width="1440" height="900">
+      {% elif project.slug == "neem-karoli-travellers-platform" %}
+        <img src="{% static 'img/portfolio/neem-karoli-travellers-platform.webp' %}" alt="Neem Karoli Travellers live website hero screenshot" loading="lazy" width="1440" height="900">
+      {% elif project.slug == "swasti-naturals-brand-storefront" %}
+        <img src="{% static 'img/portfolio/swasti-naturals-brand-storefront.webp' %}" alt="Swasti Naturals live website hero screenshot" loading="lazy" width="1440" height="900">
+      {% elif project.slug == "mukti-foundation-social-platform" %}
+        <div class="vmd-mukti-recon">
+          <span class="badge bg-success bg-opacity-10 text-success mb-2">Mukti Foundation</span>
+          <strong class="d-block small mb-1" style="color:#0F172A;">Transforming Tomorrows, One Life at a Time</strong>
+          <span class="d-block mb-2" style="font-size:0.7rem; color:#475569;">Driving change through learning, opportunity, and hope.</span>
+          <div class="d-flex flex-wrap gap-1">
+            <span class="badge text-bg-success" style="font-size:0.62rem;">Get Involved</span>
+            <span class="badge text-bg-dark" style="font-size:0.62rem;">Donate Now</span>
+            <span class="badge bg-light text-dark border" style="font-size:0.62rem;">Our Activities</span>
+          </div>
+        </div>
+      {% else %}
+        <div class="vmd-blueprint-recon">
+          <span class="badge bg-primary bg-opacity-10 text-primary mb-2">{{ project.industry }}</span>
+          <strong class="d-block small mb-1" style="color:#0B1228;">{{ project.title }}</strong>
+          <span class="d-block" style="font-size:0.7rem; color:#475569;">{{ project.client_or_label }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Card Body -->
+  <div class="p-4 pt-3 d-flex flex-column flex-grow-1">
+    <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-2">
+      {% if project.record_type == "VERIFIED_LIVE" %}
+        <span class="vmd-badge-live"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i> Verified Live Client</span>
+      {% elif project.record_type == "ANONYMIZED_CASE" %}
+        <span class="vmd-badge-case"><i class="bi bi-shield-lock-fill me-1" aria-hidden="true"></i> Verified Case Study</span>
+      {% else %}
+        <span class="vmd-badge-blueprint"><i class="bi bi-cpu-fill me-1" aria-hidden="true"></i> Engineering Blueprint</span>
+      {% endif %}
+      <span class="small vmd-muted">{{ project.industry }}</span>
+    </div>
+
+    <h3 class="h5 mb-2">
+      <a href="{% url 'case_study_detail' project.slug %}" class="text-dark stretched-link">{{ project.title }}</a>
+    </h3>
+    <p class="small vmd-muted mb-3 flex-grow-1">{{ project.summary }}</p>
+
+    <div class="d-flex flex-wrap gap-1 mb-3">
+      {% for tech in project.stack %}
+        <span class="badge bg-light text-dark border fw-normal">{{ tech }}</span>
+      {% endfor %}
+    </div>
+
+    <div class="pt-3 border-top d-flex align-items-center justify-content-between gap-2 small">
+      <span class="fw-semibold" style="color: var(--vmd-primary);">
+        Read Architecture <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+      </span>
+      {% if project.live_url %}
+        <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="position-relative fw-semibold" style="z-index: 2;">
+          Live Site <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</article>

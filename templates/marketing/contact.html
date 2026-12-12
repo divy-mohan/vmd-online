@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-3">Contact VMD</span>
+    <h1 class="vmd-h1 text-white mb-3">Direct Engineering &amp; Partnership Contact.</h1>
+    <p class="vmd-hero-lead mb-0">Reach our leadership team in Lucknow &amp; Sitapur via WhatsApp, phone, email, or submit your scope brief below for a 4-hour business response.</p>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="vmd-card">
+          <h2 class="h4 mb-3">Direct Channels &amp; Offices</h2>
+          <ul class="list-unstyled d-grid gap-3 small mb-4">
+            <li>
+              <strong class="d-block">Phone &amp; WhatsApp</strong>
+              <a href="tel:{{ vmd_brand.phone_tel }}">{{ vmd_brand.phone_display }}</a> &bull;
+              <a href="https://wa.me/{{ vmd_brand.whatsapp_number }}" target="_blank" rel="noopener">Open WhatsApp</a>
+            </li>
+            <li>
+              <strong class="d-block">Official Emails</strong>
+              <a href="mailto:{{ vmd_brand.email_primary }}">{{ vmd_brand.email_primary }}</a><br>
+              <a href="mailto:{{ vmd_brand.email_support }}">{{ vmd_brand.email_support }}</a>
+            </li>
+            <li>
+              <strong class="d-block">Lucknow Operations Office</strong>
+              <span class="vmd-muted">{{ vmd_brand.lucknow_office }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="vmd-card">
+          <h2 class="h4 mb-3">Send Your Project or Partnership Brief</h2>
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.website_hp }}
+            {{ form.source_page }}
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger small">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold" for="{{ form.full_name.id_for_label }}">Full Name *</label>
+                {{ form.full_name }}
+                {% if form.full_name.errors %}<div class="text-danger small mt-1">{{ form.full_name.errors.0 }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold" for="{{ form.company_name.id_for_label }}">Company / Agency</label>
+                {{ form.company_name }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold" for="{{ form.email.id_for_label }}">Email *</label>
+                {{ form.email }}
+                {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold" for="{{ form.country_interest.id_for_label }}">Market</label>
+                {{ form.country_interest }}
+              </div>
+              <div class="col-md-5">
+                <label class="form-label small fw-semibold" for="{{ form.country_dial_code.id_for_label }}">Dial Code</label>
+                {{ form.country_dial_code }}
+              </div>
+              <div class="col-md-7">
+                <label class="form-label small fw-semibold" for="{{ form.phone_number.id_for_label }}">Phone / WhatsApp *</label>
+                {{ form.phone_number }}
+                {% if form.phone_number.errors %}<div class="text-danger small mt-1">{{ form.phone_number.errors.0 }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold" for="{{ form.buyer_track.id_for_label }}">Profile</label>
+                {{ form.buyer_track }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold" for="{{ form.budget_band.id_for_label }}">Scope Band</label>
+                {{ form.budget_band }}
+              </div>
+              <div class="col-12">
+                <span class="form-label d-block small fw-semibold mb-1">Services Needed</span>
+                <div class="vmd-checkbox-grid">{{ form.services_interested }}</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold" for="{{ form.message.id_for_label }}">Project Details *</label>
+                {{ form.message }}
+                {% if form.message.errors %}<div class="text-danger small mt-1">{{ form.message.errors.0 }}</div>{% endif %}
+              </div>
+              <div class="col-12">
+                <button type="submit" class="vmd-btn vmd-btn-warm">Submit Inquiry</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
