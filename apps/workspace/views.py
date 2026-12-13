@@ -469,6 +469,12 @@ def team_view(request):
                     req_obj.status = EmployeeLoginRequest.Status.APPROVED
                     req_obj.reviewed_by = request.user
                     req_obj.save()
+                    from apps.accounts.utils import send_welcome_credentials_email
+                    send_welcome_credentials_email(
+                        emp,
+                        req_obj.temp_password,
+                        request.build_absolute_uri("/accounts/login/"),
+                    )
                     SystemAuditLog.objects.create(
                         actor=request.user,
                         action_type="EMPLOYEE_CREATED",
