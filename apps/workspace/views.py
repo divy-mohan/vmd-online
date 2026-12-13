@@ -294,12 +294,19 @@ def portal_create_ticket(request):
 
 
 def _default_offer_body(name: str, address: str, role_title: str, salary_text: str, work_mode: str, joining_date: str, daily_timings: str, notice_period: str = "15 Days") -> str:
-    today_str = timezone.now().strftime("%d/%m/%Y")
+    from .models import OfferLetter
+    now = timezone.localtime()
+    today_str = now.strftime("%d/%m/%Y")
+    m_char = now.strftime("%B")[0].upper()
+    w_char = now.strftime("%A")[0].upper()
+    d_str = now.strftime("%d")
+    seq = OfferLetter.objects.count() + 1
+    offer_code = f"VMD/HR/{now.year}/{m_char}{w_char}{d_str}{seq:02d}"
     return (
         f"VMD ONLINE SOLUTIONS\n"
         f"OFFER LETTER\n\n"
         f"Date: {today_str}\n"
-        f"Offer Letter ID: VMD/HR/{timezone.now().year}/001\n\n"
+        f"Offer Letter ID: {offer_code}\n\n"
         f"To,\n{name}\n{address or 'India'}\n\n"
         f"Subject: Offer of Employment – {role_title}\n\n"
         f"Dear {name},\n\n"
