@@ -464,13 +464,24 @@ def offer_edit_send_view(request, offer_id):
     )
 
 
-@role_required(UserRole.SUPER_ADMIN, UserRole.SALES_MANAGER)
+@role_required(UserRole.SUPER_ADMIN, UserRole.SALES_MANAGER, UserRole.SALES_EXECUTIVE)
 def team_view(request):
-    """Sales Managers request Sales-category employee logins; Superuser approves & creates them."""
+    """Sales Managers request Sales-category employee logins; Sales Executives see their Sales Manager."""
     from django.contrib.auth import get_user_model
     from .models import EmployeeLoginRequest
 
     User = get_user_model()
+    if request.user.role == UserRole.SALES_EXECUTIVE and not request.user.is_superuser:
+        managers = User.objects.filter(is_staff=True, role=UserRole.SALES_MANAGER).order_by("first_name")
+        return render(
+            request,
+            "workspace/team.html",
+            {
+                "page_title": "Sales Manager | VMD WorkOS",
+                "is_executive_only": True,
+                "managers": managers,
+            },
+        )
     sales_designations = [
         ("SALES_COMMISSION_IN", "Commission Sales Representative — India"),
         ("SALES_PARTNER_UAE", "Regional Sales Partner — UAE"),

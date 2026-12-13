@@ -50,6 +50,8 @@
         {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'SALES_MANAGER' %}
         <a href="{% url 'workspace_offers' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Offer Letters</a>
         <a href="{% url 'workspace_team' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Team</a>
+        {% elif request.user.role == 'SALES_EXECUTIVE' %}
+        <a href="{% url 'workspace_team' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Sales Manager</a>
         {% endif %}
         <a href="{% url 'workspace_targets' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Targets</a>
         {% if request.user.role != 'SALES_EXECUTIVE' %}
