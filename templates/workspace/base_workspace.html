@@ -10,32 +10,36 @@
   <link rel="stylesheet" href="{% static 'css/vmd.css' %}">
 </head>
 <body class="bg-light">
-  <header class="vmd-navbar">
-    <div class="container">
-      <div class="vmd-nav-inner">
-        <a href="{% url 'workspace_home' %}" class="vmd-brand-link">
-          <img src="{% static 'img/vmd-mark.svg' %}" alt="VMD" width="32" height="32">
-          <span class="fw-bold text-white">VMD Workspace</span>
-          <span class="badge text-bg-info ms-1">{{ request.user.get_role_display }}</span>
+  <header class="sticky-top shadow-sm" style="background:#0b1120;border-bottom:1px solid rgba(255,255,255,0.12);">
+    <div class="container py-2">
+      <div class="d-flex align-items-center justify-content-between gap-2">
+        <a href="{% url 'workspace_home' %}" class="d-flex align-items-center gap-2 text-decoration-none flex-shrink-0">
+          <img src="{% static 'img/vmd-logo.png' %}" alt="VMD" style="height:32px;width:auto;filter:brightness(0) invert(1);">
+          <span class="badge text-bg-info" style="font-size:0.7rem;">{{ request.user.get_role_display }}</span>
         </a>
-        <nav aria-label="Workspace Navigation" class="d-flex flex-wrap align-items-center gap-2">
-          <a href="{% url 'workspace_home' %}" class="vmd-nav-link">Dashboard</a>
-          <a href="{% url 'crm_pipeline' %}" class="vmd-nav-link">CRM</a>
-          <a href="{% url 'crm_quotations' %}" class="vmd-nav-link">Quotes</a>
-          <a href="{% url 'workspace_projects' %}" class="vmd-nav-link">Projects</a>
-          <a href="{% url 'workspace_finance' %}" class="vmd-nav-link">Finance</a>
-          <a href="{% url 'workspace_support' %}" class="vmd-nav-link">Support</a>
-          <a href="{% url 'workspace_offers' %}" class="vmd-nav-link">Offer Letters</a>
-          <a href="{% url 'workspace_team' %}" class="vmd-nav-link">Team</a>
-          <a href="{% url 'workspace_targets' %}" class="vmd-nav-link">Targets</a>
-          <a href="{% url 'workspace_password' %}" class="vmd-nav-link">Password</a>
-          <a href="{% url 'workspace_logs' %}" class="vmd-nav-link">Logs</a>
-          <a href="{% url 'home' %}" class="btn btn-sm btn-outline-light">Public Site</a>
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <a href="{% url 'home' %}" class="btn btn-sm btn-outline-light rounded-pill px-2 px-sm-3" style="font-size:0.75rem;">Public Site</a>
           <form method="post" action="{% url 'logout' %}" class="d-inline">
             {% csrf_token %}
-            <button type="submit" class="btn btn-sm btn-warning text-dark fw-semibold">Sign Out</button>
+            <button type="submit" class="btn btn-sm btn-warning text-dark fw-semibold rounded-pill px-2 px-sm-3" style="font-size:0.75rem;">Sign Out</button>
           </form>
-        </nav>
+        </div>
+      </div>
+      <nav aria-label="Workspace Navigation" class="d-flex flex-nowrap overflow-auto gap-3 mt-2 pt-2 border-top border-white border-opacity-10" style="white-space:nowrap;font-size:0.82rem;">
+        <a href="{% url 'workspace_home' %}" class="text-white text-decoration-none fw-semibold">Dashboard</a>
+        <a href="{% url 'crm_pipeline' %}" class="text-white-50 text-decoration-none">CRM</a>
+        <a href="{% url 'crm_quotations' %}" class="text-white-50 text-decoration-none">Quotes</a>
+        <a href="{% url 'workspace_projects' %}" class="text-white-50 text-decoration-none">Projects</a>
+        <a href="{% url 'workspace_finance' %}" class="text-white-50 text-decoration-none">Finance</a>
+        <a href="{% url 'workspace_support' %}" class="text-white-50 text-decoration-none">Support</a>
+        <a href="{% url 'workspace_offers' %}" class="text-white-50 text-decoration-none">Offer Letters</a>
+        <a href="{% url 'workspace_team' %}" class="text-white-50 text-decoration-none">Team</a>
+        <a href="{% url 'workspace_targets' %}" class="text-white-50 text-decoration-none">Targets</a>
+        <a href="{% url 'workspace_password' %}" class="text-white-50 text-decoration-none">Password</a>
+        <a href="{% url 'workspace_logs' %}" class="text-white-50 text-decoration-none">Logs</a>
+      </nav>
+    </div>
+  </header>
       </div>
     </div>
   </header>
