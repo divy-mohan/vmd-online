@@ -553,8 +553,13 @@ def team_view(request):
             messages.success(request, f"Login request for '{username}' sent to Superuser for approval.")
             return redirect("workspace_team")
 
-    login_requests = EmployeeLoginRequest.objects.select_related("requested_by", "reviewed_by")[:30]
-    team_members = User.objects.filter(is_staff=True).order_by("-date_joined")[:50]
+    login_requests = EmployeeLoginRequest.objects.select_related("requested_by", "reviewed_by")
+    team_members = User.objects.filter(is_staff=True).order_by("-date_joined")
+    if not request.user.is_superuser:
+        login_requests = login_requests.filter(requested_by=request.user)
+        team_members = team_members.filter(role__startswith="SALES")
+    login_requests = login_requests[:30]
+    team_members = team_members[:50]
     return render(
         request,
         "workspace/team.html",
