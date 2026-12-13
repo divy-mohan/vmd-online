@@ -520,7 +520,7 @@ def offer_edit_send_view(request, offer_id):
                     action_type="OFFER_SENT",
                     target_model="OfferLetter",
                     target_id=str(offer.id),
-                    summary=f"Offer letter sent to {offer.application.email}",
+                    summary=f"Offer letter sent to {target_email}",
                     ip_address=request.META.get("REMOTE_ADDR"),
                 )
                 messages.success(request, f"Offer letter sent to {target_email}!")
