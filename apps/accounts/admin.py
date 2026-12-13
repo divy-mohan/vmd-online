@@ -12,3 +12,10 @@ class UserAdmin(BaseUserAdmin):
     fieldsets = BaseUserAdmin.fieldsets + (
         ("VMD Role & Region", {"fields": ("role", "phone_e164", "country_iso", "timezone_name", "is_mfa_enabled")}),
     )
+
+    def save_model(self, request, obj, form, change):
+        raw_pw = form.cleaned_data.get("password1") or ""
+        super().save_model(request, obj, form, change)
+        if not change and raw_pw and obj.email:
+            from .utils import send_welcome_credentials_email
+            send_welcome_credentials_email(obj, raw_pw, request.build_absolute_uri("/accounts/login/"))
