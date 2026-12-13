@@ -293,7 +293,7 @@ def portal_create_ticket(request):
     return redirect("portal_home")
 
 
-def _default_offer_body(name: str, address: str, role_title: str, salary_text: str, work_mode: str, joining_date: str, daily_timings: str) -> str:
+def _default_offer_body(name: str, address: str, role_title: str, salary_text: str, work_mode: str, joining_date: str, daily_timings: str, notice_period: str = "15 Days") -> str:
     today_str = timezone.now().strftime("%d/%m/%Y")
     return (
         f"VMD ONLINE SOLUTIONS\n"
@@ -317,6 +317,7 @@ def _default_offer_body(name: str, address: str, role_title: str, salary_text: s
         f"2. Salary Structure\n"
         f"- Minimum Monthly Sales Target: 3 Successful Sales\n"
         f"- Monthly Salary: {salary_text} (upon achieving the minimum target of 3 sales per month)\n"
+        f"- Below Target (< 3 Sales): ₹5,000 per successful sale\n"
         f"- Additional Sales: Performance-Based Incentives as per company policy\n"
         f"- Sales will be considered successful after confirmation and approval by the company.\n\n"
         f"3. Roles & Responsibilities\n"
@@ -326,9 +327,10 @@ def _default_offer_body(name: str, address: str, role_title: str, salary_text: s
         f"4. Understanding client requirements, scheduling demo meetings, and following up.\n"
         f"5. Converting leads into successful sales and maintaining accurate sales reports.\n\n"
         f"4. Terms & Conditions\n"
-        f"1. Maintain professional communication with clients and follow company guidelines.\n"
-        f"2. Client information and company data must remain strictly confidential.\n"
-        f"3. Any changes to salary, incentives, or employment conditions will be communicated officially.\n\n"
+        f"1. Notice Period: {notice_period} prior written notice is required from either side.\n"
+        f"2. Maintain professional communication with clients and follow company guidelines.\n"
+        f"3. Client information and company data must remain strictly confidential.\n"
+        f"4. Any changes to salary, incentives, or employment conditions will be communicated officially.\n\n"
         f"Please reply to vedmatawebdesigning@gmail.com or WhatsApp +91-9506933715 to confirm acceptance.\n\n"
         f"Warm regards,\nVMD Online Solutions\nhttps://vmdonline.in"
     )
@@ -358,6 +360,7 @@ def offers_list_view(request):
             salary_text = (request.POST.get("salary_text") or "₹20,000/month").strip()
             work_mode = (request.POST.get("work_mode") or "Remote / WFH").strip()
             joining_date = (request.POST.get("joining_date") or "Immediate").strip()
+            notice_period = (request.POST.get("notice_period") or "15 Days").strip()
             no_bound = request.POST.get("no_time_bound") == "1"
             daily_timings = (
                 "No Time Boundation (Must be available for meetings and important discussions)"
@@ -379,7 +382,7 @@ def offers_list_view(request):
                     joining_date=joining_date,
                     daily_timings=daily_timings,
                     subject=f"Offer of Employment – {role_title} | VMD Online Solutions",
-                    body_text=_default_offer_body(cname, caddr, role_title, salary_text, work_mode, joining_date, daily_timings),
+                    body_text=_default_offer_body(cname, caddr, role_title, salary_text, work_mode, joining_date, daily_timings, notice_period),
                 )
                 return redirect("workspace_offer_edit", offer_id=offer.id)
 
