@@ -111,3 +111,139 @@ class SupportTicket(models.Model):
 
     def __str__(self) -> str:
         return f"{self.ticket_number}: {self.subject}"
+
+
+class OfferLetter(models.Model):
+    """Editable in-house offer letter issued by Sales Manager / Admin to a CareerApplication."""
+
+    class Status(models.TextChoices):
+        DRAFT = "DRAFT", "Draft"
+        SENT = "SENT", "Sent"
+        FAILED = "FAILED", "Send Failed"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    application = models.ForeignKey(
+        "marketing.CareerApplication",
+        on_delete=models.CASCADE,
+        related_name="offer_letters",
+    )
+    issued_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="issued_offers",
+    )
+    role_title = models.CharField(max_length=160, default="Software Sales Executive")
+    salary_text = models.CharField(max_length=160, help_text="e.g. INR 18,000/month + Performance Incentives")
+    work_mode = models.CharField(max_length=80, default="Remote / Work From Home")
+    joining_date = models.CharField(max_length=80, blank=True, default="Immediate / Within 7 Days")
+    subject = models.CharField(max_length=200, default="Offer of Employment — VMD Online Services")
+    body_text = models.TextField()
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT, db_index=True)
+    email_error = models.TextField(blank=True, default="")
+    sent_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"Offer for {self.application.full_name} ({self.role_title})"
+
+
+class EmployeeLoginRequest(models.Model):
+    """Account creation request submitted by Sales Manager for Superuser approval."""
+
+    class Status(models.TextChoices):
+        PENDING = "PENDING", "Pending Approval"
+        APPROVED = "APPROVED", "Approved & Created"
+        REJECTED = "REJECTED", "Rejected"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    requested_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="login_requests_sent",
+    )
+    full_name = models.CharField(max_length=160)
+    username = models.CharField(max_length=150)
+    email = models.EmailField(blank=True, default="")
+    designation = models.CharField(max_length=64)
+    temp_password = models.CharField(max_length=128)
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.PENDING, db_index=True)
+    reviewed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="login_requests_reviewed",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.username} ({self.designation}) — {self.get_status_display()}"
+
+
+class SalesTarget(models.Model):
+    """Practical sales targets & daily progress tracking for Sales Employees & Managers."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    assigned_to = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="sales_targets",
+    )
+    assigned_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="targets_assigned",
+    )
+    period_label = models.CharField(max_length=60, default="This Month")
+    calls_target = models.PositiveIntegerField(default=50)
+    calls_done = models.PositiveIntegerField(default=0)
+    demos_target = models.PositiveIntegerField(default=10)
+    demos_done = models.PositiveIntegerField(default=0)
+    deals_target = models.PositiveIntegerField(default=3)
+    deals_done = models.PositiveIntegerField(default=0)
+    revenue_target = models.DecimalField(max_digits=12, decimal_places=2, default=100000)
+    revenue_done = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    notes = models.CharField(max_length=240, blank=True, default="")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at"]
+
+    def __str__(self) -> str:
+        return f"{self.assigned_to.username} — {self.period_label}"
+
+
+class EmployeePayoutDetail(models.Model):
+    """Bank & payout details submitted by an employee after receiving an Offer Letter."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    offer = models.OneToOneField(OfferLetter, on_delete=models.CASCADE, related_name="payout_detail")
+    account_holder_name = models.CharField(max_length=160)
+    bank_name = models.CharField(max_length=120)
+    account_number = models.CharField(max_length=40)
+    ifsc_code = models.CharField(max_length=20)
+    upi_id = models.CharField(max_length=100, blank=True, default="")
+    pan_number = models.CharField(max_length=20, blank=True, default="")
+    is_verified = models.BooleanField(default=False)
+    verified_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="verified_payouts",
+    )
+    submitted_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"Payout: {self.account_holder_name} ({self.bank_name})"

@@ -9,4 +9,10 @@ urlpatterns = [
     path("finance/", views.finance_view, name="workspace_finance"),
     path("finance/<uuid:invoice_id>/paid/", views.mark_invoice_paid, name="workspace_mark_paid"),
     path("support/", views.support_desk_view, name="workspace_support"),
+    path("offers/", views.offers_list_view, name="workspace_offers"),
+    path("offers/create/<uuid:application_id>/", views.offer_create_view, name="workspace_offer_create"),
+    path("offers/<uuid:offer_id>/", views.offer_edit_send_view, name="workspace_offer_edit"),
+    path("team/", views.team_view, name="workspace_team"),
+    path("targets/", views.targets_view, name="workspace_targets"),
+    path("password/", views.change_password_view, name="workspace_password"),
 ]

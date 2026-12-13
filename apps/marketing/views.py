@@ -864,6 +864,8 @@ def job_detail_view(request, slug):
 
 @require_GET
 def career_check_duplicate_api(request):
+    from .models import CareerApplication
+
     email = (request.GET.get("email") or "").strip()
     phone = (request.GET.get("phone") or "").strip()
     email_exists = False
@@ -876,3 +878,45 @@ def career_check_duplicate_api(request):
             tail = digits[-10:] if len(digits) >= 10 else digits
             phone_exists = CareerApplication.objects.filter(phone_number__endswith=tail).exists()
     return JsonResponse({"email_exists": email_exists, "phone_exists": phone_exists})
+
+
+def offer_onboarding_view(request, offer_id):
+    """Employee post-offer form to submit bank & payout details for salary."""
+    from apps.workspace.models import EmployeePayoutDetail, OfferLetter
+
+    offer = get_object_or_404(OfferLetter.objects.select_related("application"), id=offer_id)
+    existing = getattr(offer, "payout_detail", None)
+    if request.method == "POST" and not existing:
+        holder = (request.POST.get("account_holder_name") or "").strip()
+        bank = (request.POST.get("bank_name") or "").strip()
+        acc = (request.POST.get("account_number") or "").strip()
+        ifsc = (request.POST.get("ifsc_code") or "").strip().upper()
+        upi = (request.POST.get("upi_id") or "").strip()
+        pan = (request.POST.get("pan_number") or "").strip().upper()
+        if not holder or not bank or not acc or not ifsc:
+            messages.error(request, "Please fill all required bank details.")
+        else:
+            EmployeePayoutDetail.objects.create(
+                offer=offer,
+                account_holder_name=holder,
+                bank_name=bank,
+                account_number=acc,
+                ifsc_code=ifsc,
+                upi_id=upi,
+                pan_number=pan,
+            )
+            messages.success(request, "Salary payout details submitted! Welcome to VMD Online.")
+            return redirect("offer_onboarding", offer_id=offer.id)
+
+    return render(
+        request,
+        "marketing/offer_onboarding.html",
+        {
+            "page_title": "Salary & Onboarding Details | VMD Online",
+            "offer": offer,
+            "existing": existing,
+            "consultation_form": ConsultationEnquiryForm(
+                initial=_enquiry_initial("IN", ConsultationEnquiry.BuyerTrack.GENERAL, f"/onboarding/{offer.id}/")
+            ),
+        },
+    )

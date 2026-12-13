@@ -1,0 +1,102 @@
+{% extends "workspace/base_workspace.html" %}
+{% block workspace_content %}
+<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h5 fw-bold mb-0">Team &amp; Sales Login Requests</h1>
+    <p class="small text-muted mb-0">Sales Managers request Sales-category logins; Superuser approves in 1 click</p>
+  </div>
+  <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">{{ team_members|length }} Staff</span>
+</div>
+
+<div class="row g-2 g-lg-3">
+  <div class="col-12 col-lg-5">
+    <div class="card border-0 shadow-sm rounded-3 p-2 p-sm-3 mb-2">
+      <div class="small fw-bold text-uppercase text-secondary mb-2">Request Sales Login</div>
+      <form method="post" class="row g-2">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="request">
+        <div class="col-6">
+          <label class="form-label mb-1 fw-semibold" style="font-size: 0.75rem;">Full Name</label>
+          <input type="text" name="first_name" class="form-control form-control-sm" placeholder="e.g. Rahul">
+        </div>
+        <div class="col-6">
+          <label class="form-label mb-1 fw-semibold" style="font-size: 0.75rem;">Username <span class="text-danger">*</span></label>
+          <input type="text" name="username" class="form-control form-control-sm" placeholder="rahul.sales" required>
+        </div>
+        <div class="col-6">
+          <label class="form-label mb-1 fw-semibold" style="font-size: 0.75rem;">Email</label>
+          <input type="email" name="email" class="form-control form-control-sm" placeholder="rahul@gmail.com">
+        </div>
+        <div class="col-6">
+          <label class="form-label mb-1 fw-semibold" style="font-size: 0.75rem;">Temp Password <span class="text-danger">*</span></label>
+          <input type="password" name="password" class="form-control form-control-sm" required>
+        </div>
+        <div class="col-12">
+          <label class="form-label mb-1 fw-semibold" style="font-size: 0.75rem;">Sales Designation</label>
+          <select name="role" class="form-select form-select-sm">
+            {% for val, label in allowed_roles %}
+            <option value="{{ val }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-12 mt-2">
+          <button type="submit" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold w-100">
+            <i class="bi bi-person-plus-fill me-1"></i> Send Request to Superuser
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-7">
+    <div class="card border-0 shadow-sm rounded-3 p-2 p-sm-3 mb-2">
+      <div class="small fw-bold text-uppercase text-secondary mb-2">Login Requests ({{ login_requests|length }})</div>
+      {% if login_requests %}
+      <div class="d-flex flex-column gap-2">
+        {% for req in login_requests %}
+        <div class="p-2 p-sm-3 rounded-3 border bg-light-subtle d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div class="min-w-0 flex-grow-1">
+            <div class="fw-bold small text-truncate">{{ req.full_name }} <span class="text-muted fw-normal">(@{{ req.username }})</span></div>
+            <div class="text-muted text-truncate" style="font-size: 0.75rem;">{{ req.designation }} &bull; Requested by {{ req.requested_by.username }}</div>
+          </div>
+          {% if req.status == "PENDING" and request.user.is_superuser %}
+          <div class="d-flex gap-1 flex-shrink-0">
+            <form method="post" class="d-inline">
+              {% csrf_token %}
+              <input type="hidden" name="request_id" value="{{ req.id }}">
+              <button type="submit" name="action" value="approve" class="btn btn-success btn-sm rounded-pill px-3" style="font-size: 0.75rem;">Approve</button>
+            </form>
+            <form method="post" class="d-inline">
+              {% csrf_token %}
+              <input type="hidden" name="request_id" value="{{ req.id }}">
+              <button type="submit" name="action" value="reject" class="btn btn-outline-danger btn-sm rounded-pill px-2" style="font-size: 0.75rem;">Reject</button>
+            </form>
+          </div>
+          {% else %}
+          <span class="badge {% if req.status == 'APPROVED' %}bg-success{% elif req.status == 'REJECTED' %}bg-danger{% else %}bg-warning text-dark{% endif %}">{{ req.get_status_display }}</span>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="small text-muted mb-0">No login requests yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3 p-2 p-sm-3">
+      <div class="small fw-bold text-uppercase text-secondary mb-2">Active Team</div>
+      <div class="d-flex flex-column gap-2">
+        {% for m in team_members %}
+        <div class="p-2 rounded-3 border bg-light-subtle d-flex justify-content-between align-items-center gap-2">
+          <div class="min-w-0 flex-grow-1">
+            <div class="fw-bold small text-truncate">{{ m.first_name|default:m.username }} <span class="text-muted fw-normal">(@{{ m.username }})</span></div>
+            <div class="text-muted text-truncate" style="font-size: 0.75rem;">{{ m.email|default:"No email" }}</div>
+          </div>
+          <span class="badge bg-dark-subtle text-dark flex-shrink-0">{{ m.get_role_display }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

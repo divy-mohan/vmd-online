@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <span class="vmd-eyebrow mb-2">Onboarding &bull; Salary Payout</span>
+    <h1 class="vmd-h1 text-white mb-2">Welcome, {{ offer.application.full_name }}</h1>
+    <p class="vmd-hero-lead mb-0">{{ offer.role_title }} &bull; {{ offer.salary_text }}</p>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container" style="max-width: 680px;">
+    <div class="vmd-card p-3 p-sm-4">
+      {% if existing %}
+      <div class="alert {% if existing.is_verified %}alert-success{% else %}alert-info{% endif %} mb-0">
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+          <h2 class="h6 fw-bold mb-0"><i class="bi bi-check-circle-fill me-1"></i> Salary Details Submitted</h2>
+          <span class="badge {% if existing.is_verified %}bg-success{% else %}bg-warning text-dark{% endif %}">
+            {% if existing.is_verified %}Verified{% else %}Pending Verification{% endif %}
+          </span>
+        </div>
+        <p class="small mb-0">Account Holder: <strong>{{ existing.account_holder_name }}</strong> &bull; Bank: <strong>{{ existing.bank_name }}</strong> ({{ existing.ifsc_code }})</p>
+      </div>
+      {% else %}
+      <h2 class="h5 fw-bold mb-1">Bank &amp; Salary Payout Details</h2>
+      <p class="small text-muted mb-3">Please submit your bank details to receive your monthly salary &amp; incentives.</p>
+      <form method="post" class="row g-2">
+        {% csrf_token %}
+        <div class="col-6">
+          <label class="form-label mb-1 small fw-semibold">Account Holder Name <span class="text-danger">*</span></label>
+          <input type="text" name="account_holder_name" class="form-control form-control-sm" value="{{ offer.application.full_name }}" required>
+        </div>
+        <div class="col-6">
+          <label class="form-label mb-1 small fw-semibold">Bank Name <span class="text-danger">*</span></label>
+          <input type="text" name="bank_name" class="form-control form-control-sm" placeholder="e.g. SBI / HDFC" required>
+        </div>
+        <div class="col-6">
+          <label class="form-label mb-1 small fw-semibold">Account Number <span class="text-danger">*</span></label>
+          <input type="text" name="account_number" class="form-control form-control-sm" required>
+        </div>
+        <div class="col-6">
+          <label class="form-label mb-1 small fw-semibold">IFSC Code <span class="text-danger">*</span></label>
+          <input type="text" name="ifsc_code" class="form-control form-control-sm text-uppercase" placeholder="e.g. SBIN0001234" required>
+        </div>
+        <div class="col-6">
+          <label class="form-label mb-1 small fw-semibold">UPI ID (Optional)</label>
+          <input type="text" name="upi_id" class="form-control form-control-sm" placeholder="name@upi">
+        </div>
+        <div class="col-6">
+          <label class="form-label mb-1 small fw-semibold">PAN Number (Optional)</label>
+          <input type="text" name="pan_number" class="form-control form-control-sm text-uppercase" placeholder="ABCDE1234F">
+        </div>
+        <div class="col-12 mt-2">
+          <button type="submit" class="vmd-btn vmd-btn-primary w-100">
+            Submit Salary Details <i class="bi bi-check2-circle ms-1"></i>
+          </button>
+        </div>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

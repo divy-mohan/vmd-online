@@ -25,6 +25,10 @@
           <a href="{% url 'workspace_projects' %}" class="vmd-nav-link">Projects</a>
           <a href="{% url 'workspace_finance' %}" class="vmd-nav-link">Finance</a>
           <a href="{% url 'workspace_support' %}" class="vmd-nav-link">Support</a>
+          <a href="{% url 'workspace_offers' %}" class="vmd-nav-link">Offer Letters</a>
+          <a href="{% url 'workspace_team' %}" class="vmd-nav-link">Team</a>
+          <a href="{% url 'workspace_targets' %}" class="vmd-nav-link">Targets</a>
+          <a href="{% url 'workspace_password' %}" class="vmd-nav-link">Password</a>
           <a href="{% url 'home' %}" class="btn btn-sm btn-outline-light">Public Site</a>
           <form method="post" action="{% url 'logout' %}" class="d-inline">
             {% csrf_token %}

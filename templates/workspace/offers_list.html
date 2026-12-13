@@ -1,0 +1,81 @@
+{% extends "workspace/base_workspace.html" %}
+{% block workspace_content %}
+<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h5 fw-bold mb-0">Offer Letters</h1>
+    <p class="small text-muted mb-0">1-click salary entry, edit &amp; Gmail send</p>
+  </div>
+  <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">{{ applications|length }} Applicants</span>
+</div>
+
+<div class="row g-2 g-lg-3">
+  <div class="col-12 col-lg-7">
+    <div class="card border-0 shadow-sm rounded-3 p-2 p-sm-3">
+      <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+        <span class="small fw-bold text-uppercase text-secondary">Applicants</span>
+      </div>
+      {% if applications %}
+      <div class="d-flex flex-column gap-2">
+        {% for app in applications %}
+        <div class="p-2 p-sm-3 rounded-3 border bg-light-subtle d-flex justify-content-between align-items-center gap-2">
+          <div class="min-w-0 flex-grow-1">
+            <div class="fw-bold small text-dark text-truncate">{{ app.full_name }}</div>
+            <div class="text-muted text-truncate" style="font-size: 0.75rem;">{{ app.email }} &bull; {{ app.phone_number }}</div>
+            <div class="text-secondary text-truncate" style="font-size: 0.72rem;">{{ app.get_role_applied_display }}</div>
+          </div>
+          <a href="{% url 'workspace_offer_create' app.id %}" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold flex-shrink-0" style="font-size: 0.75rem;">
+            <i class="bi bi-send me-1"></i>Offer
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="small text-muted mb-0 px-1">No career applications yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-5">
+    <div class="card border-0 shadow-sm rounded-3 p-2 p-sm-3">
+      <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+        <span class="small fw-bold text-uppercase text-secondary">Issued &amp; Drafts</span>
+        <span class="small text-muted">{{ offers|length }}</span>
+      </div>
+      {% if offers %}
+      <div class="d-flex flex-column gap-2">
+        {% for o in offers %}
+        <div class="p-2 p-sm-3 rounded-3 border bg-light-subtle">
+          <a href="{% url 'workspace_offer_edit' o.id %}" class="text-decoration-none text-dark d-flex justify-content-between align-items-center gap-2">
+            <div class="min-w-0 flex-grow-1">
+              <div class="fw-bold small text-truncate">{{ o.application.full_name }}</div>
+              <div class="text-muted text-truncate" style="font-size: 0.75rem;">{{ o.role_title }} &bull; {{ o.salary_text }}</div>
+            </div>
+            <span class="badge flex-shrink-0 {% if o.status == 'SENT' %}bg-success{% elif o.status == 'FAILED' %}bg-danger{% else %}bg-secondary{% endif %}">{{ o.get_status_display }}</span>
+          </a>
+          {% if o.payout_detail %}
+          <div class="mt-2 pt-2 border-top d-flex justify-content-between align-items-center gap-2">
+            <div class="small text-muted text-truncate" style="font-size: 0.72rem;">
+              {{ o.payout_detail.bank_name }} &bull; {{ o.payout_detail.ifsc_code }}
+            </div>
+            {% if o.payout_detail.is_verified %}
+            <span class="badge bg-success-subtle text-success flex-shrink-0">Profile Verified</span>
+            {% else %}
+            <form method="post" class="d-inline flex-shrink-0">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="verify_payout">
+              <input type="hidden" name="payout_id" value="{{ o.payout_detail.id }}">
+              <button type="submit" class="btn btn-outline-success btn-sm py-0 px-2 rounded-pill" style="font-size: 0.72rem;">Verify Profile</button>
+            </form>
+            {% endif %}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="small text-muted mb-0 px-1">No offer letters drafted yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

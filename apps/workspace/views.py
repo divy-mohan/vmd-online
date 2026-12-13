@@ -262,3 +262,361 @@ def portal_create_ticket(request):
             )
         messages.success(request, f"Support ticket {tkt.ticket_number} submitted.")
     return redirect("portal_home")
+
+
+def _default_offer_body(app, role_title: str, salary_text: str, work_mode: str, joining_date: str) -> str:
+    return (
+        f"Dear {app.full_name},\n\n"
+        f"Congratulations! We are pleased to offer you the position of {role_title} at VMD Online Services (Vedmata Web Designing).\n\n"
+        f"Offer Details:\n"
+        f"- Role: {role_title}\n"
+        f"- Compensation / Salary: {salary_text}\n"
+        f"- Work Mode: {work_mode}\n"
+        f"- Expected Joining Date: {joining_date}\n\n"
+        f"Please reply to this email (vedmatawebdesigning@gmail.com) or message us on WhatsApp (+91-9506933715) to confirm your acceptance.\n\n"
+        f"We look forward to building with you.\n\n"
+        f"Warm regards,\n"
+        f"VMD Online Services\n"
+        f"https://vmdonline.in"
+    )
+
+
+@staff_required
+def offers_list_view(request):
+    """List career applicants and issued offer letters for Sales Managers / Admins."""
+    from apps.marketing.models import CareerApplication
+    from .models import EmployeePayoutDetail, OfferLetter
+
+    if request.method == "POST" and request.POST.get("action") == "verify_payout":
+        payout = get_object_or_404(EmployeePayoutDetail, id=request.POST.get("payout_id"))
+        payout.is_verified = True
+        payout.verified_by = request.user
+        payout.save(update_fields=["is_verified", "verified_by"])
+        messages.success(request, f"Verified payout profile for {payout.account_holder_name}.")
+        return redirect("workspace_offers")
+
+    applications = CareerApplication.objects.order_by("-created_at")[:100]
+    offers = OfferLetter.objects.select_related("application", "issued_by", "payout_detail").order_by("-created_at")[:50]
+    return render(
+        request,
+        "workspace/offers_list.html",
+        {
+            "page_title": "Offer Letters | VMD WorkOS",
+            "applications": applications,
+            "offers": offers,
+        },
+    )
+
+
+@staff_required
+def offer_create_view(request, application_id):
+    """Step 1: Enter salary & role details, generate editable Offer Letter draft."""
+    from apps.marketing.models import CareerApplication
+    from .models import OfferLetter
+
+    app = get_object_or_404(CareerApplication, id=application_id)
+    if request.method == "POST":
+        role_title = (request.POST.get("role_title") or "Software Sales Executive").strip()
+        salary_text = (request.POST.get("salary_text") or "").strip()
+        work_mode = (request.POST.get("work_mode") or "Remote / Work From Home").strip()
+        joining_date = (request.POST.get("joining_date") or "Immediate / Within 7 Days").strip()
+        if not salary_text:
+            messages.error(request, "Please enter the salary / compensation before generating the offer letter.")
+        else:
+            offer = OfferLetter.objects.create(
+                application=app,
+                issued_by=request.user,
+                role_title=role_title,
+                salary_text=salary_text,
+                work_mode=work_mode,
+                joining_date=joining_date,
+                subject=f"Offer of Employment — {role_title} | VMD Online Services",
+                body_text=_default_offer_body(app, role_title, salary_text, work_mode, joining_date),
+            )
+            SystemAuditLog.objects.create(
+                actor=request.user,
+                action_type="OFFER_DRAFTED",
+                target_model="OfferLetter",
+                target_id=str(offer.id),
+                summary=f"Offer letter drafted for {app.full_name} ({role_title})",
+                ip_address=request.META.get("REMOTE_ADDR"),
+            )
+            return redirect("workspace_offer_edit", offer_id=offer.id)
+
+    return render(
+        request,
+        "workspace/offer_editor.html",
+        {
+            "page_title": f"Prepare Offer — {app.full_name} | VMD WorkOS",
+            "application": app,
+            "offer": None,
+        },
+    )
+
+
+@staff_required
+def offer_edit_send_view(request, offer_id):
+    """Step 2: Edit the generated Offer Letter and send via Gmail SMTP in one click."""
+    from django.conf import settings
+    from django.core.mail import EmailMultiAlternatives
+    from django.utils.html import escape
+    from .models import OfferLetter
+
+    offer = get_object_or_404(OfferLetter.objects.select_related("application"), id=offer_id)
+    if request.method == "POST":
+        offer.subject = (request.POST.get("subject") or offer.subject).strip()
+        offer.salary_text = (request.POST.get("salary_text") or offer.salary_text).strip()
+        offer.body_text = (request.POST.get("body_text") or offer.body_text).strip()
+        action = request.POST.get("action", "save")
+        if action == "send":
+            try:
+                onboarding_url = request.build_absolute_uri(f"/onboarding/{offer.id}/")
+                html_body = (
+                    "<div style='font-family:Inter,Arial,sans-serif;max-width:620px;margin:0 auto;background:#f8fafc;padding:16px;'>"
+                    "<div style='background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;'>"
+                    "<div style='background:linear-gradient(135deg,#0f172a,#1e3a8a);padding:20px 24px;color:#ffffff;'>"
+                    "<div style='font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:0.8;'>VMD Online Services</div>"
+                    "<div style='font-size:20px;font-weight:700;margin-top:4px;'>Official Offer of Employment</div>"
+                    "</div>"
+                    "<div style='padding:22px 24px;color:#0f172a;font-size:14px;line-height:1.65;'>"
+                    f"<div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;margin-bottom:16px;'>"
+                    f"<div style='font-weight:700;color:#1e3a8a;'>{escape(offer.role_title)}</div>"
+                    f"<div style='font-size:13px;color:#1e40af;margin-top:2px;'>Compensation: <strong>{escape(offer.salary_text)}</strong></div>"
+                    f"</div>"
+                    f"<div style='white-space:pre-line;'>{escape(offer.body_text)}</div>"
+                    f"<div style='margin-top:22px;text-align:center;'>"
+                    f"<a href='{onboarding_url}' style='display:inline-block;background:#1d4ed8;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:999px;font-size:14px;'>"
+                    f"Submit Salary &amp; Bank Details &rarr;</a>"
+                    f"</div>"
+                    "</div>"
+                    "<div style='padding:12px 24px;background:#f1f5f9;color:#64748b;font-size:12px;text-align:center;'>"
+                    "VMD Online Services &bull; https://vmdonline.in &bull; vedmatawebdesigning@gmail.com"
+                    "</div></div></div>"
+                )
+                msg = EmailMultiAlternatives(
+                    subject=offer.subject,
+                    body=offer.body_text,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    to=[offer.application.email],
+                    reply_to=["vedmatawebdesigning@gmail.com"],
+                )
+                msg.attach_alternative(html_body, "text/html")
+                msg.send(fail_silently=False)
+                offer.status = OfferLetter.Status.SENT
+                offer.sent_at = timezone.now()
+                offer.email_error = ""
+                offer.save()
+                SystemAuditLog.objects.create(
+                    actor=request.user,
+                    action_type="OFFER_SENT",
+                    target_model="OfferLetter",
+                    target_id=str(offer.id),
+                    summary=f"Offer letter sent to {offer.application.email}",
+                    ip_address=request.META.get("REMOTE_ADDR"),
+                )
+                messages.success(request, f"Offer letter sent to {offer.application.email}!")
+            except Exception as exc:
+                offer.status = OfferLetter.Status.FAILED
+                offer.email_error = str(exc)[:500]
+                offer.save()
+                messages.error(request, f"Email could not be sent (check .env Gmail SMTP settings): {exc}")
+        else:
+            offer.save()
+            messages.success(request, "Offer letter draft saved.")
+
+    return render(
+        request,
+        "workspace/offer_editor.html",
+        {
+            "page_title": f"Edit & Send Offer — {offer.application.full_name} | VMD WorkOS",
+            "application": offer.application,
+            "offer": offer,
+        },
+    )
+
+
+@role_required(UserRole.SUPER_ADMIN, UserRole.SALES_MANAGER)
+def team_view(request):
+    """Sales Managers request Sales-category employee logins; Superuser approves & creates them."""
+    from django.contrib.auth import get_user_model
+    from .models import EmployeeLoginRequest
+
+    User = get_user_model()
+    sales_designations = [
+        ("SALES_COMMISSION_IN", "Commission Sales Representative — India"),
+        ("SALES_PARTNER_UAE", "Regional Sales Partner — UAE"),
+        ("SALES_PARTNER_US", "Regional Sales Partner — USA"),
+        (UserRole.SALES_EXECUTIVE.value, UserRole.SALES_EXECUTIVE.label),
+    ]
+    if request.method == "POST":
+        action = request.POST.get("action", "request")
+        if action in ("approve", "reject") and request.user.is_superuser:
+            req_obj = get_object_or_404(EmployeeLoginRequest, id=request.POST.get("request_id"))
+            if action == "approve" and req_obj.status == EmployeeLoginRequest.Status.PENDING:
+                if User.objects.filter(username__iexact=req_obj.username).exists():
+                    messages.error(request, f"Username '{req_obj.username}' already exists.")
+                else:
+                    role_val = req_obj.designation if req_obj.designation in dict(UserRole.choices) else UserRole.SALES_EXECUTIVE
+                    emp = User.objects.create_user(
+                        username=req_obj.username,
+                        email=req_obj.email,
+                        password=req_obj.temp_password,
+                        first_name=req_obj.full_name,
+                        role=role_val,
+                        is_staff=True,
+                        is_superuser=False,
+                    )
+                    req_obj.status = EmployeeLoginRequest.Status.APPROVED
+                    req_obj.reviewed_by = request.user
+                    req_obj.save()
+                    SystemAuditLog.objects.create(
+                        actor=request.user,
+                        action_type="EMPLOYEE_CREATED",
+                        target_model="User",
+                        target_id=str(emp.id),
+                        summary=f"Approved & created '{emp.username}' ({req_obj.designation})",
+                        ip_address=request.META.get("REMOTE_ADDR"),
+                    )
+                    messages.success(request, f"Approved & created login for {emp.username}.")
+            elif action == "reject" and req_obj.status == EmployeeLoginRequest.Status.PENDING:
+                req_obj.status = EmployeeLoginRequest.Status.REJECTED
+                req_obj.reviewed_by = request.user
+                req_obj.save()
+                messages.info(request, f"Rejected login request for {req_obj.username}.")
+            return redirect("workspace_team")
+
+        username = (request.POST.get("username") or "").strip()
+        email = (request.POST.get("email") or "").strip()
+        full_name = (request.POST.get("first_name") or "").strip()
+        password = (request.POST.get("password") or "").strip()
+        designation = (request.POST.get("role") or "SALES_COMMISSION_IN").strip()
+        if not username or not password:
+            messages.error(request, "Username and password are required.")
+        elif User.objects.filter(username__iexact=username).exists():
+            messages.error(request, f"Username '{username}' already exists.")
+        else:
+            req_obj = EmployeeLoginRequest.objects.create(
+                requested_by=request.user,
+                full_name=full_name or username,
+                username=username,
+                email=email,
+                designation=designation,
+                temp_password=password,
+            )
+            SystemAuditLog.objects.create(
+                actor=request.user,
+                action_type="EMPLOYEE_REQUESTED",
+                target_model="EmployeeLoginRequest",
+                target_id=str(req_obj.id),
+                summary=f"Requested login '{username}' ({designation}) by {request.user.username}",
+                ip_address=request.META.get("REMOTE_ADDR"),
+            )
+            messages.success(request, f"Login request for '{username}' sent to Superuser for approval.")
+            return redirect("workspace_team")
+
+    login_requests = EmployeeLoginRequest.objects.select_related("requested_by", "reviewed_by")[:30]
+    team_members = User.objects.filter(is_staff=True).order_by("-date_joined")[:50]
+    return render(
+        request,
+        "workspace/team.html",
+        {
+            "page_title": "Team & Logins | VMD WorkOS",
+            "team_members": team_members,
+            "login_requests": login_requests,
+            "allowed_roles": sales_designations,
+        },
+    )
+
+
+@staff_required
+def targets_view(request):
+    """Practical Sales Targets & Daily Progress for Sales Managers and Sales Employees."""
+    from decimal import Decimal
+    from django.contrib.auth import get_user_model
+    from .models import SalesTarget
+
+    User = get_user_model()
+    is_manager = request.user.is_superuser or request.user.role in (UserRole.SUPER_ADMIN, UserRole.SALES_MANAGER)
+
+    if request.method == "POST":
+        action = request.POST.get("action", "")
+        if action == "assign" and is_manager:
+            emp = get_object_or_404(User, id=request.POST.get("assigned_to"))
+            SalesTarget.objects.create(
+                assigned_to=emp,
+                assigned_by=request.user,
+                period_label=(request.POST.get("period_label") or "This Month").strip(),
+                calls_target=int(request.POST.get("calls_target") or 50),
+                demos_target=int(request.POST.get("demos_target") or 10),
+                deals_target=int(request.POST.get("deals_target") or 3),
+                revenue_target=Decimal(request.POST.get("revenue_target") or "100000"),
+                notes=(request.POST.get("notes") or "").strip(),
+            )
+            messages.success(request, f"Target assigned to {emp.username}.")
+        elif action in ("inc_call", "inc_demo", "inc_deal", "add_rev"):
+            t = get_object_or_404(SalesTarget, id=request.POST.get("target_id"))
+            if is_manager or t.assigned_to_id == request.user.id:
+                if action == "inc_call":
+                    SalesTarget.objects.filter(id=t.id).update(calls_done=F("calls_done") + 1)
+                elif action == "inc_demo":
+                    SalesTarget.objects.filter(id=t.id).update(demos_done=F("demos_done") + 1)
+                elif action == "inc_deal":
+                    SalesTarget.objects.filter(id=t.id).update(deals_done=F("deals_done") + 1)
+                elif action == "add_rev":
+                    amt = Decimal(request.POST.get("revenue_add") or "0")
+                    if amt > 0:
+                        SalesTarget.objects.filter(id=t.id).update(revenue_done=F("revenue_done") + amt)
+                messages.success(request, "Progress updated!")
+        return redirect("workspace_targets")
+
+    targets = SalesTarget.objects.select_related("assigned_to", "assigned_by")
+    if not is_manager:
+        targets = targets.filter(assigned_to=request.user)
+    staff_users = User.objects.filter(is_staff=True).order_by("username") if is_manager else []
+    return render(
+        request,
+        "workspace/targets.html",
+        {
+            "page_title": "Sales Targets | VMD WorkOS",
+            "targets": targets[:40],
+            "is_manager": is_manager,
+            "staff_users": staff_users,
+        },
+    )
+
+
+@staff_required
+def change_password_view(request):
+    """Allow any logged-in employee or manager to change their own password."""
+    from django.contrib.auth import update_session_auth_hash
+
+    if request.method == "POST":
+        current_pw = request.POST.get("current_password") or ""
+        new_pw = request.POST.get("new_password") or ""
+        confirm_pw = request.POST.get("confirm_password") or ""
+        if not request.user.check_password(current_pw):
+            messages.error(request, "Current password is incorrect.")
+        elif len(new_pw) < 8:
+            messages.error(request, "New password must be at least 8 characters.")
+        elif new_pw != confirm_pw:
+            messages.error(request, "New password and confirmation do not match.")
+        else:
+            request.user.set_password(new_pw)
+            request.user.save()
+            update_session_auth_hash(request, request.user)
+            SystemAuditLog.objects.create(
+                actor=request.user,
+                action_type="PASSWORD_CHANGED",
+                target_model="User",
+                target_id=str(request.user.id),
+                summary=f"Password changed by {request.user.username}",
+                ip_address=request.META.get("REMOTE_ADDR"),
+            )
+            messages.success(request, "Password updated successfully!")
+            return redirect("workspace_password")
+
+    return render(
+        request,
+        "workspace/change_password.html",
+        {"page_title": "Change Password | VMD WorkOS"},
+    )

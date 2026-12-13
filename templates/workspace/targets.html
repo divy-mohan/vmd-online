@@ -1,0 +1,116 @@
+{% extends "workspace/base_workspace.html" %}
+{% block workspace_content %}
+<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h5 fw-bold mb-0">Sales Targets &amp; Daily Progress</h1>
+    <p class="small text-muted mb-0">Track calls, demos, closed deals, and revenue</p>
+  </div>
+  <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">{{ targets|length }} Active</span>
+</div>
+
+<div class="row g-2 g-lg-3">
+  {% if is_manager %}
+  <div class="col-12 col-lg-4">
+    <div class="card border-0 shadow-sm rounded-3 p-2 p-sm-3">
+      <div class="small fw-bold text-uppercase text-secondary mb-2">Assign Target</div>
+      <form method="post" class="row g-2">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="assign">
+        <div class="col-6">
+          <label class="form-label mb-1 fw-semibold" style="font-size: 0.75rem;">Employee</label>
+          <select name="assigned_to" class="form-select form-select-sm" required>
+            {% for u in staff_users %}
+            <option value="{{ u.id }}">{{ u.first_name|default:u.username }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-6">
+          <label class="form-label mb-1 fw-semibold" style="font-size: 0.75rem;">Period</label>
+          <input type="text" name="period_label" class="form-control form-control-sm" value="This Month" required>
+        </div>
+        <div class="col-4">
+          <label class="form-label mb-1 fw-semibold" style="font-size: 0.72rem;">Calls</label>
+          <input type="number" name="calls_target" class="form-control form-control-sm" value="50" min="1">
+        </div>
+        <div class="col-4">
+          <label class="form-label mb-1 fw-semibold" style="font-size: 0.72rem;">Demos</label>
+          <input type="number" name="demos_target" class="form-control form-control-sm" value="10" min="1">
+        </div>
+        <div class="col-4">
+          <label class="form-label mb-1 fw-semibold" style="font-size: 0.72rem;">Deals</label>
+          <input type="number" name="deals_target" class="form-control form-control-sm" value="3" min="1">
+        </div>
+        <div class="col-6">
+          <label class="form-label mb-1 fw-semibold" style="font-size: 0.72rem;">Revenue Target</label>
+          <input type="number" name="revenue_target" class="form-control form-control-sm" value="100000" min="0">
+        </div>
+        <div class="col-6">
+          <label class="form-label mb-1 fw-semibold" style="font-size: 0.72rem;">Note</label>
+          <input type="text" name="notes" class="form-control form-control-sm" placeholder="Optional">
+        </div>
+        <div class="col-12 mt-2">
+          <button type="submit" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold w-100">Assign Target</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="col-12 {% if is_manager %}col-lg-8{% endif %}">
+    <div class="d-flex flex-column gap-2">
+      {% for t in targets %}
+      <div class="card border-0 shadow-sm rounded-3 p-2 p-sm-3">
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+          <div>
+            <span class="fw-bold small">{{ t.assigned_to.first_name|default:t.assigned_to.username }}</span>
+            <span class="badge bg-light text-dark border ms-1">{{ t.period_label }}</span>
+          </div>
+          <span class="small fw-semibold text-primary">Rev: {{ t.revenue_done }} / {{ t.revenue_target }}</span>
+        </div>
+        <div class="row g-2 mb-2 text-center">
+          <div class="col-4">
+            <div class="p-2 rounded-2 bg-light-subtle border">
+              <div class="text-muted" style="font-size: 0.7rem;">Calls</div>
+              <div class="fw-bold small">{{ t.calls_done }} / {{ t.calls_target }}</div>
+              <form method="post" class="mt-1">
+                {% csrf_token %}<input type="hidden" name="target_id" value="{{ t.id }}">
+                <button type="submit" name="action" value="inc_call" class="btn btn-outline-primary btn-sm py-0 px-2 rounded-pill" style="font-size: 0.7rem;">+1 Call</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-2 rounded-2 bg-light-subtle border">
+              <div class="text-muted" style="font-size: 0.7rem;">Demos</div>
+              <div class="fw-bold small">{{ t.demos_done }} / {{ t.demos_target }}</div>
+              <form method="post" class="mt-1">
+                {% csrf_token %}<input type="hidden" name="target_id" value="{{ t.id }}">
+                <button type="submit" name="action" value="inc_demo" class="btn btn-outline-primary btn-sm py-0 px-2 rounded-pill" style="font-size: 0.7rem;">+1 Demo</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-2 rounded-2 bg-light-subtle border">
+              <div class="text-muted" style="font-size: 0.7rem;">Deals</div>
+              <div class="fw-bold small">{{ t.deals_done }} / {{ t.deals_target }}</div>
+              <form method="post" class="mt-1">
+                {% csrf_token %}<input type="hidden" name="target_id" value="{{ t.id }}">
+                <button type="submit" name="action" value="inc_deal" class="btn btn-outline-success btn-sm py-0 px-2 rounded-pill" style="font-size: 0.7rem;">+1 Deal</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <form method="post" class="d-flex gap-2">
+          {% csrf_token %}<input type="hidden" name="target_id" value="{{ t.id }}">
+          <input type="number" name="revenue_add" class="form-control form-control-sm" placeholder="Add closed revenue..." min="1" required>
+          <button type="submit" name="action" value="add_rev" class="btn btn-success btn-sm rounded-pill px-3 flex-shrink-0">+ Revenue</button>
+        </form>
+      </div>
+      {% empty %}
+      <div class="card border-0 shadow-sm rounded-3 p-3">
+        <p class="small text-muted mb-0">No targets assigned yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -36,6 +36,7 @@ urlpatterns = [
     path("api/v1/careers/check-duplicate/", views.career_check_duplicate_api, name="career_check_duplicate_api"),
     path("careers/", views.careers_view, name="careers"),
     path("careers/<slug:slug>/", views.job_detail_view, name="job_detail"),
+    path("onboarding/<uuid:offer_id>/", views.offer_onboarding_view, name="offer_onboarding"),
     path("thank-you/", views.thank_you_view, name="thank_you"),
     path("privacy/", views.legal_view, {"doc_type": "privacy"}, name="privacy"),
     path("terms/", views.legal_view, {"doc_type": "terms"}, name="terms"),
