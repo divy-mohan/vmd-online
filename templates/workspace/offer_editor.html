@@ -50,6 +50,7 @@
   {% endif %}
   <form method="post" class="row g-2" onsubmit="const b=this.querySelector('[data-sending]');if(b){b.disabled=true;b.innerHTML='<span class=\'spinner-border spinner-border-sm me-1\'></span>Sending...';}">
     {% csrf_token %}
+    <input type="hidden" name="action" id="offerActionInput" value="save">
     <div class="col-6">
       <label class="form-label mb-1 fw-semibold" style="font-size: 0.75rem;">Subject</label>
       <input type="text" name="subject" class="form-control form-control-sm" value="{{ offer.subject }}" required>
@@ -63,10 +64,10 @@
       <textarea name="body_text" rows="11" class="form-control form-control-sm font-monospace" style="font-size: 0.78rem;" required>{{ offer.body_text }}</textarea>
     </div>
     <div class="col-12 d-flex gap-2 mt-2">
-      <button type="submit" name="action" value="send" data-sending class="btn btn-success btn-sm rounded-pill px-3 fw-semibold flex-grow-1">
+      <button type="submit" onclick="document.getElementById('offerActionInput').value='send';" data-sending class="btn btn-success btn-sm rounded-pill px-3 fw-semibold flex-grow-1">
         <i class="bi bi-send-fill me-1"></i> Send via Gmail
       </button>
-      <button type="submit" name="action" value="save" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold">
+      <button type="submit" onclick="document.getElementById('offerActionInput').value='save';" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold">
         Save
       </button>
     </div>

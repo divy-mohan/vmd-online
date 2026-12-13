@@ -523,7 +523,8 @@ def offer_edit_send_view(request, offer_id):
                     summary=f"Offer letter sent to {offer.application.email}",
                     ip_address=request.META.get("REMOTE_ADDR"),
                 )
-                messages.success(request, f"Offer letter sent to {offer.application.email}!")
+                messages.success(request, f"Offer letter sent to {target_email}!")
+                return redirect("workspace_offers")
             except Exception as exc:
                 offer.status = OfferLetter.Status.FAILED
                 offer.email_error = str(exc)[:500]
