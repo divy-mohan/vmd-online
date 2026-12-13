@@ -786,3 +786,55 @@ def profile_view(request):
         "workspace/profile.html",
         {"page_title": "My Profile | VMD WorkOS"},
     )
+
+
+@staff_required
+def discussions_view(request):
+    """Focused Client Discussion & Deal Tracker for Software Sales Executives."""
+    from decimal import Decimal
+    from .models import SalesDiscussion
+
+    is_manager = request.user.is_superuser or request.user.role in (UserRole.SUPER_ADMIN, UserRole.SALES_MANAGER)
+    if request.method == "POST":
+        client_name = (request.POST.get("client_name") or "").strip()
+        client_phone = (request.POST.get("client_phone") or "").strip()
+        company_name = (request.POST.get("company_name") or "").strip()
+        status = (request.POST.get("status") or SalesDiscussion.Status.AGREED_SERVICE).strip()
+        deal_amount = Decimal(request.POST.get("deal_amount") or "0")
+        description = (request.POST.get("description") or "").strip()
+        if not client_name or not client_phone:
+            messages.error(request, "Client name and mobile number are required.")
+        else:
+            d = SalesDiscussion.objects.create(
+                executive=request.user,
+                client_name=client_name,
+                client_phone=client_phone,
+                company_name=company_name,
+                status=status,
+                deal_amount=deal_amount,
+                description=description,
+            )
+            SystemAuditLog.objects.create(
+                actor=request.user,
+                action_type="DISCUSSION_LOGGED",
+                target_model="SalesDiscussion",
+                target_id=str(d.id),
+                summary=f"Discussion with {client_name} ({d.get_status_display()}) — {deal_amount}",
+                ip_address=request.META.get("REMOTE_ADDR"),
+            )
+            messages.success(request, f"Discussion with {client_name} saved!")
+            return redirect("workspace_discussions")
+
+    qs = SalesDiscussion.objects.select_related("executive")
+    if not is_manager:
+        qs = qs.filter(executive=request.user)
+    return render(
+        request,
+        "workspace/discussions.html",
+        {
+            "page_title": "Sales Discussions | VMD WorkOS",
+            "discussions": qs[:60],
+            "status_choices": SalesDiscussion.Status.choices,
+            "is_manager": is_manager,
+        },
+    )

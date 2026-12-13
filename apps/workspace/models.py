@@ -247,3 +247,34 @@ class EmployeePayoutDetail(models.Model):
 
     def __str__(self) -> str:
         return f"Payout: {self.account_holder_name} ({self.bank_name})"
+
+
+class SalesDiscussion(models.Model):
+    """Focused client discussion & deal tracker for Software Sales Executives."""
+
+    class Status(models.TextChoices):
+        INTERESTED_CALL = "INTERESTED_CALL", "Interested — Follow-up Scheduled"
+        PROPOSAL_SENT = "PROPOSAL_SENT", "Proposal / Quote Sent"
+        AGREED_SERVICE = "AGREED_SERVICE", "Agreed to Take Service"
+        DEAL_SIGNED = "DEAL_SIGNED", "Deal Signed (Awaiting Payment)"
+        PAYMENT_DONE = "PAYMENT_DONE", "Payment Done"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    executive = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="sales_discussions",
+    )
+    client_name = models.CharField(max_length=160)
+    client_phone = models.CharField(max_length=32)
+    company_name = models.CharField(max_length=160, blank=True, default="")
+    status = models.CharField(max_length=24, choices=Status.choices, default=Status.AGREED_SERVICE, db_index=True)
+    deal_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    description = models.TextField(blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.client_name} ({self.get_status_display()})"

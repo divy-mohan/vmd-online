@@ -34,6 +34,7 @@
       <nav aria-label="Workspace Navigation" class="d-none d-lg-flex flex-wrap align-items-center gap-2 mt-2 pt-2 border-top border-white border-opacity-10" style="font-size:0.96rem;">
         <a href="{% url 'workspace_home' %}" class="text-white text-decoration-none fw-semibold px-3 py-1 rounded-pill" style="background:rgba(255,255,255,0.1);">Dashboard</a>
         {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'SALES_MANAGER' or request.user.role == 'SALES_EXECUTIVE' %}
+        <a href="{% url 'workspace_discussions' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Discussions</a>
         <a href="{% url 'crm_pipeline' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">CRM</a>
         <a href="{% url 'crm_quotations' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Quotes</a>
         {% endif %}
@@ -115,6 +116,7 @@
     <div class="offcanvas-body d-flex flex-column gap-2">
       <a href="{% url 'workspace_home' %}" class="btn btn-sm btn-outline-light text-start">Dashboard</a>
       {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'SALES_MANAGER' or request.user.role == 'SALES_EXECUTIVE' %}
+      <a href="{% url 'workspace_discussions' %}" class="btn btn-sm btn-outline-light text-start">Discussions</a>
       <a href="{% url 'crm_pipeline' %}" class="btn btn-sm btn-outline-light text-start">CRM</a>
       <a href="{% url 'crm_quotations' %}" class="btn btn-sm btn-outline-light text-start">Quotes</a>
       {% endif %}
