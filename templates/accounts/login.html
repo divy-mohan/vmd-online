@@ -33,7 +33,7 @@
           {% csrf_token %}
           <div class="col-12">
             <label class="form-label small fw-semibold mb-1"><i class="bi bi-person me-1 text-primary"></i>Username, Email, or Mobile</label>
-            <input type="text" name="username" class="form-control vmd-input" placeholder="Username, email, or phone number" autofocus required>
+            <input type="text" name="username" value="{{ request.GET.u|default:'' }}" class="form-control vmd-input" placeholder="Username, email, or phone number" autofocus required>
           </div>
           <div class="col-12">
             <label class="form-label small fw-semibold mb-1"><i class="bi bi-lock me-1 text-primary"></i>Password</label>

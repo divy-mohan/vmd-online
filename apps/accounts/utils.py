@@ -7,13 +7,16 @@ def send_welcome_credentials_email(user, raw_password: str, login_url: str = "ht
     """Send welcome email with login link and credentials when a user account is created."""
     if not user.email or not raw_password:
         return False
+    from urllib.parse import quote
+    sep = "&" if "?" in login_url else "?"
+    unique_login_url = f"{login_url}{sep}u={quote(user.username)}"
     name = user.first_name or user.username
     role_label = user.get_role_display() if hasattr(user, "get_role_display") else "Team Member"
     subject = "Your VMD WorkOS Account Credentials"
     text_body = (
         f"Hello {name},\n\n"
         f"Your VMD WorkOS account ({role_label}) has been created.\n\n"
-        f"Login URL: {login_url}\n"
+        f"Login URL: {unique_login_url}\n"
         f"Username: {user.username}\n"
         f"Email: {user.email}\n"
         f"Password: {raw_password}\n\n"
@@ -36,7 +39,7 @@ def send_welcome_credentials_email(user, raw_password: str, login_url: str = "ht
         f"<div><strong>Password:</strong> {escape(raw_password)}</div>"
         "</div>"
         f"<div style='text-align:center;margin:18px 0;'>"
-        f"<a href='{login_url}' style='display:inline-block;background:#1d4ed8;color:#ffffff;text-decoration:none;font-weight:600;padding:11px 22px;border-radius:999px;'>"
+        f"<a href='{unique_login_url}' style='display:inline-block;background:#1d4ed8;color:#ffffff;text-decoration:none;font-weight:600;padding:11px 22px;border-radius:999px;'>"
         "Sign In to VMD WorkOS &rarr;</a></div>"
         "<p style='font-size:12px;color:#475569;margin-bottom:0;'>"
         "Please keep these details confidential and update your password after signing in from <em>Workspace &rarr; Password</em>.</p>"
