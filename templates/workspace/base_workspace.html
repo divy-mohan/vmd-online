@@ -29,6 +29,7 @@
           <a href="{% url 'workspace_team' %}" class="vmd-nav-link">Team</a>
           <a href="{% url 'workspace_targets' %}" class="vmd-nav-link">Targets</a>
           <a href="{% url 'workspace_password' %}" class="vmd-nav-link">Password</a>
+          <a href="{% url 'workspace_logs' %}" class="vmd-nav-link">Logs</a>
           <a href="{% url 'home' %}" class="btn btn-sm btn-outline-light">Public Site</a>
           <form method="post" action="{% url 'logout' %}" class="d-inline">
             {% csrf_token %}

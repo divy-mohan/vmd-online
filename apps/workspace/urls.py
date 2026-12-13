@@ -15,4 +15,5 @@ urlpatterns = [
     path("team/", views.team_view, name="workspace_team"),
     path("targets/", views.targets_view, name="workspace_targets"),
     path("password/", views.change_password_view, name="workspace_password"),
+    path("logs/", views.activity_logs_view, name="workspace_logs"),
 ]

@@ -626,3 +626,21 @@ def change_password_view(request):
         "workspace/change_password.html",
         {"page_title": "Change Password | VMD WorkOS"},
     )
+
+
+@staff_required
+def activity_logs_view(request):
+    """Employees see their own logs; Sales Managers & Superusers see all team logs."""
+    is_manager = request.user.is_superuser or request.user.role in (UserRole.SUPER_ADMIN, UserRole.SALES_MANAGER)
+    logs = SystemAuditLog.objects.select_related("actor").order_by("-created_at")
+    if not is_manager:
+        logs = logs.filter(actor=request.user)
+    return render(
+        request,
+        "workspace/logs.html",
+        {
+            "page_title": "Activity Logs | VMD WorkOS",
+            "logs": logs[:100],
+            "is_manager": is_manager,
+        },
+    )

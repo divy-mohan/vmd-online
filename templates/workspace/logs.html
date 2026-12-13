@@ -1,0 +1,30 @@
+{% extends "workspace/base_workspace.html" %}
+{% block workspace_content %}
+<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h5 fw-bold mb-0">{% if is_manager %}Team &amp; My Activity Logs{% else %}My Activity Logs{% endif %}</h1>
+    <p class="small text-muted mb-0">{% if is_manager %}All team actions and your own audit trail{% else %}Your personal activity history{% endif %}</p>
+  </div>
+  <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">{{ logs|length }} Entries</span>
+</div>
+
+<div class="card border-0 shadow-sm rounded-3 p-2 p-sm-3">
+  {% if logs %}
+  <div class="d-flex flex-column gap-2">
+    {% for log in logs %}
+    <div class="p-2 p-sm-3 rounded-3 border bg-light-subtle d-flex justify-content-between align-items-start gap-2">
+      <div class="min-w-0 flex-grow-1">
+        <div class="fw-bold small text-dark text-break">{{ log.summary }}</div>
+        <div class="text-muted" style="font-size: 0.72rem;">
+          {{ log.actor.username|default:"System" }} &bull; {{ log.created_at|date:"d M Y, H:i" }}
+        </div>
+      </div>
+      <span class="badge bg-dark-subtle text-dark flex-shrink-0" style="font-size: 0.7rem;">{{ log.action_type }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="small text-muted mb-0">No activity logs recorded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
