@@ -114,6 +114,7 @@
           <a href="{% url 'workspace_offer_edit' o.id %}" class="text-decoration-none text-dark d-flex justify-content-between align-items-center gap-2">
             <div class="min-w-0 flex-grow-1">
               <div class="fw-bold small text-truncate">{% if o.candidate_name %}{{ o.candidate_name }}{% elif o.application %}{{ o.application.full_name }}{% else %}Candidate{% endif %}</div>
+              <div class="text-muted text-truncate" style="font-size: 0.72rem;">{% if o.candidate_email %}{{ o.candidate_email }}{% elif o.application %}{{ o.application.email }}{% endif %}</div>
               <div class="text-muted text-truncate" style="font-size: 0.75rem;">{{ o.role_title }} &bull; {{ o.salary_text }}</div>
               {% if o.issued_by %}<div class="text-secondary" style="font-size: 0.7rem;">Sent by: <strong>{{ o.issued_by.first_name|default:o.issued_by.username }}</strong></div>{% endif %}
             </div>
