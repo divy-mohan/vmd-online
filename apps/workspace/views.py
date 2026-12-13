@@ -658,7 +658,7 @@ def targets_view(request):
         staff_users = User.objects.filter(is_staff=True).order_by("username")
     elif is_manager:
         targets = targets.filter(assigned_to__role__startswith="SALES")
-        staff_users = User.objects.filter(is_staff=True, role__startswith="SALES").order_by("username")
+        staff_users = User.objects.filter(is_staff=True, role=UserRole.SALES_EXECUTIVE).order_by("username")
     else:
         targets = targets.filter(assigned_to=request.user)
         staff_users = []
