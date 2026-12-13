@@ -448,6 +448,12 @@ def team_view(request):
         ("SALES_PARTNER_US", "Regional Sales Partner — USA"),
         (UserRole.SALES_EXECUTIVE.value, UserRole.SALES_EXECUTIVE.label),
     ]
+    if request.user.is_superuser:
+        sales_designations += [
+            (r.value, r.label)
+            for r in UserRole
+            if r not in (UserRole.SUPER_ADMIN, UserRole.SALES_EXECUTIVE)
+        ]
     if request.method == "POST":
         action = request.POST.get("action", "request")
         if action in ("approve", "reject") and request.user.is_superuser:
