@@ -610,6 +610,12 @@ def change_password_view(request):
             request.user.set_password(new_pw)
             request.user.save()
             update_session_auth_hash(request, request.user)
+            from apps.accounts.utils import send_welcome_credentials_email
+            send_welcome_credentials_email(
+                request.user,
+                new_pw,
+                request.build_absolute_uri("/accounts/login/"),
+            )
             SystemAuditLog.objects.create(
                 actor=request.user,
                 action_type="PASSWORD_CHANGED",
