@@ -25,7 +25,7 @@
       {% else %}
       <h2 class="h5 fw-bold mb-1">Accept Offer &amp; Submit Salary Details</h2>
       <p class="small text-muted mb-3">Choose your salary credit mode, upload your National ID, and confirm acceptance.</p>
-      <form method="post" enctype="multipart/form-data" class="row g-2" id="onboardForm">
+      <form method="post" enctype="multipart/form-data" class="row g-2" id="onboardForm" onsubmit="const b=document.getElementById('onboardBtn');if(b){b.disabled=true;b.innerHTML='<span class=\'spinner-border spinner-border-sm me-2\'></span>Submitting...';}">
         {% csrf_token %}
         <div class="col-6">
           <label class="form-label mb-1 small fw-semibold">Mode of Salary Credit <span class="text-danger">*</span></label>
