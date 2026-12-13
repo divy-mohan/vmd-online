@@ -796,10 +796,31 @@ def discussions_view(request):
 
     is_manager = request.user.is_superuser or request.user.role in (UserRole.SUPER_ADMIN, UserRole.SALES_MANAGER)
     if request.method == "POST":
+        action = request.POST.get("action", "create")
+        if action == "mark_payment_done" and is_manager:
+            d = get_object_or_404(SalesDiscussion, id=request.POST.get("discussion_id"))
+            d.status = SalesDiscussion.Status.PAYMENT_DONE
+            d.save(update_fields=["status"])
+            SystemAuditLog.objects.create(
+                actor=request.user,
+                action_type="PAYMENT_DONE",
+                target_model="SalesDiscussion",
+                target_id=str(d.id),
+                summary=f"Marked Payment Done for {d.client_name} ({d.deal_amount})",
+                ip_address=request.META.get("REMOTE_ADDR"),
+            )
+            messages.success(request, f"Payment Done marked for {d.client_name}.")
+            return redirect("workspace_discussions")
+
         client_name = (request.POST.get("client_name") or "").strip()
         client_phone = (request.POST.get("client_phone") or "").strip()
         company_name = (request.POST.get("company_name") or "").strip()
+        business_category = (request.POST.get("business_category") or "").strip()
+        address = (request.POST.get("address") or "").strip()
         status = (request.POST.get("status") or SalesDiscussion.Status.AGREED_SERVICE).strip()
+        if status == SalesDiscussion.Status.PAYMENT_DONE and not is_manager:
+            status = SalesDiscussion.Status.DEAL_SIGNED
+        meeting_date = (request.POST.get("meeting_date") or "").strip() or None
         deal_amount = Decimal(request.POST.get("deal_amount") or "0")
         description = (request.POST.get("description") or "").strip()
         if not client_name or not client_phone:
@@ -810,7 +831,10 @@ def discussions_view(request):
                 client_name=client_name,
                 client_phone=client_phone,
                 company_name=company_name,
+                business_category=business_category,
+                address=address,
                 status=status,
+                meeting_date=meeting_date,
                 deal_amount=deal_amount,
                 description=description,
             )
@@ -828,13 +852,18 @@ def discussions_view(request):
     qs = SalesDiscussion.objects.select_related("executive")
     if not is_manager:
         qs = qs.filter(executive=request.user)
+    status_choices = [
+        (val, label)
+        for val, label in SalesDiscussion.Status.choices
+        if is_manager or val != SalesDiscussion.Status.PAYMENT_DONE
+    ]
     return render(
         request,
         "workspace/discussions.html",
         {
             "page_title": "Sales Discussions | VMD WorkOS",
             "discussions": qs[:60],
-            "status_choices": SalesDiscussion.Status.choices,
+            "status_choices": status_choices,
             "is_manager": is_manager,
         },
     )

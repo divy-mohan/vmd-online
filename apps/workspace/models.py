@@ -253,10 +253,9 @@ class SalesDiscussion(models.Model):
     """Focused client discussion & deal tracker for Software Sales Executives."""
 
     class Status(models.TextChoices):
-        INTERESTED_CALL = "INTERESTED_CALL", "Interested — Follow-up Scheduled"
-        PROPOSAL_SENT = "PROPOSAL_SENT", "Proposal / Quote Sent"
         AGREED_SERVICE = "AGREED_SERVICE", "Agreed to Take Service"
-        DEAL_SIGNED = "DEAL_SIGNED", "Deal Signed (Awaiting Payment)"
+        MEETING_DEMO = "MEETING_DEMO", "Meeting Scheduled for Demo"
+        DEAL_SIGNED = "DEAL_SIGNED", "Deal Signed"
         PAYMENT_DONE = "PAYMENT_DONE", "Payment Done"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -268,7 +267,10 @@ class SalesDiscussion(models.Model):
     client_name = models.CharField(max_length=160)
     client_phone = models.CharField(max_length=32)
     company_name = models.CharField(max_length=160, blank=True, default="")
+    business_category = models.CharField(max_length=120, blank=True, default="")
+    address = models.CharField(max_length=240, blank=True, default="")
     status = models.CharField(max_length=24, choices=Status.choices, default=Status.AGREED_SERVICE, db_index=True)
+    meeting_date = models.DateField(blank=True, null=True)
     deal_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     description = models.TextField(blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)

@@ -3,7 +3,7 @@
 <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
   <div>
     <h1 class="h5 fw-bold mb-0">Sales Discussions</h1>
-    <p class="small text-muted mb-0">Log client calls, service agreements &amp; deal amounts</p>
+    <p class="small text-muted mb-0">Log client calls, demos, agreements &amp; deals</p>
   </div>
   <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">{{ discussions|length }} Logged</span>
 </div>
@@ -14,13 +14,18 @@
       <div class="small fw-bold text-uppercase text-secondary mb-2">Log Client Discussion</div>
       <form method="post" class="row g-2">
         {% csrf_token %}
+        <input type="hidden" name="action" value="create">
         <div class="col-12">
           <label class="form-label mb-1 fw-semibold" style="font-size:0.75rem;">Status <span class="text-danger">*</span></label>
-          <select name="status" class="form-select form-select-sm">
+          <select name="status" id="discStatus" class="form-select form-select-sm">
             {% for val, label in status_choices %}
             <option value="{{ val }}" {% if val == 'AGREED_SERVICE' %}selected{% endif %}>{{ label }}</option>
             {% endfor %}
           </select>
+        </div>
+        <div class="col-12 d-none" id="meetingDateWrap">
+          <label class="form-label mb-1 fw-semibold" style="font-size:0.75rem;">Meeting Date (Optional)</label>
+          <input type="date" name="meeting_date" class="form-control form-control-sm">
         </div>
         <div class="col-6">
           <label class="form-label mb-1 fw-semibold" style="font-size:0.75rem;">Client Name <span class="text-danger">*</span></label>
@@ -32,15 +37,23 @@
         </div>
         <div class="col-6">
           <label class="form-label mb-1 fw-semibold" style="font-size:0.75rem;">Company Name</label>
-          <input type="text" name="company_name" class="form-control form-control-sm" placeholder="Company (optional)">
+          <input type="text" name="company_name" class="form-control form-control-sm" placeholder="Company">
         </div>
         <div class="col-6">
-          <label class="form-label mb-1 fw-semibold" style="font-size:0.75rem;">Deal Amount</label>
+          <label class="form-label mb-1 fw-semibold" style="font-size:0.75rem;">Business Category</label>
+          <input type="text" name="business_category" class="form-control form-control-sm" placeholder="e.g. Clinic, School, Retail">
+        </div>
+        <div class="col-12" id="amountWrap">
+          <label class="form-label mb-1 fw-semibold" id="amountLabel" style="font-size:0.75rem;">Amount of Agreement</label>
           <input type="number" name="deal_amount" class="form-control form-control-sm" value="0" min="0" step="0.01">
         </div>
         <div class="col-12">
+          <label class="form-label mb-1 fw-semibold" style="font-size:0.75rem;">Address</label>
+          <input type="text" name="address" class="form-control form-control-sm" placeholder="City / Office Address">
+        </div>
+        <div class="col-12">
           <label class="form-label mb-1 fw-semibold" style="font-size:0.75rem;">Discussion Notes</label>
-          <textarea name="description" rows="3" class="form-control form-control-sm" placeholder="What was discussed, requirements, next steps..."></textarea>
+          <textarea name="description" rows="4" class="form-control form-control-sm" placeholder="Write full discussion details, requirements, and next steps..."></textarea>
         </div>
         <div class="col-12 mt-2">
           <button type="submit" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold w-100">
@@ -48,6 +61,21 @@
           </button>
         </div>
       </form>
+      <script>
+        const stEl = document.getElementById('discStatus');
+        const mtWrap = document.getElementById('meetingDateWrap');
+        const amtWrap = document.getElementById('amountWrap');
+        const amtLbl = document.getElementById('amountLabel');
+        function syncDiscFields() {
+          const v = stEl.value;
+          mtWrap.classList.toggle('d-none', v !== 'MEETING_DEMO');
+          amtWrap.classList.toggle('d-none', v === 'MEETING_DEMO');
+          if (v === 'AGREED_SERVICE') amtLbl.textContent = 'Amount of Agreement';
+          else if (v === 'DEAL_SIGNED') amtLbl.textContent = 'Amount of Deal Signed';
+          else if (v === 'PAYMENT_DONE') amtLbl.textContent = 'Payment Amount';
+        }
+        if (stEl) { stEl.addEventListener('change', syncDiscFields); syncDiscFields(); }
+      </script>
     </div>
   </div>
 
@@ -61,16 +89,32 @@
           <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
             <div class="min-w-0">
               <div class="fw-bold small text-truncate">{{ d.client_name }} {% if d.company_name %}<span class="text-muted fw-normal">({{ d.company_name }})</span>{% endif %}</div>
-              <div class="text-muted" style="font-size:0.75rem;">{{ d.client_phone }} &bull; Deal: <strong>{{ d.deal_amount }}</strong></div>
+              <div class="text-muted" style="font-size:0.75rem;">
+                {{ d.client_phone }}
+                {% if d.business_category %} &bull; {{ d.business_category }}{% endif %}
+                {% if d.deal_amount %} &bull; <strong>{{ d.deal_amount }}</strong>{% endif %}
+                {% if d.meeting_date %} &bull; Demo: {{ d.meeting_date|date:"d M Y" }}{% endif %}
+              </div>
+              {% if d.address %}<div class="text-muted text-truncate" style="font-size:0.72rem;"><i class="bi bi-geo-alt me-1"></i>{{ d.address }}</div>{% endif %}
             </div>
-            <span class="badge flex-shrink-0 {% if d.status == 'PAYMENT_DONE' %}bg-success{% elif d.status == 'DEAL_SIGNED' %}bg-primary{% elif d.status == 'AGREED_SERVICE' %}bg-info text-dark{% else %}bg-secondary{% endif %}">{{ d.get_status_display }}</span>
+            <span class="badge flex-shrink-0 {% if d.status == 'PAYMENT_DONE' %}bg-success{% elif d.status == 'DEAL_SIGNED' %}bg-primary{% elif d.status == 'MEETING_DEMO' %}bg-warning text-dark{% else %}bg-info text-dark{% endif %}">{{ d.get_status_display }}</span>
           </div>
           {% if d.description %}
           <p class="small text-secondary mb-1">{{ d.description }}</p>
           {% endif %}
-          <div class="d-flex justify-content-between align-items-center text-muted" style="font-size:0.7rem;">
-            <span class="badge bg-primary-subtle text-primary rounded-pill">{{ d.executive.first_name|default:d.executive.username }}</span>
-            <span>{{ d.created_at|date:"d M Y, H:i" }}</span>
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 text-muted mt-1" style="font-size:0.7rem;">
+            <div>
+              <span class="badge bg-primary-subtle text-primary rounded-pill">{{ d.executive.first_name|default:d.executive.username }}</span>
+              <span class="ms-1">{{ d.created_at|date:"d M Y, H:i" }}</span>
+            </div>
+            {% if is_manager and d.status != 'PAYMENT_DONE' %}
+            <form method="post" class="d-inline">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="mark_payment_done">
+              <input type="hidden" name="discussion_id" value="{{ d.id }}">
+              <button type="submit" class="btn btn-outline-success btn-sm py-0 px-2 rounded-pill" style="font-size:0.7rem;">Mark Payment Done</button>
+            </form>
+            {% endif %}
           </div>
         </div>
         {% endfor %}
