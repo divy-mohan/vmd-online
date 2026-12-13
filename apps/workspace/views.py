@@ -28,7 +28,17 @@ def workspace_home(request):
         iso: CrmLead.objects.filter(country_iso=iso).count()
         for iso in ("AE", "US", "IN")
     }
-    recent_audit = SystemAuditLog.objects.select_related("actor")[:10]
+    is_super = request.user.is_superuser or request.user.role == UserRole.SUPER_ADMIN
+    is_sales_mgr = request.user.role == UserRole.SALES_MANAGER
+    recent_qs = SystemAuditLog.objects.select_related("actor").order_by("-created_at")
+    if is_super:
+        pass
+    elif is_sales_mgr:
+        from django.db.models import Q
+        recent_qs = recent_qs.filter(Q(actor=request.user) | Q(actor__role__startswith="SALES"))
+    else:
+        recent_qs = recent_qs.filter(actor=request.user)
+    recent_audit = recent_qs[:10]
     return render(
         request,
         "workspace/dashboard.html",
