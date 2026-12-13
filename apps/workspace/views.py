@@ -39,6 +39,24 @@ def workspace_home(request):
     else:
         recent_qs = recent_qs.filter(actor=request.user)
     recent_audit = recent_qs[:10]
+
+    from .models import SalesTarget
+    t_qs = SalesTarget.objects.all()
+    if not is_super:
+        t_qs = t_qs.filter(assigned_to__role__startswith="SALES") if is_sales_mgr else t_qs.filter(assigned_to=request.user)
+    rev_target = sum((t.revenue_target for t in t_qs), 0)
+    rev_done = sum((t.revenue_done for t in t_qs), 0)
+    pct = min(100, round((float(rev_done) / float(rev_target)) * 100)) if rev_target else 0
+    if pct >= 100:
+        motivation = "Outstanding! Target achieved — keep leading from the front!"
+    elif pct >= 50:
+        motivation = "Great momentum! You're more than halfway to your goal!"
+    elif pct > 0:
+        motivation = "Strong start! Every call and demo moves you closer!"
+    else:
+        motivation = "Ready to win today! Log your first discussion and build momentum."
+    target_summary = {"target": rev_target, "done": rev_done, "pct": pct, "motivation": motivation}
+
     return render(
         request,
         "workspace/dashboard.html",
@@ -53,6 +71,7 @@ def workspace_home(request):
             },
             "country_counts": country_counts,
             "recent_audit": recent_audit,
+            "target_summary": target_summary,
         },
     )
 
@@ -624,9 +643,14 @@ def targets_view(request):
         return redirect("workspace_targets")
 
     targets = SalesTarget.objects.select_related("assigned_to", "assigned_by")
-    if not is_manager:
+    if request.user.is_superuser or request.user.role == UserRole.SUPER_ADMIN:
+        staff_users = User.objects.filter(is_staff=True).order_by("username")
+    elif is_manager:
+        targets = targets.filter(assigned_to__role__startswith="SALES")
+        staff_users = User.objects.filter(is_staff=True, role__startswith="SALES").order_by("username")
+    else:
         targets = targets.filter(assigned_to=request.user)
-    staff_users = User.objects.filter(is_staff=True).order_by("username") if is_manager else []
+        staff_users = []
     return render(
         request,
         "workspace/targets.html",

@@ -51,8 +51,8 @@
         <a href="{% url 'workspace_offers' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Offer Letters</a>
         <a href="{% url 'workspace_team' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Team</a>
         {% endif %}
-        {% if request.user.role != 'SALES_EXECUTIVE' %}
         <a href="{% url 'workspace_targets' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Targets</a>
+        {% if request.user.role != 'SALES_EXECUTIVE' %}
         <a href="{% url 'workspace_password' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Password</a>
         {% endif %}
         <a href="{% url 'workspace_logs' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Logs</a>
