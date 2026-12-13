@@ -14,24 +14,20 @@ class UserAdmin(BaseUserAdmin):
         ("VMD Role & Region", {"fields": ("role", "phone_e164", "country_iso", "timezone_name", "is_mfa_enabled")}),
     )
 
-    @admin.action(description="Send VMD WorkOS login link & new temp password to selected users")
+    @admin.action(description="Send VMD WorkOS login link email to selected users")
     def send_login_link_email(self, request, queryset):
-        from django.utils.crypto import get_random_string
         from .utils import send_welcome_credentials_email
         sent = 0
         for u in queryset:
             if u.email:
-                temp_pw = get_random_string(10)
-                u.set_password(temp_pw)
-                u.save(update_fields=["password"])
                 ok = send_welcome_credentials_email(
                     u,
-                    temp_pw,
+                    "(Use your existing account password)",
                     request.build_absolute_uri("/accounts/login/"),
                 )
                 if ok:
                     sent += 1
-        self.message_user(request, f"Sent login credentials email to {sent} user(s).")
+        self.message_user(request, f"Sent login link email to {sent} user(s).")
 
     def save_model(self, request, obj, form, change):
         raw_pw = form.cleaned_data.get("password1") or ""
