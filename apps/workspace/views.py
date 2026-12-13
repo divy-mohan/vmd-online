@@ -494,6 +494,15 @@ def offer_edit_send_view(request, offer_id):
                 )
                 msg.attach_alternative(html_body, "text/html")
                 msg.send(fail_silently=False)
+                # Second copy to official VMD email with issuer record
+                copy_msg = EmailMultiAlternatives(
+                    subject=f"[Copy] {offer.subject} — Issued by {request.user.username}",
+                    body=f"Issued by: {request.user.username} ({request.user.email})\nSent to: {target_email}\n\n{offer.body_text}",
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    to=["vedmatawebdesigning@gmail.com"],
+                )
+                copy_msg.attach_alternative(html_body, "text/html")
+                copy_msg.send(fail_silently=True)
                 offer.status = OfferLetter.Status.SENT
                 offer.sent_at = timezone.now()
                 offer.email_error = ""

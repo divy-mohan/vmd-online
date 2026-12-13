@@ -115,6 +115,7 @@
             <div class="min-w-0 flex-grow-1">
               <div class="fw-bold small text-truncate">{{ o.candidate_name|default:o.application.full_name }}</div>
               <div class="text-muted text-truncate" style="font-size: 0.75rem;">{{ o.role_title }} &bull; {{ o.salary_text }}</div>
+              {% if o.issued_by %}<div class="text-secondary" style="font-size: 0.7rem;">Sent by: <strong>{{ o.issued_by.first_name|default:o.issued_by.username }}</strong></div>{% endif %}
             </div>
             <span class="badge flex-shrink-0 {% if o.status == 'SENT' %}bg-success{% elif o.status == 'FAILED' %}bg-danger{% else %}bg-secondary{% endif %}">{{ o.get_status_display }}</span>
           </a>
