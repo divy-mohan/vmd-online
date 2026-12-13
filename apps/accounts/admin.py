@@ -9,9 +9,25 @@ class UserAdmin(BaseUserAdmin):
 
     list_display = ("username", "email", "first_name", "last_name", "role", "country_iso", "is_staff")
     list_filter = ("role", "country_iso", "is_staff", "is_active")
+    actions = ["send_login_link_email"]
     fieldsets = BaseUserAdmin.fieldsets + (
         ("VMD Role & Region", {"fields": ("role", "phone_e164", "country_iso", "timezone_name", "is_mfa_enabled")}),
     )
+
+    @admin.action(description="Send VMD WorkOS login link email to selected users")
+    def send_login_link_email(self, request, queryset):
+        from .utils import send_welcome_credentials_email
+        sent = 0
+        for u in queryset:
+            if u.email:
+                ok = send_welcome_credentials_email(
+                    u,
+                    "(Use the password set for your account)",
+                    request.build_absolute_uri("/accounts/login/"),
+                )
+                if ok:
+                    sent += 1
+        self.message_user(request, f"Sent login link email to {sent} user(s).")
 
     def save_model(self, request, obj, form, change):
         raw_pw = form.cleaned_data.get("password1") or ""
