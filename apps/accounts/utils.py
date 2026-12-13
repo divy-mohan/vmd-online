@@ -17,7 +17,7 @@ def send_welcome_credentials_email(user, raw_password: str, login_url: str = "ht
         f"Username: {user.username}\n"
         f"Email: {user.email}\n"
         f"Password: {raw_password}\n\n"
-        f"Please sign in and change your password from /workspace/password/.\n\n"
+        f"SECURITY NOTICE: Keep these credentials strictly confidential. Do not share your password with anyone, and change it immediately after your first login at /workspace/password/.\n\n"
         f"Regards,\nVMD Online Services\nhttps://vmdonline.in"
     )
     html_body = (
@@ -38,7 +38,8 @@ def send_welcome_credentials_email(user, raw_password: str, login_url: str = "ht
         f"<div style='text-align:center;margin:18px 0;'>"
         f"<a href='{login_url}' style='display:inline-block;background:#1d4ed8;color:#ffffff;text-decoration:none;font-weight:600;padding:11px 22px;border-radius:999px;'>"
         "Sign In to VMD WorkOS &rarr;</a></div>"
-        "<p style='font-size:12px;color:#64748b;margin-bottom:0;'>You can change your password anytime from Workspace &rarr; Password.</p>"
+        "<p style='font-size:12px;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;margin-bottom:0;'>"
+        "<strong>Security Notice:</strong> Keep these credentials strictly confidential. Do not share your password with anyone, and change it immediately after your first login from <em>Workspace &rarr; Password</em>.</p>"
         "</div></div></div>"
     )
     try:
