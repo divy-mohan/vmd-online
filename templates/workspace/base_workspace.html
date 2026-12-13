@@ -18,6 +18,9 @@
           <span class="badge text-bg-info" style="font-size:0.7rem;">{{ request.user.get_role_display }}</span>
         </a>
         <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <button type="button" class="btn btn-sm btn-outline-info rounded-pill px-2 px-sm-3" style="font-size:0.75rem;" data-bs-toggle="modal" data-bs-target="#vmdHelpModal">
+            <i class="bi bi-question-circle me-1"></i>Help
+          </button>
           <a href="{% url 'home' %}" class="btn btn-sm btn-outline-light rounded-pill px-2 px-sm-3" style="font-size:0.75rem;">Public Site</a>
           <form method="post" action="{% url 'logout' %}" class="d-inline">
             {% csrf_token %}
@@ -52,5 +55,27 @@
     {% endif %}
     {% block workspace_content %}{% endblock %}
   </main>
+
+  <div class="modal fade" id="vmdHelpModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header text-white border-0" style="background:linear-gradient(135deg,#0b1120,#1e3a8a);">
+          <h2 class="modal-title h6 fw-bold mb-0"><i class="bi bi-compass me-1"></i> VMD WorkOS — Page Guide</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-3 small">
+          <div class="d-flex flex-column gap-2">
+            <div class="p-2 rounded-3 bg-light border"><strong>Dashboard:</strong> Executive overview of enquiries, open leads, projects, invoices &amp; tickets.</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>CRM &amp; Quotes:</strong> Manage sales leads across UAE, USA &amp; India and issue quotations.</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Projects, Finance &amp; Support:</strong> Track delivery milestones, invoices, and client tickets.</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Offer Letters:</strong> Enter salary, edit offer letters, send via Gmail, and verify bank/payout profiles.</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Team:</strong> Request Sales logins (Sales Manager) or create/approve accounts instantly (Superuser).</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Targets:</strong> Assign Calls, Demos, Deals &amp; Revenue targets and log daily progress in 1 click.</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Password &amp; Logs:</strong> Update your password anytime and review hierarchy-scoped activity logs.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
