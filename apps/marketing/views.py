@@ -891,6 +891,7 @@ def offer_onboarding_view(request, offer_id):
     if request.method == "POST" and not existing:
         mode = (request.POST.get("payout_mode") or "BANK").strip()
         holder = (request.POST.get("account_holder_name") or "").strip()
+        acc_type = (request.POST.get("account_type") or "SAVINGS").strip()
         bank = (request.POST.get("bank_name") or "").strip()
         acc = (request.POST.get("account_number") or "").strip()
         acc_confirm = (request.POST.get("confirm_account_number") or "").strip()
@@ -912,6 +913,7 @@ def offer_onboarding_view(request, offer_id):
                 offer=offer,
                 payout_mode=mode,
                 account_holder_name=holder or candidate_name,
+                account_type=acc_type,
                 bank_name=bank,
                 account_number=acc,
                 ifsc_code=ifsc,

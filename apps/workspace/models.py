@@ -243,6 +243,11 @@ class EmployeePayoutDetail(models.Model):
         default="BANK",
     )
     account_holder_name = models.CharField(max_length=160, blank=True, default="")
+    account_type = models.CharField(
+        max_length=24,
+        choices=[("SAVINGS", "Savings Account"), ("CURRENT", "Current Account"), ("SALARY", "Salary Account")],
+        default="SAVINGS",
+    )
     bank_name = models.CharField(max_length=120, blank=True, default="")
     account_number = models.CharField(max_length=40, blank=True, default="")
     ifsc_code = models.CharField(max_length=20, blank=True, default="")

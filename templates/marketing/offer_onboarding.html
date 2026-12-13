@@ -67,7 +67,15 @@
             <input type="text" name="confirm_account_number" id="accConfirm" class="form-control form-control-sm">
             <div class="text-danger small" style="font-size:0.72rem;" data-err="confirm_account_number"></div>
           </div>
-          <div class="col-12">
+          <div class="col-6">
+            <label class="form-label mb-1 small fw-semibold">Account Type <span class="text-danger">*</span></label>
+            <select name="account_type" class="form-select form-select-sm">
+              <option value="SAVINGS" selected>Savings Account</option>
+              <option value="CURRENT">Current Account</option>
+              <option value="SALARY">Salary Account</option>
+            </select>
+          </div>
+          <div class="col-6">
             <label class="form-label mb-1 small fw-semibold">IFSC Code <span class="text-danger">*</span></label>
             <input type="text" name="ifsc_code" id="ifscCode" maxlength="11" class="form-control form-control-sm text-uppercase" placeholder="e.g. SBIN0001234">
             <div class="text-danger small" style="font-size:0.72rem;" data-err="ifsc_code"></div>
