@@ -650,3 +650,20 @@ def activity_logs_view(request):
             "is_manager": is_manager,
         },
     )
+
+
+@staff_required
+def check_username_api(request):
+    """Live username availability check for /workspace/team/."""
+    from django.contrib.auth import get_user_model
+    from django.http import JsonResponse
+    from .models import EmployeeLoginRequest
+
+    username = (request.GET.get("username") or "").strip()
+    if not username:
+        return JsonResponse({"available": False, "message": ""})
+    User = get_user_model()
+    taken = User.objects.filter(username__iexact=username).exists() or EmployeeLoginRequest.objects.filter(
+        username__iexact=username, status=EmployeeLoginRequest.Status.PENDING
+    ).exists()
+    return JsonResponse({"available": not taken})

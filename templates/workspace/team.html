@@ -21,7 +21,8 @@
         </div>
         <div class="col-6">
           <label class="form-label mb-1 fw-semibold" style="font-size: 0.75rem;">Username <span class="text-danger">*</span></label>
-          <input type="text" name="username" class="form-control form-control-sm" placeholder="rahul.sales" required>
+          <input type="text" name="username" id="reqUsername" class="form-control form-control-sm" placeholder="rahul.sales" required>
+          <div id="usernameStatus" class="mt-1" style="font-size: 0.72rem;"></div>
         </div>
         <div class="col-6">
           <label class="form-label mb-1 fw-semibold" style="font-size: 0.75rem;">Email</label>
@@ -40,11 +41,40 @@
           </select>
         </div>
         <div class="col-12 mt-2">
-          <button type="submit" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold w-100">
+          <button type="submit" id="reqSubmitBtn" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold w-100">
             <i class="bi bi-person-plus-fill me-1"></i> Send Request to Superuser
           </button>
         </div>
       </form>
+      <script>
+        const uInp = document.getElementById('reqUsername');
+        const uSt = document.getElementById('usernameStatus');
+        const uBtn = document.getElementById('reqSubmitBtn');
+        let uTimer;
+        if (uInp && uSt) {
+          uInp.addEventListener('input', () => {
+            clearTimeout(uTimer);
+            const val = uInp.value.trim();
+            if (!val) { uSt.textContent = ''; if (uBtn) uBtn.disabled = false; return; }
+            uTimer = setTimeout(() => {
+              fetch(`{% url 'workspace_check_username' %}?username=${encodeURIComponent(val)}`)
+                .then((r) => r.json())
+                .then((d) => {
+                  if (d.available) {
+                    uSt.className = 'mt-1 text-success fw-semibold';
+                    uSt.textContent = 'Username is available';
+                    if (uBtn) uBtn.disabled = false;
+                  } else {
+                    uSt.className = 'mt-1 text-danger fw-semibold';
+                    uSt.textContent = 'Username is already taken';
+                    if (uBtn) uBtn.disabled = true;
+                  }
+                })
+                .catch(() => {});
+            }, 250);
+          });
+        }
+      </script>
     </div>
   </div>
 
