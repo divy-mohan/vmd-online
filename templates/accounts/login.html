@@ -9,9 +9,15 @@
           <img src="{% static 'img/vmd-logo.png' %}" alt="VMD Online" style="height: 40px; width: auto; filter: brightness(0) invert(1);" class="mb-3">
           <span class="badge rounded-pill px-3 py-1 mb-3" style="background: rgba(255,255,255,0.14); font-size: 0.72rem; letter-spacing: 0.06em;">VMD WORKOS &bull; PORTAL</span>
           <h1 class="h4 fw-bold text-white mb-2">VMD Workspace &amp; Client Portal</h1>
-          <p class="small mb-0" style="color: rgba(255,255,255,0.78);">
+          <p class="small mb-3" style="color: rgba(255,255,255,0.78);">
             Sign in to manage CRM leads, sales targets, offer letters, and client deliverables.
           </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge rounded-pill px-2 py-1" style="background: rgba(255,255,255,0.12); font-size: 0.7rem;"><i class="bi bi-kanban me-1"></i>CRM</span>
+            <span class="badge rounded-pill px-2 py-1" style="background: rgba(255,255,255,0.12); font-size: 0.7rem;"><i class="bi bi-graph-up-arrow me-1"></i>Targets</span>
+            <span class="badge rounded-pill px-2 py-1" style="background: rgba(255,255,255,0.12); font-size: 0.7rem;"><i class="bi bi-file-earmark-check me-1"></i>Offers</span>
+            <span class="badge rounded-pill px-2 py-1" style="background: rgba(255,255,255,0.12); font-size: 0.7rem;"><i class="bi bi-people me-1"></i>Team</span>
+          </div>
         </div>
         <div class="mt-4 pt-3 border-top border-white border-opacity-10 small" style="color: rgba(255,255,255,0.7);">
           <i class="bi bi-shield-lock-fill me-1"></i> Role-based &amp; encrypted access
@@ -26,11 +32,11 @@
         <form method="post" class="row g-3">
           {% csrf_token %}
           <div class="col-12">
-            <label class="form-label small fw-semibold mb-1">Username</label>
+            <label class="form-label small fw-semibold mb-1"><i class="bi bi-person me-1 text-primary"></i>Username</label>
             <input type="text" name="username" class="form-control vmd-input" placeholder="Enter your username" autofocus required>
           </div>
           <div class="col-12">
-            <label class="form-label small fw-semibold mb-1">Password</label>
+            <label class="form-label small fw-semibold mb-1"><i class="bi bi-lock me-1 text-primary"></i>Password</label>
             <input type="password" name="password" class="form-control vmd-input" placeholder="Enter your password" required>
           </div>
           <div class="col-12">
