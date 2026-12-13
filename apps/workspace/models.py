@@ -124,9 +124,16 @@ class OfferLetter(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     application = models.ForeignKey(
         "marketing.CareerApplication",
-        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
         related_name="offer_letters",
     )
+    candidate_name = models.CharField(max_length=160, blank=True, default="")
+    candidate_email = models.EmailField(blank=True, default="")
+    candidate_phone = models.CharField(max_length=32, blank=True, default="")
+    candidate_address = models.CharField(max_length=240, blank=True, default="")
+    daily_timings = models.CharField(max_length=160, blank=True, default="No Time Boundation (Available for meetings & important discussions)")
     issued_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         null=True,

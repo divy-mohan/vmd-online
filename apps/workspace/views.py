@@ -293,20 +293,44 @@ def portal_create_ticket(request):
     return redirect("portal_home")
 
 
-def _default_offer_body(app, role_title: str, salary_text: str, work_mode: str, joining_date: str) -> str:
+def _default_offer_body(name: str, address: str, role_title: str, salary_text: str, work_mode: str, joining_date: str, daily_timings: str) -> str:
+    today_str = timezone.now().strftime("%d/%m/%Y")
     return (
-        f"Dear {app.full_name},\n\n"
-        f"Congratulations! We are pleased to offer you the position of {role_title} at VMD Online Services (Vedmata Web Designing).\n\n"
-        f"Offer Details:\n"
-        f"- Role: {role_title}\n"
-        f"- Compensation / Salary: {salary_text}\n"
-        f"- Work Mode: {work_mode}\n"
-        f"- Expected Joining Date: {joining_date}\n\n"
-        f"Please reply to this email (vedmatawebdesigning@gmail.com) or message us on WhatsApp (+91-9506933715) to confirm your acceptance.\n\n"
-        f"We look forward to building with you.\n\n"
-        f"Warm regards,\n"
-        f"VMD Online Services\n"
-        f"https://vmdonline.in"
+        f"VMD ONLINE SOLUTIONS\n"
+        f"OFFER LETTER\n\n"
+        f"Date: {today_str}\n"
+        f"Offer Letter ID: VMD/HR/{timezone.now().year}/001\n\n"
+        f"To,\n{name}\n{address or 'India'}\n\n"
+        f"Subject: Offer of Employment – {role_title}\n\n"
+        f"Dear {name},\n\n"
+        f"We are pleased to offer you the position of {role_title} at VMD Online Solutions. "
+        f"We believe your skills, communication abilities, and enthusiasm will contribute to the growth and success of our organization.\n\n"
+        f"1. Position Details\n"
+        f"- Company Name: VMD Online Solutions\n"
+        f"- Designation: {role_title}\n"
+        f"- Department: Sales & Business Development\n"
+        f"- Employment Type: Full-Time\n"
+        f"- Joining Date: {joining_date}\n"
+        f"- Reporting To: Sales Manager / Business Development Manager\n"
+        f"- Work Location: {work_mode}\n"
+        f"- Daily Timings: {daily_timings}\n\n"
+        f"2. Salary Structure\n"
+        f"- Minimum Monthly Sales Target: 3 Successful Sales\n"
+        f"- Monthly Salary: {salary_text} (upon achieving the minimum target of 3 sales per month)\n"
+        f"- Additional Sales: Performance-Based Incentives as per company policy\n"
+        f"- Sales will be considered successful after confirmation and approval by the company.\n\n"
+        f"3. Roles & Responsibilities\n"
+        f"1. Generating potential leads through various platforms.\n"
+        f"2. Contacting prospective clients through calls, WhatsApp, email, and other channels.\n"
+        f"3. Promoting digital services (website development, software solutions, CRM, ERP, IT services).\n"
+        f"4. Understanding client requirements, scheduling demo meetings, and following up.\n"
+        f"5. Converting leads into successful sales and maintaining accurate sales reports.\n\n"
+        f"4. Terms & Conditions\n"
+        f"1. Maintain professional communication with clients and follow company guidelines.\n"
+        f"2. Client information and company data must remain strictly confidential.\n"
+        f"3. Any changes to salary, incentives, or employment conditions will be communicated officially.\n\n"
+        f"Please reply to vedmatawebdesigning@gmail.com or WhatsApp +91-9506933715 to confirm acceptance.\n\n"
+        f"Warm regards,\nVMD Online Solutions\nhttps://vmdonline.in"
     )
 
 
@@ -316,13 +340,48 @@ def offers_list_view(request):
     from apps.marketing.models import CareerApplication
     from .models import EmployeePayoutDetail, OfferLetter
 
-    if request.method == "POST" and request.POST.get("action") == "verify_payout":
-        payout = get_object_or_404(EmployeePayoutDetail, id=request.POST.get("payout_id"))
-        payout.is_verified = True
-        payout.verified_by = request.user
-        payout.save(update_fields=["is_verified", "verified_by"])
-        messages.success(request, f"Verified payout profile for {payout.account_holder_name}.")
-        return redirect("workspace_offers")
+    if request.method == "POST":
+        action = request.POST.get("action")
+        if action == "verify_payout":
+            payout = get_object_or_404(EmployeePayoutDetail, id=request.POST.get("payout_id"))
+            payout.is_verified = True
+            payout.verified_by = request.user
+            payout.save(update_fields=["is_verified", "verified_by"])
+            messages.success(request, f"Verified payout profile for {payout.account_holder_name}.")
+            return redirect("workspace_offers")
+        if action == "create_direct":
+            cname = (request.POST.get("candidate_name") or "").strip()
+            cemail = (request.POST.get("candidate_email") or "").strip()
+            cphone = (request.POST.get("candidate_phone") or "").strip()
+            caddr = (request.POST.get("candidate_address") or "").strip()
+            role_title = (request.POST.get("role_title") or "Sales Executive").strip()
+            salary_text = (request.POST.get("salary_text") or "₹20,000/month").strip()
+            work_mode = (request.POST.get("work_mode") or "Remote / WFH").strip()
+            joining_date = (request.POST.get("joining_date") or "Immediate").strip()
+            no_bound = request.POST.get("no_time_bound") == "1"
+            daily_timings = (
+                "No Time Boundation (Must be available for meetings and important discussions)"
+                if no_bound
+                else (request.POST.get("daily_timings") or "10:00 AM – 6:00 PM").strip()
+            )
+            if not cname or not cemail:
+                messages.error(request, "Candidate name and email are required.")
+            else:
+                offer = OfferLetter.objects.create(
+                    issued_by=request.user,
+                    candidate_name=cname,
+                    candidate_email=cemail,
+                    candidate_phone=cphone,
+                    candidate_address=caddr,
+                    role_title=role_title,
+                    salary_text=salary_text,
+                    work_mode=work_mode,
+                    joining_date=joining_date,
+                    daily_timings=daily_timings,
+                    subject=f"Offer of Employment – {role_title} | VMD Online Solutions",
+                    body_text=_default_offer_body(cname, caddr, role_title, salary_text, work_mode, joining_date, daily_timings),
+                )
+                return redirect("workspace_offer_edit", offer_id=offer.id)
 
     applications = CareerApplication.objects.order_by("-created_at")[:100]
     offers = OfferLetter.objects.select_related("application", "issued_by", "payout_detail").order_by("-created_at")[:50]
@@ -360,7 +419,7 @@ def offer_create_view(request, application_id):
                 work_mode=work_mode,
                 joining_date=joining_date,
                 subject=f"Offer of Employment — {role_title} | VMD Online Services",
-                body_text=_default_offer_body(app, role_title, salary_text, work_mode, joining_date),
+                body_text=_default_offer_body(app.full_name, app.country_iso, role_title, salary_text, work_mode, joining_date, "No Time Boundation (Available for meetings & important discussions)"),
             )
             SystemAuditLog.objects.create(
                 actor=request.user,
@@ -422,11 +481,12 @@ def offer_edit_send_view(request, offer_id):
                     "VMD Online Services &bull; https://vmdonline.in &bull; vedmatawebdesigning@gmail.com"
                     "</div></div></div>"
                 )
+                target_email = offer.candidate_email or (offer.application.email if offer.application else "")
                 msg = EmailMultiAlternatives(
                     subject=offer.subject,
                     body=offer.body_text,
                     from_email=settings.DEFAULT_FROM_EMAIL,
-                    to=[offer.application.email],
+                    to=[target_email],
                     reply_to=["vedmatawebdesigning@gmail.com"],
                 )
                 msg.attach_alternative(html_body, "text/html")
