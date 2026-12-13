@@ -674,10 +674,16 @@ def change_password_view(request):
 
 @staff_required
 def activity_logs_view(request):
-    """Employees see their own logs; Sales Managers & Superusers see all team logs."""
-    is_manager = request.user.is_superuser or request.user.role in (UserRole.SUPER_ADMIN, UserRole.SALES_MANAGER)
+    """Hierarchy-based logs: Superuser sees all; Sales Manager sees Sales team + own; Employee sees own."""
+    is_super = request.user.is_superuser or request.user.role == UserRole.SUPER_ADMIN
+    is_sales_mgr = request.user.role == UserRole.SALES_MANAGER
     logs = SystemAuditLog.objects.select_related("actor").order_by("-created_at")
-    if not is_manager:
+    if is_super:
+        pass
+    elif is_sales_mgr:
+        from django.db.models import Q
+        logs = logs.filter(Q(actor=request.user) | Q(actor__role__startswith="SALES"))
+    else:
         logs = logs.filter(actor=request.user)
     return render(
         request,
@@ -685,7 +691,7 @@ def activity_logs_view(request):
         {
             "page_title": "Activity Logs | VMD WorkOS",
             "logs": logs[:100],
-            "is_manager": is_manager,
+            "is_manager": is_super or is_sales_mgr,
         },
     )
 
