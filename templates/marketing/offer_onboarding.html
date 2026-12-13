@@ -13,14 +13,22 @@
   <div class="container" style="max-width: 700px;">
     <div class="vmd-card p-3 p-sm-4">
       {% if existing %}
-      <div class="alert {% if existing.is_verified %}alert-success{% else %}alert-info{% endif %} mb-0">
-        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
-          <h2 class="h6 fw-bold mb-0"><i class="bi bi-check-circle-fill me-1"></i> Offer Accepted &amp; Details Submitted</h2>
-          <span class="badge {% if existing.is_verified %}bg-success{% else %}bg-warning text-dark{% endif %}">
-            {% if existing.is_verified %}Verified{% else %}Pending Verification{% endif %}
+      <div class="text-center py-3 px-2">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:68px;height:68px;background:#dcfce7;color:#16a34a;">
+          <i class="bi bi-patch-check-fill fs-1"></i>
+        </div>
+        <div class="mb-2">
+          <span class="badge rounded-pill px-3 py-1 {% if existing.is_verified %}bg-success{% else %}bg-primary-subtle text-primary{% endif %}">
+            {% if existing.is_verified %}Profile Verified{% else %}Offer Accepted &bull; Pending Verification{% endif %}
           </span>
         </div>
-        <p class="small mb-0">Mode: <strong>{{ existing.get_payout_mode_display }}</strong> &bull; Country: <strong>{{ existing.residence_country }}</strong></p>
+        <h2 class="h4 fw-bold text-dark mb-2">Welcome to VMD Online Solutions!</h2>
+        <p class="text-muted small mx-auto mb-3" style="max-width:460px;">
+          Thank you for accepting your Offer Letter and submitting your salary payout details (<strong>{{ existing.get_payout_mode_display }}</strong> &bull; <strong>{{ existing.residence_country }}</strong>). Our HR &amp; Sales Leadership team will contact you soon with your onboarding schedule.
+        </p>
+        <a href="{% url 'home' %}" class="vmd-btn vmd-btn-navy">
+          <i class="bi bi-house-door me-1"></i> Visit VMD Online
+        </a>
       </div>
       {% else %}
       <h2 class="h5 fw-bold mb-1">Accept Offer &amp; Submit Salary Details</h2>
