@@ -506,6 +506,33 @@ def team_view(request):
             messages.error(request, "Username and password are required.")
         elif User.objects.filter(username__iexact=username).exists():
             messages.error(request, f"Username '{username}' already exists.")
+        elif request.user.is_superuser:
+            role_val = designation if designation in dict(UserRole.choices) else UserRole.SALES_EXECUTIVE
+            emp = User.objects.create_user(
+                username=username,
+                email=email,
+                password=password,
+                first_name=full_name or username,
+                role=role_val,
+                is_staff=True,
+                is_superuser=False,
+            )
+            from apps.accounts.utils import send_welcome_credentials_email
+            send_welcome_credentials_email(
+                emp,
+                password,
+                request.build_absolute_uri("/accounts/login/"),
+            )
+            SystemAuditLog.objects.create(
+                actor=request.user,
+                action_type="EMPLOYEE_CREATED",
+                target_model="User",
+                target_id=str(emp.id),
+                summary=f"Created '{emp.username}' ({designation}) directly by superuser {request.user.username}",
+                ip_address=request.META.get("REMOTE_ADDR"),
+            )
+            messages.success(request, f"Account '{emp.username}' created & credentials emailed!")
+            return redirect("workspace_team")
         else:
             req_obj = EmployeeLoginRequest.objects.create(
                 requested_by=request.user,
