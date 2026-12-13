@@ -117,7 +117,17 @@
               <div class="text-muted text-truncate" style="font-size: 0.75rem;">{{ o.role_title }} &bull; {{ o.salary_text }}</div>
               {% if o.issued_by %}<div class="text-secondary" style="font-size: 0.7rem;">Sent by: <strong>{{ o.issued_by.first_name|default:o.issued_by.username }}</strong></div>{% endif %}
             </div>
-            <span class="badge flex-shrink-0 {% if o.status == 'SENT' %}bg-success{% elif o.status == 'FAILED' %}bg-danger{% else %}bg-secondary{% endif %}">{{ o.get_status_display }}</span>
+            <div class="d-flex align-items-center gap-1 flex-shrink-0">
+              <span class="badge {% if o.status == 'SENT' %}bg-success{% elif o.status == 'ACCEPTED' %}bg-primary{% elif o.status == 'FAILED' %}bg-danger{% else %}bg-secondary{% endif %}">{{ o.get_status_display }}</span>
+              {% if o.status == 'DRAFT' %}
+              <form method="post" class="d-inline" onclick="event.stopPropagation();">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="delete_draft">
+                <input type="hidden" name="offer_id" value="{{ o.id }}">
+                <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2 rounded-pill" style="font-size:0.7rem;" title="Delete Draft"><i class="bi bi-trash"></i></button>
+              </form>
+              {% endif %}
+            </div>
           </a>
           {% if o.payout_detail %}
           <div class="mt-2 pt-2 border-top d-flex justify-content-between align-items-center gap-2">

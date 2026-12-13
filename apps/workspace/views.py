@@ -351,6 +351,11 @@ def offers_list_view(request):
 
     if request.method == "POST":
         action = request.POST.get("action")
+        if action == "delete_draft":
+            o = get_object_or_404(OfferLetter, id=request.POST.get("offer_id"), status=OfferLetter.Status.DRAFT)
+            o.delete()
+            messages.info(request, "Draft offer letter deleted.")
+            return redirect("workspace_offers")
         if action == "verify_payout":
             payout = get_object_or_404(EmployeePayoutDetail, id=request.POST.get("payout_id"))
             payout.is_verified = True
