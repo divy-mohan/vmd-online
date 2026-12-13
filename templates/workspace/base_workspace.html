@@ -59,19 +59,34 @@
   <div class="modal fade" id="vmdHelpModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-        <div class="modal-header text-white border-0" style="background:linear-gradient(135deg,#0b1120,#1e3a8a);">
+        <div class="modal-header text-white border-0 d-flex justify-content-between align-items-center gap-2" style="background:linear-gradient(135deg,#0b1120,#1e3a8a);">
           <h2 class="modal-title h6 fw-bold mb-0"><i class="bi bi-compass me-1"></i> VMD WorkOS — Page Guide</h2>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <div class="d-flex align-items-center gap-2">
+            <div class="btn-group btn-group-sm" role="group">
+              <button type="button" class="btn btn-light btn-sm fw-semibold" onclick="document.getElementById('helpHi').classList.remove('d-none');document.getElementById('helpEn').classList.add('d-none');">हिंदी+Eng</button>
+              <button type="button" class="btn btn-outline-light btn-sm fw-semibold" onclick="document.getElementById('helpEn').classList.remove('d-none');document.getElementById('helpHi').classList.add('d-none');">Easy English</button>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
         </div>
         <div class="modal-body p-3 small">
-          <div class="d-flex flex-column gap-2">
-            <div class="p-2 rounded-3 bg-light border"><strong>Dashboard:</strong> Executive overview of enquiries, open leads, projects, invoices &amp; tickets.</div>
-            <div class="p-2 rounded-3 bg-light border"><strong>CRM &amp; Quotes:</strong> Manage sales leads across UAE, USA &amp; India and issue quotations.</div>
-            <div class="p-2 rounded-3 bg-light border"><strong>Projects, Finance &amp; Support:</strong> Track delivery milestones, invoices, and client tickets.</div>
-            <div class="p-2 rounded-3 bg-light border"><strong>Offer Letters:</strong> Enter salary, edit offer letters, send via Gmail, and verify bank/payout profiles.</div>
-            <div class="p-2 rounded-3 bg-light border"><strong>Team:</strong> Request Sales logins (Sales Manager) or create/approve accounts instantly (Superuser).</div>
-            <div class="p-2 rounded-3 bg-light border"><strong>Targets:</strong> Assign Calls, Demos, Deals &amp; Revenue targets and log daily progress in 1 click.</div>
-            <div class="p-2 rounded-3 bg-light border"><strong>Password &amp; Logs:</strong> Update your password anytime and review hierarchy-scoped activity logs.</div>
+          <div id="helpHi" class="d-flex flex-column gap-2">
+            <div class="p-2 rounded-3 bg-light border"><strong>Dashboard:</strong> यहाँ आपको नए Enquiries, Open Leads, Projects, Invoices और Tickets का पूरा overview दिखता है।</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>CRM &amp; Quotes:</strong> UAE, USA और India के sales leads manage करें और clients को Quotation भेजें।</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Projects, Finance &amp; Support:</strong> Project milestones, invoices और client support tickets को track करें।</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Offer Letters:</strong> Applicant का Salary डालें, Offer Letter edit करें, 1-click में Gmail से भेजें और Bank/Payout profile verify करें।</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Team:</strong> Sales Manager नई Sales login request भेज सकते हैं; Superuser सीधे account बना या approve कर सकते हैं।</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Targets:</strong> Calls, Demos, Deals और Revenue targets assign करें और 1-click में daily progress update करें।</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Password &amp; Logs:</strong> अपना password बदलें और अपनी team/अपनी activity logs देखें।</div>
+          </div>
+          <div id="helpEn" class="d-flex flex-column gap-2 d-none">
+            <div class="p-2 rounded-3 bg-light border"><strong>Dashboard:</strong> See a quick summary of new enquiries, open leads, active projects, unpaid invoices, and tickets.</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>CRM &amp; Quotes:</strong> Track sales leads in UAE, USA &amp; India and send price quotes to clients.</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Projects, Finance &amp; Support:</strong> Check project work steps, payment invoices, and client help tickets.</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Offer Letters:</strong> Enter salary, edit the offer letter, send it by Gmail in 1 click, and verify bank details.</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Team:</strong> Sales Managers can request new Sales logins; Superusers can create or approve accounts right away.</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Targets:</strong> Set Calls, Demos, Deals &amp; Revenue goals and update daily work in 1 click.</div>
+            <div class="p-2 rounded-3 bg-light border"><strong>Password &amp; Logs:</strong> Change your password anytime and check your activity history.</div>
           </div>
         </div>
       </div>
