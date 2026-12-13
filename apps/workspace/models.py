@@ -119,6 +119,7 @@ class OfferLetter(models.Model):
     class Status(models.TextChoices):
         DRAFT = "DRAFT", "Draft"
         SENT = "SENT", "Sent"
+        ACCEPTED = "ACCEPTED", "Accepted"
         FAILED = "FAILED", "Send Failed"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -232,16 +233,24 @@ class SalesTarget(models.Model):
 
 
 class EmployeePayoutDetail(models.Model):
-    """Bank & payout details submitted by an employee after receiving an Offer Letter."""
+    """Bank / UPI & National ID details submitted by an employee when accepting an Offer Letter."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     offer = models.OneToOneField(OfferLetter, on_delete=models.CASCADE, related_name="payout_detail")
-    account_holder_name = models.CharField(max_length=160)
-    bank_name = models.CharField(max_length=120)
-    account_number = models.CharField(max_length=40)
-    ifsc_code = models.CharField(max_length=20)
+    payout_mode = models.CharField(
+        max_length=16,
+        choices=[("BANK", "Bank Account"), ("UPI", "UPI")],
+        default="BANK",
+    )
+    account_holder_name = models.CharField(max_length=160, blank=True, default="")
+    bank_name = models.CharField(max_length=120, blank=True, default="")
+    account_number = models.CharField(max_length=40, blank=True, default="")
+    ifsc_code = models.CharField(max_length=20, blank=True, default="")
     upi_id = models.CharField(max_length=100, blank=True, default="")
+    residence_country = models.CharField(max_length=80, default="India")
+    national_id_file = models.FileField(upload_to="onboarding/ids/%Y/%m/", blank=True, null=True)
     pan_number = models.CharField(max_length=20, blank=True, default="")
+    accepted_terms = models.BooleanField(default=False)
     is_verified = models.BooleanField(default=False)
     verified_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,

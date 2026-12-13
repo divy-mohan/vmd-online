@@ -881,39 +881,65 @@ def career_check_duplicate_api(request):
 
 
 def offer_onboarding_view(request, offer_id):
-    """Employee post-offer form to submit bank & payout details for salary."""
+    """Employee post-offer acceptance & salary payout form."""
+    from apps.core.models import SystemAuditLog
     from apps.workspace.models import EmployeePayoutDetail, OfferLetter
 
     offer = get_object_or_404(OfferLetter.objects.select_related("application"), id=offer_id)
     existing = getattr(offer, "payout_detail", None)
+    candidate_name = offer.candidate_name or (offer.application.full_name if offer.application else "Candidate")
     if request.method == "POST" and not existing:
+        mode = (request.POST.get("payout_mode") or "BANK").strip()
         holder = (request.POST.get("account_holder_name") or "").strip()
         bank = (request.POST.get("bank_name") or "").strip()
         acc = (request.POST.get("account_number") or "").strip()
+        acc_confirm = (request.POST.get("confirm_account_number") or "").strip()
         ifsc = (request.POST.get("ifsc_code") or "").strip().upper()
         upi = (request.POST.get("upi_id") or "").strip()
+        country = (request.POST.get("residence_country") or "India").strip()
         pan = (request.POST.get("pan_number") or "").strip().upper()
-        if not holder or not bank or not acc or not ifsc:
-            messages.error(request, "Please fill all required bank details.")
+        accepted = request.POST.get("accepted_terms") == "1"
+        id_file = request.FILES.get("national_id_file")
+
+        if not accepted:
+            messages.error(request, "Please confirm that all information is correct and accept the Offer Letter.")
+        elif mode == "UPI" and not upi:
+            messages.error(request, "Please enter your UPI ID or UPI mobile number.")
+        elif mode == "BANK" and (not holder or not bank or not acc or not ifsc or acc != acc_confirm):
+            messages.error(request, "Please fill all bank details and ensure account numbers match.")
         else:
             EmployeePayoutDetail.objects.create(
                 offer=offer,
-                account_holder_name=holder,
+                payout_mode=mode,
+                account_holder_name=holder or candidate_name,
                 bank_name=bank,
                 account_number=acc,
                 ifsc_code=ifsc,
                 upi_id=upi,
+                residence_country=country,
+                national_id_file=id_file,
                 pan_number=pan,
+                accepted_terms=True,
             )
-            messages.success(request, "Salary payout details submitted! Welcome to VMD Online.")
+            offer.status = OfferLetter.Status.ACCEPTED
+            offer.save(update_fields=["status"])
+            SystemAuditLog.objects.create(
+                action_type="OFFER_ACCEPTED",
+                target_model="OfferLetter",
+                target_id=str(offer.id),
+                summary=f"Offer accepted & {mode} payout submitted by {candidate_name}",
+                ip_address=request.META.get("REMOTE_ADDR"),
+            )
+            messages.success(request, "Offer Letter accepted and salary details submitted! Welcome to VMD Online Solutions.")
             return redirect("offer_onboarding", offer_id=offer.id)
 
     return render(
         request,
         "marketing/offer_onboarding.html",
         {
-            "page_title": "Salary & Onboarding Details | VMD Online",
+            "page_title": "Accept Offer & Salary Details | VMD Online",
             "offer": offer,
+            "candidate_name": candidate_name,
             "existing": existing,
             "consultation_form": ConsultationEnquiryForm(
                 initial=_enquiry_initial("IN", ConsultationEnquiry.BuyerTrack.GENERAL, f"/onboarding/{offer.id}/")

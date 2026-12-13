@@ -1,61 +1,147 @@
 {% extends "base.html" %}
+{% load static %}
 {% block content %}
 <section class="vmd-hero">
   <div class="container">
-    <span class="vmd-eyebrow mb-2">Onboarding &bull; Salary Payout</span>
-    <h1 class="vmd-h1 text-white mb-2">Welcome, {{ offer.application.full_name }}</h1>
+    <span class="vmd-eyebrow mb-2">Offer Acceptance &amp; Salary Payout</span>
+    <h1 class="vmd-h1 text-white mb-2">Welcome, {{ candidate_name }}</h1>
     <p class="vmd-hero-lead mb-0">{{ offer.role_title }} &bull; {{ offer.salary_text }}</p>
   </div>
 </section>
 
 <section class="vmd-section">
-  <div class="container" style="max-width: 680px;">
+  <div class="container" style="max-width: 700px;">
     <div class="vmd-card p-3 p-sm-4">
       {% if existing %}
       <div class="alert {% if existing.is_verified %}alert-success{% else %}alert-info{% endif %} mb-0">
         <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
-          <h2 class="h6 fw-bold mb-0"><i class="bi bi-check-circle-fill me-1"></i> Salary Details Submitted</h2>
+          <h2 class="h6 fw-bold mb-0"><i class="bi bi-check-circle-fill me-1"></i> Offer Accepted &amp; Details Submitted</h2>
           <span class="badge {% if existing.is_verified %}bg-success{% else %}bg-warning text-dark{% endif %}">
             {% if existing.is_verified %}Verified{% else %}Pending Verification{% endif %}
           </span>
         </div>
-        <p class="small mb-0">Account Holder: <strong>{{ existing.account_holder_name }}</strong> &bull; Bank: <strong>{{ existing.bank_name }}</strong> ({{ existing.ifsc_code }})</p>
+        <p class="small mb-0">Mode: <strong>{{ existing.get_payout_mode_display }}</strong> &bull; Country: <strong>{{ existing.residence_country }}</strong></p>
       </div>
       {% else %}
-      <h2 class="h5 fw-bold mb-1">Bank &amp; Salary Payout Details</h2>
-      <p class="small text-muted mb-3">Please submit your bank details to receive your monthly salary &amp; incentives.</p>
-      <form method="post" class="row g-2">
+      <h2 class="h5 fw-bold mb-1">Accept Offer &amp; Submit Salary Details</h2>
+      <p class="small text-muted mb-3">Choose your salary credit mode, upload your National ID, and confirm acceptance.</p>
+      <form method="post" enctype="multipart/form-data" class="row g-2" id="onboardForm">
         {% csrf_token %}
         <div class="col-6">
-          <label class="form-label mb-1 small fw-semibold">Account Holder Name <span class="text-danger">*</span></label>
-          <input type="text" name="account_holder_name" class="form-control form-control-sm" value="{{ offer.application.full_name }}" required>
+          <label class="form-label mb-1 small fw-semibold">Mode of Salary Credit <span class="text-danger">*</span></label>
+          <select name="payout_mode" id="payoutMode" class="form-select form-select-sm">
+            <option value="BANK" selected>Bank Account</option>
+            <option value="UPI">UPI</option>
+          </select>
         </div>
         <div class="col-6">
-          <label class="form-label mb-1 small fw-semibold">Bank Name <span class="text-danger">*</span></label>
-          <input type="text" name="bank_name" class="form-control form-control-sm" placeholder="e.g. SBI / HDFC" required>
+          <label class="form-label mb-1 small fw-semibold">Residence Country <span class="text-danger">*</span></label>
+          <select name="residence_country" class="form-select form-select-sm">
+            <option value="India" selected>India</option>
+            <option value="United Arab Emirates">United Arab Emirates</option>
+            <option value="United States">United States</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <!-- Bank Fields -->
+        <div id="bankFields" class="row g-2 m-0 p-0">
+          <div class="col-6">
+            <label class="form-label mb-1 small fw-semibold">Name on Account <span class="text-danger">*</span></label>
+            <input type="text" name="account_holder_name" id="accHolder" class="form-control form-control-sm" value="{{ candidate_name }}">
+            <div class="text-danger small" style="font-size:0.72rem;" data-err="account_holder_name"></div>
+          </div>
+          <div class="col-6">
+            <label class="form-label mb-1 small fw-semibold">Bank Name <span class="text-danger">*</span></label>
+            <input type="text" name="bank_name" id="bankName" class="form-control form-control-sm" placeholder="e.g. SBI / HDFC">
+            <div class="text-danger small" style="font-size:0.72rem;" data-err="bank_name"></div>
+          </div>
+          <div class="col-6">
+            <label class="form-label mb-1 small fw-semibold">Account Number <span class="text-danger">*</span></label>
+            <input type="text" name="account_number" id="accNum" class="form-control form-control-sm">
+            <div class="text-danger small" style="font-size:0.72rem;" data-err="account_number"></div>
+          </div>
+          <div class="col-6">
+            <label class="form-label mb-1 small fw-semibold">Confirm Account No. <span class="text-danger">*</span></label>
+            <input type="text" name="confirm_account_number" id="accConfirm" class="form-control form-control-sm">
+            <div class="text-danger small" style="font-size:0.72rem;" data-err="confirm_account_number"></div>
+          </div>
+          <div class="col-12">
+            <label class="form-label mb-1 small fw-semibold">IFSC Code <span class="text-danger">*</span></label>
+            <input type="text" name="ifsc_code" id="ifscCode" maxlength="11" class="form-control form-control-sm text-uppercase" placeholder="e.g. SBIN0001234">
+            <div class="text-danger small" style="font-size:0.72rem;" data-err="ifsc_code"></div>
+          </div>
+        </div>
+
+        <!-- UPI Field -->
+        <div id="upiFields" class="col-12 d-none">
+          <label class="form-label mb-1 small fw-semibold">UPI ID or UPI Mobile Number <span class="text-danger">*</span></label>
+          <input type="text" name="upi_id" id="upiId" class="form-control form-control-sm" placeholder="name@upi or 9876543210">
+          <div class="text-danger small" style="font-size:0.72rem;" data-err="upi_id"></div>
+        </div>
+
+        <div class="col-6">
+          <label class="form-label mb-1 small fw-semibold">National ID (Image / PDF)</label>
+          <input type="file" name="national_id_file" accept=".pdf,image/*" class="form-control form-control-sm">
         </div>
         <div class="col-6">
-          <label class="form-label mb-1 small fw-semibold">Account Number <span class="text-danger">*</span></label>
-          <input type="text" name="account_number" class="form-control form-control-sm" required>
-        </div>
-        <div class="col-6">
-          <label class="form-label mb-1 small fw-semibold">IFSC Code <span class="text-danger">*</span></label>
-          <input type="text" name="ifsc_code" class="form-control form-control-sm text-uppercase" placeholder="e.g. SBIN0001234" required>
-        </div>
-        <div class="col-6">
-          <label class="form-label mb-1 small fw-semibold">UPI ID (Optional)</label>
-          <input type="text" name="upi_id" class="form-control form-control-sm" placeholder="name@upi">
-        </div>
-        <div class="col-6">
-          <label class="form-label mb-1 small fw-semibold">PAN Number (Optional)</label>
+          <label class="form-label mb-1 small fw-semibold">PAN / Tax ID (Optional)</label>
           <input type="text" name="pan_number" class="form-control form-control-sm text-uppercase" placeholder="ABCDE1234F">
         </div>
+
         <div class="col-12 mt-2">
-          <button type="submit" class="vmd-btn vmd-btn-primary w-100">
-            Submit Salary Details <i class="bi bi-check2-circle ms-1"></i>
+          <div class="form-check p-2 rounded-3 bg-light border ps-4">
+            <input class="form-check-input ms-0 me-2" type="checkbox" name="accepted_terms" value="1" id="acceptCheck" required>
+            <label class="form-check-label small fw-semibold" for="acceptCheck">
+              Yes, all information given above is correct and I accept the Offer Letter. <span class="text-danger">*</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="col-12 mt-2">
+          <button type="submit" id="onboardBtn" class="vmd-btn vmd-btn-primary w-100">
+            Accept Offer &amp; Submit <i class="bi bi-check2-circle ms-1"></i>
           </button>
         </div>
       </form>
+      <script>
+        const modeEl = document.getElementById('payoutMode');
+        const bankDiv = document.getElementById('bankFields');
+        const upiDiv = document.getElementById('upiFields');
+        const accNum = document.getElementById('accNum');
+        const accConf = document.getElementById('accConfirm');
+        const ifsc = document.getElementById('ifscCode');
+        const btn = document.getElementById('onboardBtn');
+
+        function syncMode() {
+          const isUpi = modeEl.value === 'UPI';
+          bankDiv.classList.toggle('d-none', isUpi);
+          upiDiv.classList.toggle('d-none', !isUpi);
+        }
+        modeEl.addEventListener('change', syncMode);
+        syncMode();
+
+        function validateLive() {
+          let bad = false;
+          const confErr = document.querySelector('[data-err="confirm_account_number"]');
+          if (accConf.value && accNum.value !== accConf.value) {
+            confErr.textContent = 'Account numbers do not match.';
+            bad = true;
+          } else {
+            confErr.textContent = '';
+          }
+          const ifscErr = document.querySelector('[data-err="ifsc_code"]');
+          if (ifsc.value && !/^[A-Za-z]{4}0[A-Za-z0-9]{6}$/.test(ifsc.value.trim())) {
+            ifscErr.textContent = 'Enter a valid 11-character IFSC (e.g. SBIN0001234).';
+            bad = true;
+          } else {
+            ifscErr.textContent = '';
+          }
+          btn.disabled = bad;
+        }
+        [accNum, accConf, ifsc].forEach((el) => el && el.addEventListener('input', validateLive));
+      </script>
       {% endif %}
     </div>
   </div>
