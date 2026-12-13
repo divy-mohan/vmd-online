@@ -36,7 +36,7 @@
         {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'SALES_MANAGER' or request.user.role == 'SALES_EXECUTIVE' %}
         <a href="{% url 'workspace_discussions' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Discussions</a>
         {% endif %}
-        {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'SALES_MANAGER' %}
+        {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' %}
         <a href="{% url 'crm_pipeline' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">CRM</a>
         <a href="{% url 'crm_quotations' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Quotes</a>
         {% endif %}
@@ -124,7 +124,7 @@
       {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'SALES_MANAGER' or request.user.role == 'SALES_EXECUTIVE' %}
       <a href="{% url 'workspace_discussions' %}" class="btn btn-sm btn-outline-light text-start">Discussions</a>
       {% endif %}
-      {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'SALES_MANAGER' %}
+      {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' %}
       <a href="{% url 'crm_pipeline' %}" class="btn btn-sm btn-outline-light text-start">CRM</a>
       <a href="{% url 'crm_quotations' %}" class="btn btn-sm btn-outline-light text-start">Quotes</a>
       {% endif %}
@@ -145,7 +145,7 @@
   <!-- Mobile Bottom Navigation -->
   <nav class="d-lg-none fixed-bottom bg-white border-top shadow-sm d-flex justify-content-around py-1" style="z-index:1030;">
     <a href="{% url 'workspace_home' %}" class="text-decoration-none text-dark text-center small px-2"><i class="bi bi-speedometer2 d-block"></i><span style="font-size:0.68rem;">Home</span></a>
-    <a href="{% url 'crm_pipeline' %}" class="text-decoration-none text-dark text-center small px-2"><i class="bi bi-funnel d-block"></i><span style="font-size:0.68rem;">CRM</span></a>
+    <a href="{% url 'workspace_discussions' %}" class="text-decoration-none text-dark text-center small px-2"><i class="bi bi-chat-dots d-block"></i><span style="font-size:0.68rem;">Discuss</span></a>
     <a href="{% url 'workspace_targets' %}" class="text-decoration-none text-dark text-center small px-2"><i class="bi bi-graph-up-arrow d-block"></i><span style="font-size:0.68rem;">Targets</span></a>
     <a href="{% url 'workspace_logs' %}" class="text-decoration-none text-dark text-center small px-2"><i class="bi bi-activity d-block"></i><span style="font-size:0.68rem;">Logs</span></a>
     <button type="button" class="btn btn-link text-decoration-none text-dark p-0 text-center small px-2" data-bs-toggle="offcanvas" data-bs-target="#wsMobileNav"><i class="bi bi-grid d-block"></i><span style="font-size:0.68rem;">More</span></button>
