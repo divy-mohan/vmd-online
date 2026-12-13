@@ -521,11 +521,12 @@ def offer_edit_send_view(request, offer_id):
             offer.save()
             messages.success(request, "Offer letter draft saved.")
 
+    cname = offer.candidate_name or (offer.application.full_name if offer.application else "Candidate")
     return render(
         request,
         "workspace/offer_editor.html",
         {
-            "page_title": f"Edit & Send Offer — {offer.application.full_name} | VMD WorkOS",
+            "page_title": f"Edit & Send Offer — {cname} | VMD WorkOS",
             "application": offer.application,
             "offer": offer,
         },
