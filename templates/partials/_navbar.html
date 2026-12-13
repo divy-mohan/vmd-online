@@ -114,6 +114,9 @@
         <button type="button" class="vmd-btn vmd-btn-warm py-2 px-3" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">
           Book Strategy Call
         </button>
+        <a href="{% if request.user.is_authenticated and request.user.is_staff %}{% url 'workspace_home' %}{% else %}{% url 'login' %}{% endif %}" class="btn btn-outline-light btn-sm rounded-pill px-3 fw-semibold">
+          {% if request.user.is_authenticated and request.user.is_staff %}Workspace{% else %}Login{% endif %}
+        </a>
       </div>
 
       <!-- Mobile Menu Trigger -->
@@ -171,6 +174,9 @@
 
   <div class="d-grid gap-2">
     <a href="{% url 'book_consultation' %}" class="vmd-btn vmd-btn-warm">Book Strategy Call</a>
+    <a href="{% if request.user.is_authenticated and request.user.is_staff %}{% url 'workspace_home' %}{% else %}{% url 'login' %}{% endif %}" class="vmd-btn vmd-btn-outline-dark">
+      <i class="bi bi-person-circle" aria-hidden="true"></i> {% if request.user.is_authenticated and request.user.is_staff %}Workspace{% else %}Employee / Manager Login{% endif %}
+    </a>
     <a href="https://wa.me/{{ vmd_brand.whatsapp_number }}" target="_blank" rel="noopener" class="vmd-btn vmd-btn-outline-dark">
       <i class="bi bi-whatsapp text-success" aria-hidden="true"></i> WhatsApp Direct
     </a>
