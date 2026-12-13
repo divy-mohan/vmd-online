@@ -476,9 +476,9 @@ def offer_edit_send_view(request, offer_id):
                 onboarding_url = request.build_absolute_uri(f"/onboarding/{offer.id}/")
                 html_body = (
                     "<div style='font-family:Inter,Arial,sans-serif;max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;'>"
-                    "<div style='background:#0b1120;padding:18px 24px;color:#ffffff;'>"
-                    "<img src='https://vmdonline.in/static/img/vmd-logo.png' alt='VMD Online' style='height:30px;width:auto;filter:brightness(0) invert(1);display:block;margin-bottom:8px;'>"
-                    "<div style='font-size:17px;font-weight:700;'>Official Offer of Employment</div>"
+                    "<div style='background:#f8fafc;padding:18px 24px;color:#0b1120;border-bottom:1px solid #e2e8f0;'>"
+                    "<img src='https://vmdonline.in/static/img/vmd-logo.png' alt='VMD Online' style='height:34px;width:auto;display:block;margin-bottom:8px;'>"
+                    "<div style='font-size:17px;font-weight:700;color:#0b1120;'>Official Offer of Employment</div>"
                     "</div>"
                     "<div style='padding:22px 24px;color:#0f172a;font-size:14px;line-height:1.65;'>"
                     f"<div style='white-space:pre-line;'>{escape(offer.body_text)}</div>"
