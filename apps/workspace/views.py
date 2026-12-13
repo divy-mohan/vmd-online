@@ -721,3 +721,68 @@ def check_username_api(request):
         username__iexact=username, status=EmployeeLoginRequest.Status.PENDING
     ).exists()
     return JsonResponse({"available": not taken})
+
+
+@staff_required
+def profile_view(request):
+    """Employee/Manager profile: avatar upload, LinkedIn URL, and OTP-verified password update."""
+    import secrets
+    from django.conf import settings
+    from django.contrib.auth import update_session_auth_hash
+    from django.core.mail import EmailMultiAlternatives
+
+    if request.method == "POST":
+        action = request.POST.get("action", "profile")
+        if action == "profile":
+            if "avatar" in request.FILES:
+                request.user.avatar = request.FILES["avatar"]
+            request.user.linkedin_url = (request.POST.get("linkedin_url") or "").strip()
+            request.user.save()
+            messages.success(request, "Profile updated!")
+        elif action == "send_otp":
+            if not request.user.email:
+                messages.error(request, "No email address on your account.")
+            else:
+                otp = f"{secrets.randbelow(900000) + 100000}"
+                request.session["profile_pw_otp"] = otp
+                msg = EmailMultiAlternatives(
+                    subject="VMD WorkOS Password Reset Code",
+                    body=f"Hello {request.user.first_name or request.user.username},\n\nYour 6-digit verification code is: {otp}",
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    to=[request.user.email],
+                    reply_to=["vedmatawebdesigning@gmail.com"],
+                )
+                msg.send(fail_silently=True)
+                messages.info(request, f"6-digit OTP sent to {request.user.email}.")
+        elif action == "verify_otp_pw":
+            otp = (request.POST.get("otp") or "").strip()
+            new_pw = request.POST.get("new_password") or ""
+            confirm_pw = request.POST.get("confirm_password") or ""
+            expected = request.session.get("profile_pw_otp")
+            if not expected or otp != expected:
+                messages.error(request, "Invalid or expired OTP.")
+            elif len(new_pw) < 8:
+                messages.error(request, "Password must be at least 8 characters.")
+            elif new_pw != confirm_pw:
+                messages.error(request, "Passwords do not match.")
+            else:
+                request.user.set_password(new_pw)
+                request.user.save(update_fields=["password"])
+                update_session_auth_hash(request, request.user)
+                request.session.pop("profile_pw_otp", None)
+                SystemAuditLog.objects.create(
+                    actor=request.user,
+                    action_type="PASSWORD_CHANGED",
+                    target_model="User",
+                    target_id=str(request.user.id),
+                    summary=f"Password updated via OTP by {request.user.username}",
+                    ip_address=request.META.get("REMOTE_ADDR"),
+                )
+                messages.success(request, "Password updated via OTP!")
+        return redirect("workspace_profile")
+
+    return render(
+        request,
+        "workspace/profile.html",
+        {"page_title": "My Profile | VMD WorkOS"},
+    )

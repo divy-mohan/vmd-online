@@ -27,6 +27,8 @@ class User(AbstractUser):
     country_iso = models.CharField(max_length=2, blank=True, default="IN", db_index=True)
     timezone_name = models.CharField(max_length=64, blank=True, default="Asia/Kolkata")
     is_mfa_enabled = models.BooleanField(default=False)
+    avatar = models.ImageField(upload_to="avatars/", blank=True, null=True)
+    linkedin_url = models.URLField(blank=True, default="")
 
     @property
     def is_internal_staff(self) -> bool:

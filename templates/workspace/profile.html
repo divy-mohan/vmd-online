@@ -1,0 +1,79 @@
+{% extends "workspace/base_workspace.html" %}
+{% block workspace_content %}
+<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h5 fw-bold mb-0">My Profile</h1>
+    <p class="small text-muted mb-0">@{{ request.user.username }} &bull; {{ request.user.get_role_display }}</p>
+  </div>
+</div>
+
+<div class="row g-2 g-lg-3">
+  <div class="col-12 col-lg-6">
+    <div class="card border shadow-sm rounded-3 p-3">
+      <div class="d-flex align-items-center gap-3 mb-3 pb-3 border-bottom">
+        {% if request.user.avatar %}
+        <img src="{{ request.user.avatar.url }}" alt="Profile" class="rounded-circle object-fit-cover border" style="width:64px;height:64px;">
+        {% else %}
+        <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center fw-bold fs-4" style="width:64px;height:64px;">
+          {{ request.user.first_name|default:request.user.username|slice:":1"|upper }}
+        </div>
+        {% endif %}
+        <div class="min-w-0">
+          <div class="fw-bold text-truncate">{{ request.user.first_name|default:request.user.username }}</div>
+          <div class="small text-muted text-truncate">{{ request.user.email|default:"No email" }}</div>
+          {% if request.user.linkedin_url %}
+          <a href="{{ request.user.linkedin_url }}" target="_blank" rel="noopener" class="small text-decoration-none"><i class="bi bi-linkedin me-1"></i>LinkedIn</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <form method="post" enctype="multipart/form-data" class="row g-2">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="profile">
+        <div class="col-12">
+          <label class="form-label mb-1 fw-semibold" style="font-size:0.75rem;">Profile Picture</label>
+          <input type="file" name="avatar" accept="image/*" class="form-control form-control-sm">
+        </div>
+        <div class="col-12">
+          <label class="form-label mb-1 fw-semibold" style="font-size:0.75rem;"><i class="bi bi-linkedin text-primary me-1"></i>LinkedIn URL</label>
+          <input type="url" name="linkedin_url" value="{{ request.user.linkedin_url }}" class="form-control form-control-sm" placeholder="https://linkedin.com/in/your-profile">
+        </div>
+        <div class="col-12 mt-2">
+          <button type="submit" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold w-100">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-6">
+    <div class="card border shadow-sm rounded-3 p-3">
+      <div class="small fw-bold text-uppercase text-secondary mb-2"><i class="bi bi-shield-lock me-1"></i>Update Password via OTP</div>
+      <form method="post" class="mb-3">
+        {% csrf_token %}
+        <button type="submit" name="action" value="send_otp" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold w-100">
+          <i class="bi bi-envelope me-1"></i>Send 6-Digit OTP to {{ request.user.email|default:"Email" }}
+        </button>
+      </form>
+      <form method="post" class="row g-2">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="verify_otp_pw">
+        <div class="col-12">
+          <label class="form-label mb-1 fw-semibold" style="font-size:0.75rem;">6-Digit OTP <span class="text-danger">*</span></label>
+          <input type="text" name="otp" maxlength="6" class="form-control form-control-sm text-center fw-bold" placeholder="123456" required>
+        </div>
+        <div class="col-6">
+          <label class="form-label mb-1 fw-semibold" style="font-size:0.75rem;">New Password <span class="text-danger">*</span></label>
+          <input type="password" name="new_password" minlength="8" class="form-control form-control-sm" placeholder="Min 8 chars" required>
+        </div>
+        <div class="col-6">
+          <label class="form-label mb-1 fw-semibold" style="font-size:0.75rem;">Confirm <span class="text-danger">*</span></label>
+          <input type="password" name="confirm_password" minlength="8" class="form-control form-control-sm" placeholder="Repeat" required>
+        </div>
+        <div class="col-12 mt-2">
+          <button type="submit" class="btn btn-success btn-sm rounded-pill px-4 fw-semibold w-100">Verify OTP &amp; Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

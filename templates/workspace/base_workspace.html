@@ -51,6 +51,7 @@
         <a href="{% url 'workspace_targets' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Targets</a>
         <a href="{% url 'workspace_password' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Password</a>
         <a href="{% url 'workspace_logs' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Logs</a>
+        <a href="{% url 'workspace_profile' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Profile</a>
       </nav>
     </div>
   </header>
@@ -124,6 +125,7 @@
       <a href="{% url 'workspace_targets' %}" class="btn btn-sm btn-outline-light text-start">Targets</a>
       <a href="{% url 'workspace_password' %}" class="btn btn-sm btn-outline-light text-start">Password</a>
       <a href="{% url 'workspace_logs' %}" class="btn btn-sm btn-outline-light text-start">Logs</a>
+      <a href="{% url 'workspace_profile' %}" class="btn btn-sm btn-outline-light text-start">Profile</a>
       <hr class="border-white border-opacity-10 my-1">
       <a href="{% url 'home' %}" class="btn btn-sm btn-light text-dark fw-semibold">Public Site</a>
       <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="btn btn-sm btn-warning text-dark fw-semibold w-100">Sign Out</button></form>
