@@ -10,7 +10,7 @@
         <p class="small mb-0" style="color: rgba(255,255,255,0.78);">Enter the 6-digit OTP sent to <strong>{{ target_email }}</strong> and set your permanent password.</p>
       </div>
       <div class="p-3 p-sm-4 bg-white">
-        <form method="post" class="row g-2">
+        <form method="post" class="row g-2" onsubmit="const b=this.querySelector('[type=submit]');if(b){b.disabled=true;b.innerHTML='<span class=\'spinner-border spinner-border-sm me-2\'></span>Verifying...';}">
           {% csrf_token %}
           <div class="col-12">
             <label class="form-label small fw-semibold mb-1">6-Digit OTP <span class="text-danger">*</span></label>

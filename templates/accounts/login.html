@@ -29,7 +29,7 @@
         {% if form.errors %}
         <div class="alert alert-danger small py-2 mb-3">Invalid username or password. Please try again.</div>
         {% endif %}
-        <form method="post" class="row g-3">
+        <form method="post" class="row g-3" onsubmit="const b=this.querySelector('[type=submit]');if(b){b.disabled=true;b.innerHTML='<span class=\'spinner-border spinner-border-sm me-2\'></span>Signing in...';}">
           {% csrf_token %}
           <div class="col-12">
             <label class="form-label small fw-semibold mb-1"><i class="bi bi-person me-1 text-primary"></i>Username, Email, or Mobile</label>
