@@ -117,7 +117,7 @@
           <div class="min-w-0 flex-grow-1">
             <div class="small fw-semibold text-dark text-truncate">{{ log.summary }}</div>
             <div class="text-muted d-flex align-items-center gap-1 mt-1" style="font-size: 0.72rem;">
-              <span class="badge bg-primary-subtle text-primary rounded-pill">{{ log.actor.first_name|default:log.actor.username|default:"System" }}</span>
+              <span class="badge bg-primary-subtle text-primary rounded-pill">{% if log.actor %}{{ log.actor.first_name|default:log.actor.username }}{% else %}System{% endif %}</span>
               <span>&bull; {{ log.created_at|date:"M d, H:i" }}</span>
             </div>
           </div>
