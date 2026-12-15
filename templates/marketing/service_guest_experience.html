@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <span class="vmd-eyebrow mb-0">Services &bull; Guest Experience &amp; Operations Suite</span>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Language toggle">
+        <button type="button" id="btnHinglish" class="btn btn-warning text-dark fw-semibold rounded-start-pill px-3" onclick="setLang('hi')">Hinglish</button>
+        <button type="button" id="btnEnglish" class="btn btn-outline-light fw-semibold rounded-end-pill px-3" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+    <h1 class="vmd-h1 text-white mb-2">VMD Guest Experience Suite</h1>
+    <p class="vmd-hero-lead mb-0 lang-hi">Hotels, restaurants, banquet venues, travel agencies aur experience operators ke liye 6 dedicated editions — booking se operations aur payment tak.</p>
+    <p class="vmd-hero-lead mb-0 lang-en d-none">A connected software ecosystem with 6 tailored editions for stays, dining, venues, events, and travel experiences.</p>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <!-- Golden Feature: AI & WhatsApp Guest Concierge Chatbot -->
+    <div class="p-3 p-sm-4 rounded-4 mb-4 text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);border:2px solid #f59e0b;">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-bold"><i class="bi bi-stars me-1"></i>Golden Feature &bull; AI &amp; WhatsApp Concierge</span>
+        <span class="small text-white-50">24/7 Guest Assistant</span>
+      </div>
+      <h2 class="h4 fw-bold text-white mb-2">AI &amp; WhatsApp Booking &amp; Concierge Chatbot</h2>
+      <p class="small mb-2 lang-hi" style="color:rgba(255,255,255,0.88);">
+        Guests WhatsApp ya website par 24/7 room/table availability check kar sakte hain, packages dekh sakte hain, booking request bhej sakte hain aur automated confirmation paa sakte hain.
+      </p>
+      <p class="small mb-2 lang-en d-none" style="color:rgba(255,255,255,0.88);">
+        Guests can check room/table/venue availability, browse packages, book 24/7 on WhatsApp or your website, and receive instant confirmations.
+      </p>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-whatsapp me-1 text-success"></i>WhatsApp Concierge</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-calendar2-check me-1 text-warning"></i>Instant Booking</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-star me-1 text-info"></i>Feedback &amp; Repeat Visits</span>
+      </div>
+    </div>
+
+    <!-- Subheading: Features & Subcategories -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <h2 class="h4 fw-bold mb-1"><i class="bi bi-grid-1x2-fill text-primary me-2"></i>Features &amp; Editions</h2>
+        <p class="small text-muted mb-0 lang-hi">Apne business ke hisaab se edition chunein — sirf wahi workflows jo aapko chahiye.</p>
+        <p class="small text-muted mb-0 lang-en d-none">Choose the edition tailored to your business — only the workflows you actually need.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-1" id="edFilter">
+        <button type="button" class="btn btn-primary btn-sm rounded-pill px-3" onclick="filterEd('all', this)">All</button>
+        <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="filterEd('stay', this)">StayOS</button>
+        <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="filterEd('dine', this)">DineOS</button>
+        <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="filterEd('venue', this)">VenueOS</button>
+        <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="filterEd('travel', this)">TravelOS</button>
+        <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="filterEd('exp', this)">ExperienceOS</button>
+        <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="filterEd('group', this)">GroupOS</button>
+      </div>
+    </div>
+
+    <div class="row g-3" id="edGrid">
+      <div class="col-12 col-md-6 col-lg-4 ed-card" data-ed="stay">
+        <div class="vmd-card h-100 p-3">
+          <span class="badge bg-primary-subtle text-primary rounded-pill mb-2">Hotels &amp; Resorts</span>
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-building text-primary me-1"></i>VMD StayOS</h3>
+          <p class="small text-muted mb-0 lang-hi">Room inventory, reservations, front desk check-in/out, housekeeping aur guest services.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Room inventory, reservations, front desk, housekeeping, and guest services.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 ed-card" data-ed="dine">
+        <div class="vmd-card h-100 p-3">
+          <span class="badge bg-primary-subtle text-primary rounded-pill mb-2">Restaurants &amp; Cafes</span>
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-cup-hot text-primary me-1"></i>VMD DineOS</h3>
+          <p class="small text-muted mb-0 lang-hi">Table management, digital QR menu, kitchen KOT, POS billing, delivery aur customer retention.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Tables, digital QR menus, orders, kitchen workflows, POS, delivery, and retention.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 ed-card" data-ed="venue">
+        <div class="vmd-card h-100 p-3">
+          <span class="badge bg-primary-subtle text-primary rounded-pill mb-2">Banquets &amp; Events</span>
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-calendar-event text-primary me-1"></i>VMD VenueOS</h3>
+          <p class="small text-muted mb-0 lang-hi">Event enquiries, hall availability calendar, packages, contracts aur milestone payments.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Enquiries, availability calendar, packages, event planning, contracts, and payments.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 ed-card" data-ed="travel">
+        <div class="vmd-card h-100 p-3">
+          <span class="badge bg-primary-subtle text-primary rounded-pill mb-2">Travel &amp; Tours</span>
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-airplane text-primary me-1"></i>VMD TravelOS</h3>
+          <p class="small text-muted mb-0 lang-hi">Tour packages, custom itineraries, traveller bookings aur supplier coordination ek jagah.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Packages, itineraries, enquiries, bookings, travellers, and supplier coordination.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 ed-card" data-ed="exp">
+        <div class="vmd-card h-100 p-3">
+          <span class="badge bg-primary-subtle text-primary rounded-pill mb-2">Activities &amp; Retreats</span>
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-compass text-primary me-1"></i>VMD ExperienceOS</h3>
+          <p class="small text-muted mb-0 lang-hi">Time slots, capacity limits, guides, schedules, ticketing aur guest communication.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Slots, capacity, waivers, guides, schedules, ticketing, and guest communication.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 ed-card" data-ed="group">
+        <div class="vmd-card h-100 p-3">
+          <span class="badge bg-primary-subtle text-primary rounded-pill mb-2">Multi-Branch Chains</span>
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-diagram-3 text-primary me-1"></i>VMD GroupOS</h3>
+          <p class="small text-muted mb-0 lang-hi">Multiple hotels, restaurants ya venues ka central admin, branch permissions aur consolidated reports.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Central administration, branches, consolidated reporting, and role permissions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 text-center">
+      <button type="button" class="vmd-btn vmd-btn-primary" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">
+        Book Guest Experience Suite Demo <i class="bi bi-arrow-right ms-1"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setLang(lang) {
+    const isHi = lang === 'hi';
+    document.querySelectorAll('.lang-hi').forEach((el) => el.classList.toggle('d-none', !isHi));
+    document.querySelectorAll('.lang-en').forEach((el) => el.classList.toggle('d-none', isHi));
+    document.getElementById('btnHinglish').className = isHi ? 'btn btn-warning text-dark fw-semibold rounded-start-pill px-3' : 'btn btn-outline-light fw-semibold rounded-start-pill px-3';
+    document.getElementById('btnEnglish').className = !isHi ? 'btn btn-warning text-dark fw-semibold rounded-end-pill px-3' : 'btn btn-outline-light fw-semibold rounded-end-pill px-3';
+  }
+  function filterEd(ed, btn) {
+    document.querySelectorAll('#edFilter button').forEach((b) => {
+      b.className = 'btn btn-outline-primary btn-sm rounded-pill px-3';
+    });
+    btn.className = 'btn btn-primary btn-sm rounded-pill px-3';
+    document.querySelectorAll('.ed-card').forEach((c) => {
+      c.classList.toggle('d-none', ed !== 'all' && c.dataset.ed !== ed);
+    });
+  }
+</script>
+{% endblock %}

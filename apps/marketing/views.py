@@ -944,6 +944,21 @@ def commerce_service_view(request):
     )
 
 
+def guest_experience_service_view(request):
+    """Dedicated VMD Guest Experience & Operations Suite page with 6 editions & Hinglish/English toggle."""
+    return render(
+        request,
+        "marketing/service_guest_experience.html",
+        {
+            "page_title": "Guest Experience Suite — StayOS, DineOS, VenueOS, TravelOS | VMD Online",
+            "meta_description": "Connected software ecosystem for stays, dining, venues, events, and travel experiences.",
+            "consultation_form": ConsultationEnquiryForm(
+                initial=_enquiry_initial("IN", ConsultationEnquiry.BuyerTrack.GENERAL, "/services/guest-experience/")
+            ),
+        },
+    )
+
+
 def offer_onboarding_view(request, offer_id):
     """Employee post-offer acceptance & salary payout form."""
     from apps.core.models import SystemAuditLog
