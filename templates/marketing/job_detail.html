@@ -99,8 +99,12 @@
         const maxDobDate = new Date();
         maxDobDate.setFullYear(maxDobDate.getFullYear() - minAge);
         const maxDobStr = maxDobDate.toISOString().split('T')[0];
+        const minDobDate = new Date();
+        minDobDate.setFullYear(minDobDate.getFullYear() - 70);
+        const minDobStr = minDobDate.toISOString().split('T')[0];
         if (dobInput) {
           dobInput.setAttribute('max', maxDobStr);
+          dobInput.setAttribute('min', minDobStr);
         }
         function updateSubmitState() {
           if (!submitBtn) return;
@@ -125,6 +129,8 @@
             } else if (inp.name === 'date_of_birth') {
               if (inp.value && inp.value > maxDobStr) {
                 err.textContent = `Minimum age required is ${minAge} years.`;
+              } else if (inp.value && inp.value < minDobStr) {
+                err.textContent = `Please enter a valid birth year (from ${minDobDate.getFullYear()} onwards).`;
               } else {
                 err.textContent = inp.validity.valid ? '' : (inp.validationMessage || 'Invalid date');
               }
