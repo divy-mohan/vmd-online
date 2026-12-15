@@ -832,8 +832,12 @@ def founders_desk_view(request):
 
 
 def job_detail_view(request, slug):
+    from django.db.models import F
     from .models import JobOpening
     job = get_object_or_404(JobOpening, slug=slug, is_published=True)
+    if request.method == "GET":
+        JobOpening.objects.filter(id=job.id).update(views_count=F("views_count") + 1)
+        job.refresh_from_db(fields=["views_count"])
     if request.method == "POST":
         form = CareerApplicationForm(request.POST, request.FILES, min_age=job.min_age)
         if form.is_valid():

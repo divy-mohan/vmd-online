@@ -293,6 +293,7 @@ class JobOpening(models.Model):
     is_featured = models.BooleanField(default=False)
     resume_required = models.BooleanField(default=True, help_text="Require resume upload on this job's application form")
     min_age = models.PositiveSmallIntegerField(default=18, help_text="Minimum age in years required to apply")
+    views_count = models.PositiveIntegerField(default=0, help_text="Total page visits")
     og_image = models.ImageField(upload_to="jobs/og/", blank=True, null=True, help_text="Optional share/OG image (auto-compressed)")
     created_at = models.DateTimeField(auto_now_add=True)
 

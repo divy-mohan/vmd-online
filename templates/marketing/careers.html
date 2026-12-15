@@ -36,6 +36,7 @@
           <a href="{% url 'job_detail' job.slug %}" class="vmd-btn vmd-btn-navy btn-sm">
             View &amp; Apply <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
           </a>
+          <span class="small text-muted align-self-center ms-1"><i class="bi bi-eye me-1" aria-hidden="true"></i>{{ job.views_count }} views</span>
         </div>
       </div>
 
