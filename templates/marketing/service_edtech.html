@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <span class="vmd-eyebrow mb-0">Services &bull; EdTech Category</span>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Language toggle">
+        <button type="button" id="btnHinglish" class="btn btn-warning text-dark fw-semibold rounded-start-pill px-3" onclick="setLang('hi')">Hinglish</button>
+        <button type="button" id="btnEnglish" class="btn btn-outline-light fw-semibold rounded-end-pill px-3" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+    <h1 class="vmd-h1 text-white mb-2">VMD EducationOS</h1>
+    <p class="vmd-hero-lead mb-0 lang-hi">School, coaching institute, college aur training centre ke complete operations ko ek integrated digital ecosystem mein manage karne ka platform.</p>
+    <p class="vmd-hero-lead mb-0 lang-en d-none">A complete digital operating system to manage daily academic, admission, fee, and communication workflows for educational institutions.</p>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <!-- Golden Feature: AI & WhatsApp Chatbot -->
+    <div class="p-3 p-sm-4 rounded-4 mb-4 text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);border:2px solid #f59e0b;">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-bold"><i class="bi bi-stars me-1"></i>Golden Feature &bull; AI &amp; WhatsApp Chatbot</span>
+        <span class="small text-white-50">24/7 Automated Assistant</span>
+      </div>
+      <h2 class="h4 fw-bold text-white mb-2">Smart Institution Chatbot (Website + WhatsApp)</h2>
+      <p class="small mb-2 lang-hi" style="color:rgba(255,255,255,0.88);">
+        Parents aur students ke har sawaal (fees, admission dates, courses, timings) ka 24/7 instant jawab — bina kisi manual staff ke. Chatbot automatically admission leads capture karta hai aur fee reminders bhejta hai.
+      </p>
+      <p class="small mb-2 lang-en d-none" style="color:rgba(255,255,255,0.88);">
+        24/7 instant answers for parent and student queries (fees, admissions, courses, timings) without manual staff intervention. Automatically captures admission leads and sends fee reminders.
+      </p>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-whatsapp me-1 text-success"></i>WhatsApp Integrated</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-funnel me-1 text-warning"></i>Auto Lead Capture</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-bell me-1 text-info"></i>Fee &amp; Notice Alerts</span>
+      </div>
+    </div>
+
+    <!-- Subheading: Features -->
+    <div class="mb-3">
+      <h2 class="h4 fw-bold mb-1"><i class="bi bi-grid-1x2-fill text-primary me-2"></i>Features</h2>
+      <p class="small text-muted mb-0 lang-hi">Ek connected platform jahan Admin, Teachers, Students aur Parents apne role ke hisaab se kaam kar sakte hain.</p>
+      <p class="small text-muted mb-0 lang-en d-none">One connected platform where Admins, Teachers, Students, and Parents access role-based workflows.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-building-gear text-primary me-1"></i>Central Admin Web Portal</h3>
+          <p class="small text-muted mb-0 lang-hi">Institution management, admissions, fee collection, staff records aur management reports ek hi dashboard se.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Manage institution operations, admissions, fee collection, staff records, and executive reports from one dashboard.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-person-workspace text-primary me-1"></i>Teacher &amp; Staff Portal</h3>
+          <p class="small text-muted mb-0 lang-hi">Daily attendance, timetable, homework, assignments aur exam marks entry — fast aur paperless.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Paperless daily attendance, timetable management, homework, assignments, and exam marks entry.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-mortarboard-fill text-primary me-1"></i>Student &amp; Parent Portals</h3>
+          <p class="small text-muted mb-0 lang-hi">Students ke liye study material, timetable aur results; Parents ke liye child progress, fee status aur school notices.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Study material, timetable, and results for students; real-time child progress, fee status, and notices for parents.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-phone-fill text-primary me-1"></i>Android &amp; iOS Apps</h3>
+          <p class="small text-muted mb-0 lang-hi">Parents, students aur teachers ke liye dedicated mobile apps — instant push notifications ke saath.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Dedicated mobile applications for parents, students, and teachers with instant push notifications.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-globe2 text-primary me-1"></i>Official Institution Website</h3>
+          <p class="small text-muted mb-0 lang-hi">SEO-ready public website jo admission enquiries ko directly CRM mein bhejti hai.</p>
+          <p class="small text-muted mb-0 lang-en d-none">SEO-ready public website that routes admission enquiries directly into your institution CRM.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-cpu-fill text-primary me-1"></i>AI &amp; Automation Layer</h3>
+          <p class="small text-muted mb-0 lang-hi">Smart fee reminders, automated follow-ups aur intelligent analytics jo manual kaam ko 80% kam kare.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Smart fee reminders, automated follow-ups, and intelligent analytics that reduce manual work by 80%.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 text-center">
+      <button type="button" class="vmd-btn vmd-btn-primary" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">
+        Book VMD EducationOS Demo <i class="bi bi-arrow-right ms-1"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setLang(lang) {
+    const isHi = lang === 'hi';
+    document.querySelectorAll('.lang-hi').forEach((el) => el.classList.toggle('d-none', !isHi));
+    document.querySelectorAll('.lang-en').forEach((el) => el.classList.toggle('d-none', isHi));
+    document.getElementById('btnHinglish').className = isHi ? 'btn btn-warning text-dark fw-semibold rounded-start-pill px-3' : 'btn btn-outline-light fw-semibold rounded-start-pill px-3';
+    document.getElementById('btnEnglish').className = !isHi ? 'btn btn-warning text-dark fw-semibold rounded-end-pill px-3' : 'btn btn-outline-light fw-semibold rounded-end-pill px-3';
+  }
+</script>
+{% endblock %}

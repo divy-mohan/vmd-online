@@ -884,6 +884,21 @@ def career_check_duplicate_api(request):
     return JsonResponse({"email_exists": email_exists, "phone_exists": phone_exists})
 
 
+def edtech_service_view(request):
+    """Dedicated EdTech (VMD EducationOS) services & features page with Hinglish/English toggle."""
+    return render(
+        request,
+        "marketing/service_edtech.html",
+        {
+            "page_title": "EdTech — VMD EducationOS | VMD Online",
+            "meta_description": "Complete Digital Operating System for Schools, Coaching Institutes & Colleges with AI & WhatsApp Chatbot.",
+            "consultation_form": ConsultationEnquiryForm(
+                initial=_enquiry_initial("IN", ConsultationEnquiry.BuyerTrack.GENERAL, "/services/edtech/")
+            ),
+        },
+    )
+
+
 def offer_onboarding_view(request, offer_id):
     """Employee post-offer acceptance & salary payout form."""
     from apps.core.models import SystemAuditLog
