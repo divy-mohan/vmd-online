@@ -929,6 +929,21 @@ def realestate_service_view(request):
     )
 
 
+def commerce_service_view(request):
+    """Dedicated Commerce (VMD CommerceOS) services & features page with Hinglish/English toggle."""
+    return render(
+        request,
+        "marketing/service_commerce.html",
+        {
+            "page_title": "Commerce — VMD CommerceOS | VMD Online",
+            "meta_description": "Complete D2C E-Commerce Storefront, Inventory, Razorpay/UPI Checkout, Apps & Golden AI WhatsApp Chatbot.",
+            "consultation_form": ConsultationEnquiryForm(
+                initial=_enquiry_initial("IN", ConsultationEnquiry.BuyerTrack.GENERAL, "/services/commerce/")
+            ),
+        },
+    )
+
+
 def offer_onboarding_view(request, offer_id):
     """Employee post-offer acceptance & salary payout form."""
     from apps.core.models import SystemAuditLog

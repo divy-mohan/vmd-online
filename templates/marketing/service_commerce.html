@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <span class="vmd-eyebrow mb-0">Services &bull; Commerce Category</span>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Language toggle">
+        <button type="button" id="btnHinglish" class="btn btn-warning text-dark fw-semibold rounded-start-pill px-3" onclick="setLang('hi')">Hinglish</button>
+        <button type="button" id="btnEnglish" class="btn btn-outline-light fw-semibold rounded-end-pill px-3" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+    <h1 class="vmd-h1 text-white mb-2">VMD CommerceOS</h1>
+    <p class="vmd-hero-lead mb-0 lang-hi">D2C brands, retail stores aur wholesalers ke liye complete e-commerce system — Storefront, Inventory, UPI/Razorpay, Apps aur AI WhatsApp Chatbot.</p>
+    <p class="vmd-hero-lead mb-0 lang-en d-none">Complete e-commerce operating system for D2C brands, retail stores, and wholesalers — Storefront, Inventory, UPI/Razorpay, Apps, and AI WhatsApp Chatbot.</p>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <!-- Golden Feature: AI & WhatsApp Commerce Chatbot -->
+    <div class="p-3 p-sm-4 rounded-4 mb-4 text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);border:2px solid #f59e0b;">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-bold"><i class="bi bi-stars me-1"></i>Golden Feature &bull; AI &amp; WhatsApp Commerce</span>
+        <span class="small text-white-50">24/7 Shopping Assistant</span>
+      </div>
+      <h2 class="h4 fw-bold text-white mb-2">AI &amp; WhatsApp Shopping &amp; Order Chatbot</h2>
+      <p class="small mb-2 lang-hi" style="color:rgba(255,255,255,0.88);">
+        Customers WhatsApp par 24/7 products search kar sakte hain, order status track kar sakte hain aur abandoned cart reminders se lost sales wapas recover hoti hain.
+      </p>
+      <p class="small mb-2 lang-en d-none" style="color:rgba(255,255,255,0.88);">
+        Customers can browse products, track orders 24/7 on WhatsApp, and automated abandoned-cart reminders recover lost sales effortlessly.
+      </p>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-whatsapp me-1 text-success"></i>WhatsApp Catalog</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-cart-check me-1 text-warning"></i>Cart Recovery</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-truck me-1 text-info"></i>Live Order Tracking</span>
+      </div>
+    </div>
+
+    <!-- Subheading: Features -->
+    <div class="mb-3">
+      <h2 class="h4 fw-bold mb-1"><i class="bi bi-grid-1x2-fill text-primary me-2"></i>Features</h2>
+      <p class="small text-muted mb-0 lang-hi">High-converting storefront se lekar inventory, payments aur delivery tracking tak sab kuch ek hi system mein.</p>
+      <p class="small text-muted mb-0 lang-en d-none">Everything from a high-converting storefront to inventory, payments, and delivery tracking in one system.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-shop text-primary me-1"></i>Custom D2C Storefront</h3>
+          <p class="small text-muted mb-0 lang-hi">Fast, mobile-first aur SEO-optimized online store — bina slow templates ke.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Fast, mobile-first, SEO-optimized online storefront built without bloated templates.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-boxes text-primary me-1"></i>Catalog &amp; Stock Inventory</h3>
+          <p class="small text-muted mb-0 lang-hi">Size, color variants, SKU tracking aur low-stock alerts real-time mein manage karein.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Manage size/color variants, SKU tracking, and real-time low-stock alerts.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-credit-card-2-front text-primary me-1"></i>UPI, Razorpay &amp; COD</h3>
+          <p class="small text-muted mb-0 lang-hi">Smooth 1-page checkout with UPI, cards, netbanking aur Cash on Delivery support.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Smooth 1-page checkout supporting UPI, cards, netbanking, and Cash on Delivery.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-truck text-primary me-1"></i>Orders &amp; Shipping</h3>
+          <p class="small text-muted mb-0 lang-hi">Order processing, invoices, GST billing aur courier tracking updates ek hi panel se.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Order processing, GST invoices, and live courier tracking updates from one panel.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-tags-fill text-primary me-1"></i>Coupons, Loyalty &amp; CRM</h3>
+          <p class="small text-muted mb-0 lang-hi">Discount codes, repeat-buyer rewards aur customer purchase history ek jagah.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Discount codes, repeat-buyer rewards, and complete customer purchase history.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-phone-fill text-primary me-1"></i>Android &amp; iOS Shopping Apps</h3>
+          <p class="small text-muted mb-0 lang-hi">Aapke brand ki apni shopping app — push notifications aur 1-tap reorder ke saath.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Your own branded shopping apps with push notifications and 1-tap reorder.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 text-center">
+      <button type="button" class="vmd-btn vmd-btn-primary" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">
+        Book VMD CommerceOS Demo <i class="bi bi-arrow-right ms-1"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setLang(lang) {
+    const isHi = lang === 'hi';
+    document.querySelectorAll('.lang-hi').forEach((el) => el.classList.toggle('d-none', !isHi));
+    document.querySelectorAll('.lang-en').forEach((el) => el.classList.toggle('d-none', isHi));
+    document.getElementById('btnHinglish').className = isHi ? 'btn btn-warning text-dark fw-semibold rounded-start-pill px-3' : 'btn btn-outline-light fw-semibold rounded-start-pill px-3';
+    document.getElementById('btnEnglish').className = !isHi ? 'btn btn-warning text-dark fw-semibold rounded-end-pill px-3' : 'btn btn-outline-light fw-semibold rounded-end-pill px-3';
+  }
+</script>
+{% endblock %}

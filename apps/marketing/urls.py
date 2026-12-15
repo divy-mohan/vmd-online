@@ -10,6 +10,7 @@ urlpatterns = [
     path("services/edtech/", views.edtech_service_view, name="service_edtech"),
     path("services/health/", views.health_service_view, name="service_health"),
     path("services/realestate/", views.realestate_service_view, name="service_realestate"),
+    path("services/commerce/", views.commerce_service_view, name="service_commerce"),
     # Clean 301 redirects for legacy /services/* routes must precede <slug:slug>/
     path("services/web_design/", RedirectView.as_view(url="/services/digital/", permanent=True)),
     path("services/graphic_design/", RedirectView.as_view(url="/services/creative/", permanent=True)),
