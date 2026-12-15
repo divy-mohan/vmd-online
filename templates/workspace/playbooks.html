@@ -1,25 +1,31 @@
 {% extends "workspace/base_workspace.html" %}
 {% block workspace_content %}
-<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-  <div>
-    <h1 class="h5 fw-bold mb-0"><i class="bi bi-book-half text-primary me-1"></i>Internal Sales Playbooks</h1>
-    <p class="small text-muted mb-0">Complete product catalogues, Golden Features &amp; Hinglish/English scripts (Staff Only)</p>
+<div class="rounded-4 p-3 p-sm-4 mb-3 text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <span class="badge rounded-pill px-2 py-1 mb-1" style="background:rgba(255,255,255,0.14);font-size:0.7rem;">STAFF ONLY &bull; TRAINING &amp; PITCH</span>
+      <h1 class="h5 fw-bold text-white mb-0"><i class="bi bi-book-half me-2 text-warning"></i>Internal Sales Playbooks</h1>
+      <p class="small mb-0" style="color:rgba(255,255,255,0.78);">Complete product catalogues, Golden Features &amp; Hinglish/English sales scripts</p>
+    </div>
+    <span class="badge bg-light text-dark rounded-pill px-3 py-2 fw-semibold">{{ playbooks|length }} Playbooks</span>
   </div>
 </div>
 
 <div class="row g-2 g-lg-3">
   {% for p in playbooks %}
   <div class="col-12 col-md-6 col-lg-4">
-    <a href="{% url 'workspace_playbook_detail' p.slug %}" class="card border shadow-sm rounded-3 p-3 text-decoration-none text-dark h-100 d-flex flex-column justify-content-between">
+    <div class="card border shadow-sm rounded-4 p-3 h-100 bg-white d-flex flex-column justify-content-between">
       <div>
-        <div class="d-flex align-items-center gap-2 mb-2">
-          <span class="badge bg-primary-subtle text-primary rounded-circle p-2"><i class="bi {{ p.icon }} fs-5"></i></span>
-          <h2 class="h6 fw-bold mb-0">{{ p.title }}</h2>
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+          <span class="fw-bold text-dark"><i class="bi {{ p.icon }} text-primary me-2"></i>{{ p.title }}</span>
+          <span class="badge bg-light text-secondary border" style="font-size:0.68rem;">Full Guide</span>
         </div>
-        <p class="small text-muted mb-2">{{ p.subtitle }}</p>
+        <p class="small text-muted mb-3">{{ p.subtitle }}</p>
       </div>
-      <span class="small fw-semibold text-primary">Open Playbook <i class="bi bi-arrow-right ms-1"></i></span>
-    </a>
+      <a href="{% url 'workspace_playbook_detail' p.slug %}" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold w-100">
+        Open Playbook <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
   </div>
   {% endfor %}
 </div>
