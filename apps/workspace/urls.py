@@ -20,4 +20,6 @@ urlpatterns = [
     path("team/check-username/", views.check_username_api, name="workspace_check_username"),
     path("profile/", views.profile_view, name="workspace_profile"),
     path("discussions/", views.discussions_view, name="workspace_discussions"),
+    path("playbooks/", views.playbooks_view, name="workspace_playbooks"),
+    path("playbooks/<slug:slug>/", views.playbooks_view, name="workspace_playbook_detail"),
 ]

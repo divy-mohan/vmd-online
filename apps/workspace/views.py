@@ -1012,3 +1012,23 @@ def discussions_view(request):
             "is_manager": is_manager,
         },
     )
+
+
+@staff_required
+def playbooks_view(request, slug=None):
+    """Internal Sales Playbooks & Complete Feature Catalogues (staff-only, separate from public /services/)."""
+    playbooks = [
+        {"slug": "edtech", "title": "VMD EducationOS", "subtitle": "Schools, Coaching & LMS", "icon": "bi-mortarboard", "template": "marketing/service_edtech.html"},
+        {"slug": "health", "title": "VMD HealthOS", "subtitle": "Hospitals, UHID & LiveConnect AI", "icon": "bi-hospital", "template": "marketing/service_health.html"},
+        {"slug": "realestate", "title": "VMD RealEstateOS", "subtitle": "Builders, CRM & WhatsApp AI", "icon": "bi-buildings", "template": "marketing/service_realestate.html"},
+        {"slug": "commerce", "title": "VMD CommerceOS", "subtitle": "D2C Storefront & Cart AI", "icon": "bi-shop", "template": "marketing/service_commerce.html"},
+        {"slug": "guest-experience", "title": "Guest Experience Suite", "subtitle": "StayOS, DineOS, VenueOS, TravelOS", "icon": "bi-cup-hot", "template": "marketing/service_guest_experience.html"},
+    ]
+    active = next((p for p in playbooks if p["slug"] == slug), None)
+    if active:
+        return render(request, active["template"], {"page_title": f"{active['title']} Playbook | VMD WorkOS"})
+    return render(
+        request,
+        "workspace/playbooks.html",
+        {"page_title": "Sales Playbooks | VMD WorkOS", "playbooks": playbooks},
+    )

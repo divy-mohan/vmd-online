@@ -1,0 +1,26 @@
+{% extends "workspace/base_workspace.html" %}
+{% block workspace_content %}
+<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h5 fw-bold mb-0"><i class="bi bi-book-half text-primary me-1"></i>Internal Sales Playbooks</h1>
+    <p class="small text-muted mb-0">Complete product catalogues, Golden Features &amp; Hinglish/English scripts (Staff Only)</p>
+  </div>
+</div>
+
+<div class="row g-2 g-lg-3">
+  {% for p in playbooks %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <a href="{% url 'workspace_playbook_detail' p.slug %}" class="card border shadow-sm rounded-3 p-3 text-decoration-none text-dark h-100 d-flex flex-column justify-content-between">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="badge bg-primary-subtle text-primary rounded-circle p-2"><i class="bi {{ p.icon }} fs-5"></i></span>
+          <h2 class="h6 fw-bold mb-0">{{ p.title }}</h2>
+        </div>
+        <p class="small text-muted mb-2">{{ p.subtitle }}</p>
+      </div>
+      <span class="small fw-semibold text-primary">Open Playbook <i class="bi bi-arrow-right ms-1"></i></span>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

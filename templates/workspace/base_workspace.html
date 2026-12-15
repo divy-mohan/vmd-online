@@ -35,6 +35,7 @@
         <a href="{% url 'workspace_home' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
         {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'SALES_MANAGER' or request.user.role == 'SALES_EXECUTIVE' %}
         <a href="{% url 'workspace_discussions' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-chat-dots me-1"></i>Discussions</a>
+        <a href="{% url 'workspace_playbooks' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-book-half me-1"></i>Playbooks</a>
         {% endif %}
         {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' %}
         <a href="{% url 'crm_pipeline' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-funnel me-1"></i>CRM</a>
@@ -141,6 +142,7 @@
       <a href="{% url 'workspace_home' %}" class="btn btn-sm text-white text-start rounded-3 px-3 py-2" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);"><i class="bi bi-speedometer2 me-2 text-info"></i>Dashboard</a>
       {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'SALES_MANAGER' or request.user.role == 'SALES_EXECUTIVE' %}
       <a href="{% url 'workspace_discussions' %}" class="btn btn-sm text-white text-start rounded-3 px-3 py-2" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);"><i class="bi bi-chat-dots me-2 text-info"></i>Discussions</a>
+      <a href="{% url 'workspace_playbooks' %}" class="btn btn-sm text-white text-start rounded-3 px-3 py-2" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);"><i class="bi bi-book-half me-2 text-info"></i>Playbooks</a>
       {% endif %}
       {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' %}
       <a href="{% url 'crm_pipeline' %}" class="btn btn-sm text-white text-start rounded-3 px-3 py-2" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);"><i class="bi bi-funnel me-2 text-info"></i>CRM</a>
