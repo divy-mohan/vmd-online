@@ -899,6 +899,21 @@ def edtech_service_view(request):
     )
 
 
+def health_service_view(request):
+    """Dedicated Health (VMD HealthOS) services & features page with Hinglish/English toggle."""
+    return render(
+        request,
+        "marketing/service_health.html",
+        {
+            "page_title": "Health — VMD HealthOS | VMD Online",
+            "meta_description": "Hospital Management Software, Website, Android/iOS Apps, WhatsApp Communication & LiveConnect AI.",
+            "consultation_form": ConsultationEnquiryForm(
+                initial=_enquiry_initial("IN", ConsultationEnquiry.BuyerTrack.GENERAL, "/services/health/")
+            ),
+        },
+    )
+
+
 def offer_onboarding_view(request, offer_id):
     """Employee post-offer acceptance & salary payout form."""
     from apps.core.models import SystemAuditLog

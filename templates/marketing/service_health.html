@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <span class="vmd-eyebrow mb-0">Services &bull; Health Category</span>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Language toggle">
+        <button type="button" id="btnHinglish" class="btn btn-warning text-dark fw-semibold rounded-start-pill px-3" onclick="setLang('hi')">Hinglish</button>
+        <button type="button" id="btnEnglish" class="btn btn-outline-light fw-semibold rounded-end-pill px-3" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+    <h1 class="vmd-h1 text-white mb-2">VMD HealthOS</h1>
+    <p class="vmd-hero-lead mb-0 lang-hi">Hospitals aur clinics ke operations ko patient ke digital journey se jodne wala complete system — HMS, Website, Apps, WhatsApp aur LiveConnect AI.</p>
+    <p class="vmd-hero-lead mb-0 lang-en d-none">Connect hospital operations with the patient's digital journey through Hospital Management Software, website, Android/iOS apps, WhatsApp, and LiveConnect AI.</p>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <!-- Golden Feature: LiveConnect AI -->
+    <div class="p-3 p-sm-4 rounded-4 mb-4 text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);border:2px solid #f59e0b;">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-bold"><i class="bi bi-stars me-1"></i>Golden Feature &bull; VMD LiveConnect AI</span>
+        <span class="small text-white-50">24/7 Patient Assistant</span>
+      </div>
+      <h2 class="h4 fw-bold text-white mb-2">LiveConnect AI &amp; WhatsApp Patient Chatbot</h2>
+      <p class="small mb-2 lang-hi" style="color:rgba(255,255,255,0.88);">
+        Patients WhatsApp ya website se 24/7 doctor availability dekh sakte hain, appointment request bhej sakte hain aur automated confirmation/reminders paa sakte hain — bina reception staff par extra load daale.
+      </p>
+      <p class="small mb-2 lang-en d-none" style="color:rgba(255,255,255,0.88);">
+        Patients can check doctor availability, book appointments, and receive automated confirmations &amp; reminders 24/7 via WhatsApp or your website without overloading reception staff.
+      </p>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-whatsapp me-1 text-success"></i>WhatsApp Integrated</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-calendar2-check me-1 text-warning"></i>Appointment Booking</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-bell me-1 text-info"></i>Automated Reminders</span>
+      </div>
+    </div>
+
+    <!-- Subheading: Features -->
+    <div class="mb-3">
+      <h2 class="h4 fw-bold mb-1"><i class="bi bi-grid-1x2-fill text-primary me-2"></i>Features</h2>
+      <p class="small text-muted mb-0 lang-hi">Hospital management ke har department ke liye ek central, role-based digital platform.</p>
+      <p class="small text-muted mb-0 lang-en d-none">One central, role-based digital platform built for every hospital department.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-hospital text-primary me-1"></i>Hospital Administration</h3>
+          <p class="small text-muted mb-0 lang-hi">Central dashboard par aaj ke appointments, OPD/IPD overview, bed occupancy aur revenue reports dekhein.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Central dashboard for daily appointments, OPD/IPD overview, bed occupancy, and collection summaries.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-person-vcard text-primary me-1"></i>Patient Registration &amp; UHID</h3>
+          <p class="small text-muted mb-0 lang-hi">Har patient ka Unique Hospital ID (UHID), visit history aur reports — purani file search karne ki zaroorat nahi.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Unique Hospital ID (UHID), returning patient lookup, complete visit history, and report attachments.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-calendar-check text-primary me-1"></i>Appointment &amp; Queue</h3>
+          <p class="small text-muted mb-0 lang-hi">Online/walk-in booking, doctor-wise token queue, rescheduling aur automated patient reminders.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Online &amp; walk-in booking, doctor-wise token queue, rescheduling, and automated reminders.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-clipboard2-pulse text-primary me-1"></i>OPD &amp; IPD Management</h3>
+          <p class="small text-muted mb-0 lang-hi">Doctor-wise OPD queue, consultation status, IPD admissions, bed allocation aur discharge summary.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Doctor-wise OPD queues, consultation tracking, IPD admissions, bed management, and discharge summaries.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-phone-fill text-primary me-1"></i>Website &amp; Mobile Apps</h3>
+          <p class="small text-muted mb-0 lang-hi">Hospital ki official SEO website aur Android/iOS apps jahan se patients directly connect kar sakein.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Official SEO-ready hospital website and Android/iOS apps for seamless patient access.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="vmd-card h-100 p-3">
+          <h3 class="h6 fw-bold mb-1"><i class="bi bi-shield-check text-primary me-1"></i>Role-Based Access &amp; Billing</h3>
+          <p class="small text-muted mb-0 lang-hi">Admin, Doctors, Reception aur Billing staff ke liye separate secure access aur payment tracking.</p>
+          <p class="small text-muted mb-0 lang-en d-none">Secure role-based access for Admins, Doctors, Reception, and Billing with payment tracking.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 text-center">
+      <button type="button" class="vmd-btn vmd-btn-primary" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">
+        Book VMD HealthOS Demo <i class="bi bi-arrow-right ms-1"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setLang(lang) {
+    const isHi = lang === 'hi';
+    document.querySelectorAll('.lang-hi').forEach((el) => el.classList.toggle('d-none', !isHi));
+    document.querySelectorAll('.lang-en').forEach((el) => el.classList.toggle('d-none', isHi));
+    document.getElementById('btnHinglish').className = isHi ? 'btn btn-warning text-dark fw-semibold rounded-start-pill px-3' : 'btn btn-outline-light fw-semibold rounded-start-pill px-3';
+    document.getElementById('btnEnglish').className = !isHi ? 'btn btn-warning text-dark fw-semibold rounded-end-pill px-3' : 'btn btn-outline-light fw-semibold rounded-end-pill px-3';
+  }
+</script>
+{% endblock %}
