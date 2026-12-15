@@ -32,33 +32,33 @@
         </div>
       </div>
       <nav aria-label="Workspace Navigation" class="d-none d-lg-flex flex-wrap align-items-center gap-2 mt-2 pt-2 border-top border-white border-opacity-10" style="font-size:0.96rem;">
-        <a href="{% url 'workspace_home' %}" class="text-white text-decoration-none fw-semibold px-3 py-1 rounded-pill" style="background:rgba(255,255,255,0.1);">Dashboard</a>
+        <a href="{% url 'workspace_home' %}" class="text-white text-decoration-none fw-semibold px-3 py-1 rounded-pill" style="background:rgba(255,255,255,0.1);"><i class="bi bi-speedometer2 me-1 text-info"></i>Dashboard</a>
         {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'SALES_MANAGER' or request.user.role == 'SALES_EXECUTIVE' %}
-        <a href="{% url 'workspace_discussions' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Discussions</a>
+        <a href="{% url 'workspace_discussions' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-chat-dots me-1"></i>Discussions</a>
         {% endif %}
         {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' %}
-        <a href="{% url 'crm_pipeline' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">CRM</a>
-        <a href="{% url 'crm_quotations' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Quotes</a>
+        <a href="{% url 'crm_pipeline' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-funnel me-1"></i>CRM</a>
+        <a href="{% url 'crm_quotations' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-file-earmark-text me-1"></i>Quotes</a>
         {% endif %}
         {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'PROJECT_MANAGER' or request.user.role == 'DEVELOPER' or request.user.role == 'DESIGNER' %}
-        <a href="{% url 'workspace_projects' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Projects</a>
-        <a href="{% url 'workspace_support' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Support</a>
+        <a href="{% url 'workspace_projects' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-kanban me-1"></i>Projects</a>
+        <a href="{% url 'workspace_support' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-headset me-1"></i>Support</a>
         {% endif %}
         {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'ACCOUNTANT' %}
-        <a href="{% url 'workspace_finance' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Finance</a>
+        <a href="{% url 'workspace_finance' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-receipt me-1"></i>Finance</a>
         {% endif %}
         {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'SALES_MANAGER' %}
-        <a href="{% url 'workspace_offers' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Offer Letters{% if pending_offers_count %}<span class="badge bg-warning text-dark rounded-pill ms-1" style="font-size:0.7rem;">{{ pending_offers_count }}</span>{% endif %}</a>
-        <a href="{% url 'workspace_team' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Team</a>
+        <a href="{% url 'workspace_offers' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-file-earmark-check me-1"></i>Offer Letters{% if pending_offers_count %}<span class="badge bg-warning text-dark rounded-pill ms-1" style="font-size:0.7rem;">{{ pending_offers_count }}</span>{% endif %}</a>
+        <a href="{% url 'workspace_team' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-people me-1"></i>Team</a>
         {% elif request.user.role == 'SALES_EXECUTIVE' %}
-        <a href="{% url 'workspace_team' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Sales Manager</a>
+        <a href="{% url 'workspace_team' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-person-badge me-1"></i>Sales Manager</a>
         {% endif %}
-        <a href="{% url 'workspace_targets' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Targets</a>
+        <a href="{% url 'workspace_targets' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-graph-up-arrow me-1"></i>Targets</a>
         {% if request.user.role != 'SALES_EXECUTIVE' %}
-        <a href="{% url 'workspace_password' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Password</a>
+        <a href="{% url 'workspace_password' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-shield-lock me-1"></i>Password</a>
         {% endif %}
-        <a href="{% url 'workspace_logs' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Logs</a>
-        <a href="{% url 'workspace_profile' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Profile</a>
+        <a href="{% url 'workspace_logs' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-activity me-1"></i>Logs</a>
+        <a href="{% url 'workspace_profile' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill"><i class="bi bi-person-circle me-1"></i>Profile</a>
       </nav>
     </div>
   </header>
