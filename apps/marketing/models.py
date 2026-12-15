@@ -259,6 +259,12 @@ class CareerApplication(models.Model):
     portfolio_url = models.URLField(blank=True, default="")
     resume = models.FileField(upload_to="resumes/%Y/%m/", blank=True, null=True)
     experience_summary = models.TextField(blank=True, default="")
+    status = models.CharField(
+        max_length=20,
+        choices=[("NEW", "New"), ("SHORTLISTED", "Shortlisted"), ("REJECTED", "Not Shortlisted")],
+        default="NEW",
+        db_index=True,
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

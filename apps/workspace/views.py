@@ -351,6 +351,14 @@ def offers_list_view(request):
 
     if request.method == "POST":
         action = request.POST.get("action")
+        if action == "set_app_status":
+            app_obj = get_object_or_404(CareerApplication, id=request.POST.get("app_id"))
+            new_st = request.POST.get("app_status", "SHORTLISTED")
+            if new_st in ("NEW", "SHORTLISTED", "REJECTED"):
+                app_obj.status = new_st
+                app_obj.save(update_fields=["status"])
+                messages.success(request, f"{app_obj.full_name} marked as {app_obj.get_status_display()}.")
+            return redirect("workspace_offers")
         if action == "delete_draft":
             o = get_object_or_404(OfferLetter, id=request.POST.get("offer_id"), status=OfferLetter.Status.DRAFT)
             o.delete()

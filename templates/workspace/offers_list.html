@@ -87,18 +87,68 @@
         <i class="bi bi-chevron-down small text-muted"></i>
       </button>
       <div class="collapse mt-2" id="collapseApplicants">
+      <div class="row g-1 mb-2">
+        <div class="col-6 col-sm-3"><input type="date" id="appDateF" class="form-control form-control-sm" title="Filter by Date"></div>
+        <div class="col-6 col-sm-3">
+          <select id="appRoleF" class="form-select form-select-sm">
+            <option value="">All Roles</option>
+            <option value="SALES_COMMISSION_IN">Sales India</option>
+            <option value="SALES_PARTNER_UAE">Sales UAE</option>
+            <option value="SALES_PARTNER_US">Sales USA</option>
+            <option value="PYTHON_DJANGO_DEV">Python/Django</option>
+          </select>
+        </div>
+        <div class="col-4 col-sm-2">
+          <select id="appGenF" class="form-select form-select-sm">
+            <option value="">Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="col-4 col-sm-2">
+          <select id="appStatF" class="form-select form-select-sm">
+            <option value="">Status</option>
+            <option value="NEW">New</option>
+            <option value="SHORTLISTED">Shortlisted</option>
+            <option value="REJECTED">Not Shortlisted</option>
+          </select>
+        </div>
+        <div class="col-4 col-sm-2">
+          <select id="appSortF" class="form-select form-select-sm">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="name">Name A-Z</option>
+          </select>
+        </div>
+      </div>
       {% if applications %}
-      <div class="d-flex flex-column gap-2">
+      <div id="appList" class="d-flex flex-column gap-2 pe-1" style="max-height:420px;overflow-y:auto;">
         {% for app in applications %}
-        <div class="p-2 p-sm-3 rounded-3 border bg-light-subtle d-flex justify-content-between align-items-center gap-2">
-          <div class="min-w-0 flex-grow-1">
-            <div class="fw-bold small text-dark text-truncate">{{ app.full_name }}</div>
-            <div class="text-muted text-truncate" style="font-size: 0.75rem;">{{ app.email }} &bull; {{ app.phone_number }}</div>
-            <div class="text-secondary text-truncate" style="font-size: 0.72rem;">{{ app.get_role_applied_display }}</div>
+        <div class="app-item p-2 p-sm-3 rounded-3 border bg-light-subtle" data-date="{{ app.created_at|date:'Y-m-d' }}" data-role="{{ app.role_applied }}" data-gender="{{ app.gender }}" data-status="{{ app.status }}" data-name="{{ app.full_name|lower }}" data-ts="{{ app.created_at|date:'U' }}">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+            <div class="min-w-0 flex-grow-1">
+              <div class="fw-bold small text-dark text-break">{{ app.full_name }}
+                <span class="badge ms-1 {% if app.status == 'SHORTLISTED' %}bg-success{% elif app.status == 'REJECTED' %}bg-danger{% else %}bg-secondary{% endif %}" style="font-size:0.65rem;">{{ app.get_status_display }}</span>
+              </div>
+              <div class="text-muted text-break" style="font-size: 0.72rem;">{{ app.email }} &bull; {{ app.phone_number }}</div>
+              <div class="text-secondary" style="font-size: 0.7rem;">{{ app.get_role_applied_display }} &bull; {{ app.gender|default:"—" }} &bull; {{ app.created_at|date:"d M Y" }}</div>
+            </div>
+            <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+              <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 rounded-pill" style="font-size:0.7rem;" data-bs-toggle="collapse" data-bs-target="#appDet{{ forloop.counter }}">View</button>
+              <a href="{% url 'workspace_offer_create' app.id %}" class="btn btn-primary btn-sm py-0 px-2 rounded-pill fw-semibold" style="font-size:0.7rem;"><i class="bi bi-send me-1"></i>Offer</a>
+            </div>
           </div>
-          <a href="{% url 'workspace_offer_create' app.id %}" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold flex-shrink-0" style="font-size: 0.75rem;">
-            <i class="bi bi-send me-1"></i>Offer
-          </a>
+          <div class="collapse mt-2 pt-2 border-top small text-muted" id="appDet{{ forloop.counter }}" style="font-size:0.74rem;">
+            <div><strong>DOB:</strong> {{ app.date_of_birth|default:"—" }} &bull; <strong>Country:</strong> {{ app.country_iso }}</div>
+            {% if app.portfolio_url %}<div><strong>LinkedIn/Portfolio:</strong> <a href="{{ app.portfolio_url }}" target="_blank" rel="noopener">{{ app.portfolio_url }}</a></div>{% endif %}
+            {% if app.resume %}<div><strong>Resume:</strong> <a href="{{ app.resume.url }}" target="_blank" rel="noopener">Open Resume</a></div>{% endif %}
+            {% if app.experience_summary %}<div class="mt-1">{{ app.experience_summary }}</div>{% endif %}
+            <div class="d-flex gap-1 mt-2">
+              <form method="post" class="d-inline">{% csrf_token %}<input type="hidden" name="action" value="set_app_status"><input type="hidden" name="app_id" value="{{ app.id }}"><input type="hidden" name="app_status" value="SHORTLISTED"><button type="submit" class="btn btn-outline-success btn-sm py-0 px-2 rounded-pill" style="font-size:0.7rem;">Shortlist</button></form>
+              <form method="post" class="d-inline">{% csrf_token %}<input type="hidden" name="action" value="set_app_status"><input type="hidden" name="app_id" value="{{ app.id }}"><input type="hidden" name="app_status" value="REJECTED"><button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2 rounded-pill" style="font-size:0.7rem;">Not Shortlisted</button></form>
+            </div>
+          </div>
         </div>
         {% endfor %}
       </div>
@@ -116,10 +166,28 @@
         <i class="bi bi-chevron-down small text-muted"></i>
       </button>
       <div class="collapse show mt-2" id="collapseIssued">
+      <div class="row g-1 mb-2">
+        <div class="col-4">
+          <select id="offStatF" class="form-select form-select-sm">
+            <option value="">All Status</option>
+            <option value="DRAFT">Draft</option>
+            <option value="SENT">Sent</option>
+            <option value="ACCEPTED">Accepted</option>
+            <option value="FAILED">Send Failed</option>
+          </select>
+        </div>
+        <div class="col-4"><input type="date" id="offDateF" class="form-control form-control-sm" title="Filter by Date"></div>
+        <div class="col-4">
+          <select id="offSortF" class="form-select form-select-sm">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+          </select>
+        </div>
+      </div>
       {% if offers %}
-      <div class="d-flex flex-column gap-2">
+      <div id="offList" class="d-flex flex-column gap-2 pe-1" style="max-height:420px;overflow-y:auto;">
         {% for o in offers %}
-        <div class="p-2 p-sm-3 rounded-3 border bg-light-subtle">
+        <div class="off-item p-2 p-sm-3 rounded-3 border bg-light-subtle" data-status="{{ o.status }}" data-date="{{ o.created_at|date:'Y-m-d' }}" data-ts="{{ o.created_at|date:'U' }}">
           <a href="{% url 'workspace_offer_edit' o.id %}" class="text-decoration-none text-dark d-flex justify-content-between align-items-center gap-2">
             <div class="min-w-0 flex-grow-1">
               <div class="fw-bold small text-truncate">{% if o.candidate_name %}{{ o.candidate_name }}{% elif o.application %}{{ o.application.full_name }}{% else %}Candidate{% endif %}</div>
@@ -170,4 +238,30 @@
     </div>
   </div>
 </div>
+<script>
+  function filterSort(listId, itemSel, filters, sortEl) {
+    const list = document.getElementById(listId);
+    if (!list) return;
+    const items = Array.from(list.querySelectorAll(itemSel));
+    items.forEach((el) => {
+      let show = true;
+      for (const [attr, inp] of filters) {
+        if (inp && inp.value && el.dataset[attr] !== inp.value) show = false;
+      }
+      el.classList.toggle('d-none', !show);
+    });
+    if (sortEl) {
+      const mode = sortEl.value;
+      items.sort((a, b) => {
+        if (mode === 'name') return (a.dataset.name || '').localeCompare(b.dataset.name || '');
+        const ta = Number(a.dataset.ts || 0), tb = Number(b.dataset.ts || 0);
+        return mode === 'oldest' ? ta - tb : tb - ta;
+      }).forEach((el) => list.appendChild(el));
+    }
+  }
+  const appFs = [['date', appDateF], ['role', appRoleF], ['gender', appGenF], ['status', appStatF]];
+  [appDateF, appRoleF, appGenF, appStatF, appSortF].forEach((el) => el && el.addEventListener('change', () => filterSort('appList', '.app-item', appFs, appSortF)));
+  const offFs = [['status', offStatF], ['date', offDateF]];
+  [offStatF, offDateF, offSortF].forEach((el) => el && el.addEventListener('change', () => filterSort('offList', '.off-item', offFs, offSortF)));
+</script>
 {% endblock %}
