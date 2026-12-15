@@ -279,7 +279,17 @@ class JobOpening(models.Model):
     """Dynamic career opening managed from Django Admin with Google Jobs JSON-LD SEO."""
     title = models.CharField(max_length=160)
     slug = models.SlugField(unique=True)
-    department = models.CharField(max_length=120, default="Sales & Business Development")
+    department = models.CharField(
+        max_length=120,
+        choices=[
+            ("Sales & Business Development", "Sales & Business Development"),
+            ("Web & Software Development", "Web & Software Development"),
+            ("Design & Creative", "Design & Creative"),
+            ("Marketing & SEO", "Marketing & SEO"),
+            ("Operations & Finance", "Operations & Finance"),
+        ],
+        default="Sales & Business Development",
+    )
     employment_type = models.CharField(max_length=40, default="FULL_TIME")
     work_mode = models.CharField(max_length=80, default="100% Remote / Work From Home")
     location = models.CharField(max_length=120, default="Pan India")
