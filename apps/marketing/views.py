@@ -842,6 +842,14 @@ def job_detail_view(request, slug):
         form = CareerApplicationForm(request.POST, request.FILES, min_age=job.min_age)
         if form.is_valid():
             app = form.save(commit=False)
+            dept_l = (job.department or "").lower()
+            if "sales" not in dept_l:
+                if "design" in dept_l:
+                    app.role_applied = "UI_UX_DESIGNER"
+                elif "marketing" in dept_l or "seo" in dept_l or "growth" in dept_l:
+                    app.role_applied = "GROWTH_SEO"
+                else:
+                    app.role_applied = "PYTHON_DJANGO_DEV"
             app.experience_summary = f"[Applied for: {job.title}] {app.experience_summary}".strip()
             app.save()
             messages.success(request, f"Application submitted for {job.title}! Our team will reach out shortly.")
