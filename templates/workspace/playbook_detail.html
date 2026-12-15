@@ -1,19 +1,57 @@
 {% extends "workspace/base_workspace.html" %}
 {% block workspace_content %}
-<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+<div class="d-flex justify-content-between align-items-center gap-2 mb-2">
   <a href="{% url 'workspace_playbooks' %}" class="small text-decoration-none fw-semibold">
     <i class="bi bi-arrow-left me-1"></i> All Playbooks
   </a>
-  <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1">{{ playbook.title }}</span>
+  <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1">Internal Sales Playbook</span>
 </div>
+
+<div class="rounded-4 p-3 p-sm-4 mb-3 text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);">
+  <div class="d-flex align-items-center gap-2 mb-1">
+    <i class="bi {{ playbook.icon }} text-warning fs-5"></i>
+    <h1 class="h5 fw-bold text-white mb-0">{{ playbook.title }}</h1>
+  </div>
+  <p class="small mb-0" style="color:rgba(255,255,255,0.78);">{{ playbook.subtitle }} &bull; Complete Unabridged Catalogue &amp; Sales Script</p>
+</div>
+
+<div id="pbQuickNav" class="d-flex flex-nowrap overflow-auto gap-2 pb-2 mb-3" style="white-space:nowrap;"></div>
+
 <div class="card border shadow-sm rounded-4 p-3 p-sm-4 bg-white overflow-hidden">
   <style>
-    .vmd-playbook-body table { width: 100%; display: block; overflow-x: auto; border-collapse: collapse; margin-bottom: 1rem; }
-    .vmd-playbook-body th, .vmd-playbook-body td { border: 1px solid #e2e8f0; padding: 6px 10px; font-size: 0.85rem; }
-    .vmd-playbook-body h1, .vmd-playbook-body h2, .vmd-playbook-body h3 { color: #0b1120; margin-top: 1.25rem; }
+    .vmd-playbook-body { font-size: 0.92rem; line-height: 1.65; color: #1e293b; overflow-wrap: anywhere; }
+    .vmd-playbook-body h1 { font-size: 1.35rem; font-weight: 800; color: #0b1120; margin: 1.25rem 0 0.75rem; padding-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0; }
+    .vmd-playbook-body h2 { font-size: 1.12rem; font-weight: 700; color: #0b1120; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #1d4ed8; border-radius: 10px; padding: 10px 14px; margin: 1.4rem 0 0.75rem; }
+    .vmd-playbook-body h3 { font-size: 0.98rem; font-weight: 700; color: #1e3a8a; margin: 1rem 0 0.4rem; }
+    .vmd-playbook-body blockquote { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1d4ed8; border-radius: 10px; padding: 12px 14px; margin: 0.9rem 0; color: #0f172a; }
+    .vmd-playbook-body ul, .vmd-playbook-body ol { padding-left: 1.25rem; margin-bottom: 0.85rem; }
+    .vmd-playbook-body li { margin-bottom: 0.3rem; }
+    .vmd-playbook-body table { width: 100%; display: block; overflow-x: auto; border-collapse: collapse; margin: 1rem 0; border-radius: 10px; }
+    .vmd-playbook-body th { background: #0b1120; color: #ffffff; font-weight: 600; padding: 8px 12px; font-size: 0.82rem; border: 1px solid #1e293b; }
+    .vmd-playbook-body td { border: 1px solid #e2e8f0; padding: 8px 12px; font-size: 0.82rem; background: #ffffff; }
+    .vmd-playbook-body tr:nth-child(even) td { background: #f8fafc; }
+    .vmd-playbook-body hr { border-color: #e2e8f0; margin: 1.25rem 0; }
   </style>
-  <div class="vmd-playbook-body">
+  <div class="vmd-playbook-body" id="pbBody">
     {{ body_html|safe }}
   </div>
 </div>
+
+<script>
+  (function () {
+    const nav = document.getElementById('pbQuickNav');
+    const body = document.getElementById('pbBody');
+    if (!nav || !body) return;
+    body.querySelectorAll('h2').forEach((h, i) => {
+      const id = 'pb-sec-' + i;
+      h.id = id;
+      const a = document.createElement('a');
+      a.href = '#' + id;
+      a.className = 'btn btn-sm btn-outline-primary rounded-pill px-3 flex-shrink-0';
+      a.style.fontSize = '0.75rem';
+      a.textContent = h.textContent.trim().slice(0, 36);
+      nav.appendChild(a);
+    });
+  })();
+</script>
 {% endblock %}
