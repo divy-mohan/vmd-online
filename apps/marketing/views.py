@@ -914,6 +914,21 @@ def health_service_view(request):
     )
 
 
+def realestate_service_view(request):
+    """Dedicated Real Estate (VMD RealEstateOS) services & features page with Hinglish/English toggle."""
+    return render(
+        request,
+        "marketing/service_realestate.html",
+        {
+            "page_title": "Real Estate — VMD RealEstateOS | VMD Online",
+            "meta_description": "Complete Real Estate CRM, Inventory, Site Visits, Broker Portal & Golden WhatsApp AI Chatbot.",
+            "consultation_form": ConsultationEnquiryForm(
+                initial=_enquiry_initial("IN", ConsultationEnquiry.BuyerTrack.GENERAL, "/services/realestate/")
+            ),
+        },
+    )
+
+
 def offer_onboarding_view(request, offer_id):
     """Employee post-offer acceptance & salary payout form."""
     from apps.core.models import SystemAuditLog
