@@ -42,8 +42,14 @@
     const nav = document.getElementById('pbQuickNav');
     const body = document.getElementById('pbBody');
     if (!nav || !body) return;
-    // Hide raw Pandoc/export toolbar & TOC dump if present
+    // Hide raw Pandoc/export toolbar & "On this page" TOC dump if present
     body.querySelectorAll('button, #TOC, nav').forEach((el) => el.classList.add('d-none'));
+    body.querySelectorAll('h2, h3').forEach((h) => {
+      if (h.textContent.trim().toLowerCase().includes('on this page')) {
+        h.classList.add('d-none');
+        if (h.nextElementSibling) h.nextElementSibling.classList.add('d-none');
+      }
+    });
     // Highlight Say: / Problem -> solution: paragraphs as crisp Sales Pitch boxes
     body.querySelectorAll('p').forEach((p) => {
       const txt = p.textContent.trim();
