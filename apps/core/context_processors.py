@@ -113,4 +113,24 @@ def site_context(request):
             "pillars": ["Secure", "Scalable", "Professional", "Future-Ready"],
             "heritage": "Built by IITians — Quality • Trust • Excellence",
         },
+        "pending_offers_count": _pending_offers_count(request),
     }
+
+
+def _pending_offers_count(request) -> int:
+    user = getattr(request, "user", None)
+    if not user or not user.is_authenticated or not getattr(user, "is_staff", False):
+        return 0
+    try:
+        from apps.marketing.models import CareerApplication
+        qs = CareerApplication.objects.filter(offer_letters__isnull=True)
+        if not (user.is_superuser or user.role == "SUPER_ADMIN"):
+            if user.role == "SALES_MANAGER":
+                qs = qs.filter(role_applied__startswith="SALES")
+            elif user.role == "PROJECT_MANAGER":
+                qs = qs.exclude(role_applied__startswith="SALES")
+            else:
+                return 0
+        return qs.count()
+    except Exception:
+        return 0

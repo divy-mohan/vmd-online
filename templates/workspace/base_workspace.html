@@ -48,7 +48,7 @@
         <a href="{% url 'workspace_finance' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Finance</a>
         {% endif %}
         {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'SALES_MANAGER' %}
-        <a href="{% url 'workspace_offers' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Offer Letters</a>
+        <a href="{% url 'workspace_offers' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Offer Letters{% if pending_offers_count %}<span class="badge bg-warning text-dark rounded-pill ms-1" style="font-size:0.7rem;">{{ pending_offers_count }}</span>{% endif %}</a>
         <a href="{% url 'workspace_team' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Team</a>
         {% elif request.user.role == 'SALES_EXECUTIVE' %}
         <a href="{% url 'workspace_team' %}" class="text-white-50 text-decoration-none px-3 py-1 rounded-pill">Sales Manager</a>
@@ -132,7 +132,7 @@
       <a href="{% url 'crm_quotations' %}" class="btn btn-sm text-white text-start rounded-3 px-3 py-2" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);"><i class="bi bi-file-earmark-text me-2 text-info"></i>Quotes</a>
       {% endif %}
       {% if request.user.is_superuser or request.user.role == 'SUPER_ADMIN' or request.user.role == 'SALES_MANAGER' %}
-      <a href="{% url 'workspace_offers' %}" class="btn btn-sm text-white text-start rounded-3 px-3 py-2" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);"><i class="bi bi-file-earmark-check me-2 text-info"></i>Offer Letters</a>
+      <a href="{% url 'workspace_offers' %}" class="btn btn-sm text-white text-start rounded-3 px-3 py-2 d-flex justify-content-between align-items-center" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);"><span><i class="bi bi-file-earmark-check me-2 text-info"></i>Offer Letters</span>{% if pending_offers_count %}<span class="badge bg-warning text-dark rounded-pill">{{ pending_offers_count }}</span>{% endif %}</a>
       <a href="{% url 'workspace_team' %}" class="btn btn-sm text-white text-start rounded-3 px-3 py-2" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);"><i class="bi bi-people me-2 text-info"></i>Team</a>
       {% endif %}
       <a href="{% url 'workspace_targets' %}" class="btn btn-sm text-white text-start rounded-3 px-3 py-2" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);"><i class="bi bi-graph-up-arrow me-2 text-info"></i>Targets</a>
