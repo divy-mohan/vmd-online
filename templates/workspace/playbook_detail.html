@@ -42,6 +42,15 @@
     const nav = document.getElementById('pbQuickNav');
     const body = document.getElementById('pbBody');
     if (!nav || !body) return;
+    // Hide raw Pandoc/export toolbar & TOC dump if present
+    body.querySelectorAll('button, #TOC, nav').forEach((el) => el.classList.add('d-none'));
+    // Highlight Say: / Problem -> solution: paragraphs as crisp Sales Pitch boxes
+    body.querySelectorAll('p').forEach((p) => {
+      const txt = p.textContent.trim();
+      if (/^(Say:|Problem\s*[→>-]+\s*solution:)/i.test(txt)) {
+        p.style.cssText = 'background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid #16a34a;border-radius:10px;padding:10px 14px;color:#14532d;margin:0.65rem 0;';
+      }
+    });
     body.querySelectorAll('h2').forEach((h, i) => {
       const id = 'pb-sec-' + i;
       h.id = id;
