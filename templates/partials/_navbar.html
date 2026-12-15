@@ -34,6 +34,26 @@
                 <i class="bi bi-grid-1x2 text-info mt-1" aria-hidden="true"></i>
                 <span><strong class="d-block">All 6 Service Divisions</strong><span class="vmd-dropdown-sub">Strategy to Managed Services</span></span>
               </a>
+              <a href="{% url 'service_edtech' %}" class="vmd-dropdown-link">
+                <i class="bi bi-mortarboard text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">EdTech (EducationOS)</strong><span class="vmd-dropdown-sub">Schools, Coaching &amp; AI Chatbot</span></span>
+              </a>
+              <a href="{% url 'service_health' %}" class="vmd-dropdown-link">
+                <i class="bi bi-hospital text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">Health (HealthOS)</strong><span class="vmd-dropdown-sub">HMS, UHID &amp; LiveConnect AI</span></span>
+              </a>
+              <a href="{% url 'service_realestate' %}" class="vmd-dropdown-link">
+                <i class="bi bi-buildings text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">Real Estate (RealEstateOS)</strong><span class="vmd-dropdown-sub">CRM, Inventory &amp; WhatsApp AI</span></span>
+              </a>
+              <a href="{% url 'service_commerce' %}" class="vmd-dropdown-link">
+                <i class="bi bi-shop text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">Commerce (CommerceOS)</strong><span class="vmd-dropdown-sub">D2C Storefront &amp; Cart AI</span></span>
+              </a>
+              <a href="{% url 'service_guest_experience' %}" class="vmd-dropdown-link">
+                <i class="bi bi-cup-hot text-info mt-1" aria-hidden="true"></i>
+                <span><strong class="d-block">Guest Experience Suite</strong><span class="vmd-dropdown-sub">StayOS, DineOS, VenueOS &amp; TravelOS</span></span>
+              </a>
               <a href="{% url 'division_detail' 'strategy' %}" class="vmd-dropdown-link">
                 <i class="bi bi-compass text-info mt-1" aria-hidden="true"></i>
                 <span><strong class="d-block">VMD Strategy</strong><span class="vmd-dropdown-sub">Audits, Architecture &amp; Discovery</span></span>
@@ -152,6 +172,11 @@
 
   <div class="vmd-drawer-grid mb-4">
     <a href="{% url 'services_overview' %}" class="vmd-drawer-tile"><i class="bi bi-grid-1x2"></i><span>6 Divisions</span></a>
+    <a href="{% url 'service_edtech' %}" class="vmd-drawer-tile"><i class="bi bi-mortarboard"></i><span>EdTech OS</span></a>
+    <a href="{% url 'service_health' %}" class="vmd-drawer-tile"><i class="bi bi-hospital"></i><span>Health OS</span></a>
+    <a href="{% url 'service_realestate' %}" class="vmd-drawer-tile"><i class="bi bi-buildings"></i><span>RealEstate OS</span></a>
+    <a href="{% url 'service_commerce' %}" class="vmd-drawer-tile"><i class="bi bi-shop"></i><span>Commerce OS</span></a>
+    <a href="{% url 'service_guest_experience' %}" class="vmd-drawer-tile"><i class="bi bi-cup-hot"></i><span>Guest Suite</span></a>
     <a href="{% url 'partnership_whitelabel' %}" class="vmd-drawer-tile"><i class="bi bi-building-check"></i><span>White-Label</span></a>
     <a href="{% url 'dedicated_teams' %}" class="vmd-drawer-tile"><i class="bi bi-people"></i><span>Dedicated Teams</span></a>
     <a href="{% url 'solution_startups' %}" class="vmd-drawer-tile"><i class="bi bi-rocket-takeoff"></i><span>Startup MVPs</span></a>
