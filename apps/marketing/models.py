@@ -279,6 +279,7 @@ class JobOpening(models.Model):
     experience_level = models.CharField(max_length=120, default="Freshers & Experienced")
     salary_display = models.CharField(max_length=120, default="₹20,000 / month + Uncapped Incentives")
     salary_min_inr = models.PositiveIntegerField(default=20000)
+    salary_structure = models.TextField(blank=True, default="", help_text="Detailed salary & incentive structure")
     summary = models.TextField()
     responsibilities = models.TextField(help_text="One item per line")
     solutions_sold = models.TextField(blank=True, help_text="One item per line")
