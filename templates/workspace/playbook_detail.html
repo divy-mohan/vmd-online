@@ -51,6 +51,26 @@
         p.style.cssText = 'background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid #16a34a;border-radius:10px;padding:10px 14px;color:#14532d;margin:0.65rem 0;';
       }
     });
+    function pickIcon(txt) {
+      const t = txt.toLowerCase();
+      if (t.includes('whatsapp')) return 'bi-whatsapp text-success';
+      if (t.includes('golden') || t.includes('liveconnect') || t.includes('ai')) return 'bi-stars text-warning';
+      if (t.includes('hospital') || t.includes('patient') || t.includes('opd') || t.includes('doctor')) return 'bi-hospital text-primary';
+      if (t.includes('school') || t.includes('coaching') || t.includes('student') || t.includes('exam')) return 'bi-mortarboard text-primary';
+      if (t.includes('property') || t.includes('real estate') || t.includes('site visit') || t.includes('builder')) return 'bi-buildings text-primary';
+      if (t.includes('commerce') || t.includes('cart') || t.includes('order') || t.includes('payment') || t.includes('fee')) return 'bi-cash-coin text-primary';
+      if (t.includes('demo') || t.includes('script') || t.includes('objection') || t.includes('close')) return 'bi-mic-fill text-primary';
+      if (t.includes('security') || t.includes('compliance') || t.includes('privacy')) return 'bi-shield-check text-primary';
+      if (t.includes('app') || t.includes('website')) return 'bi-phone text-primary';
+      return 'bi-bookmark-check text-primary';
+    }
+    body.querySelectorAll('h2, h3').forEach((h) => {
+      if (!h.querySelector('i.bi')) {
+        const ic = document.createElement('i');
+        ic.className = `bi ${pickIcon(h.textContent)} me-2`;
+        h.prepend(ic);
+      }
+    });
     body.querySelectorAll('h2').forEach((h, i) => {
       const id = 'pb-sec-' + i;
       h.id = id;
