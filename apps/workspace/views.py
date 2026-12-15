@@ -343,9 +343,9 @@ def _default_offer_body(name: str, address: str, role_title: str, salary_text: s
     )
 
 
-@staff_required
+@role_required(UserRole.SUPER_ADMIN, UserRole.SALES_MANAGER, UserRole.PROJECT_MANAGER)
 def offers_list_view(request):
-    """List career applicants and issued offer letters for Sales Managers / Admins."""
+    """Hierarchy-scoped job applications & offer letters for Managers and Superuser."""
     from apps.marketing.models import CareerApplication
     from .models import EmployeePayoutDetail, OfferLetter
 
@@ -398,8 +398,17 @@ def offers_list_view(request):
                 )
                 return redirect("workspace_offer_edit", offer_id=offer.id)
 
-    applications = CareerApplication.objects.order_by("-created_at")[:100]
-    offers = OfferLetter.objects.select_related("application", "issued_by", "payout_detail").order_by("-created_at")[:50]
+    applications = CareerApplication.objects.order_by("-created_at")
+    offers = OfferLetter.objects.select_related("application", "issued_by", "payout_detail").order_by("-created_at")
+    if not (request.user.is_superuser or request.user.role == UserRole.SUPER_ADMIN):
+        if request.user.role == UserRole.SALES_MANAGER:
+            applications = applications.filter(role_applied__startswith="SALES")
+            offers = offers.filter(issued_by__role__startswith="SALES")
+        elif request.user.role == UserRole.PROJECT_MANAGER:
+            applications = applications.exclude(role_applied__startswith="SALES")
+            offers = offers.filter(issued_by=request.user)
+    applications = applications[:100]
+    offers = offers[:50]
     return render(
         request,
         "workspace/offers_list.html",
