@@ -10,6 +10,7 @@ urlpatterns = [
     path("finance/<uuid:invoice_id>/paid/", views.mark_invoice_paid, name="workspace_mark_paid"),
     path("support/", views.support_desk_view, name="workspace_support"),
     path("offers/", views.offers_list_view, name="workspace_offers"),
+    path("offers/mark-seen/<uuid:app_id>/", views.mark_app_seen_api, name="workspace_mark_app_seen"),
     path("offers/create/<uuid:application_id>/", views.offer_create_view, name="workspace_offer_create"),
     path("offers/<uuid:offer_id>/", views.offer_edit_send_view, name="workspace_offer_edit"),
     path("team/", views.team_view, name="workspace_team"),

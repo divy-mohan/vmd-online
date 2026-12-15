@@ -343,6 +343,16 @@ def _default_offer_body(name: str, address: str, role_title: str, salary_text: s
     )
 
 
+@staff_required
+def mark_app_seen_api(request, app_id):
+    """Mark a CareerApplication as seen when a manager clicks View."""
+    from django.http import JsonResponse
+    from apps.marketing.models import CareerApplication
+
+    CareerApplication.objects.filter(id=app_id, is_seen=False).update(is_seen=True)
+    return JsonResponse({"ok": True})
+
+
 @role_required(UserRole.SUPER_ADMIN, UserRole.SALES_MANAGER, UserRole.PROJECT_MANAGER)
 def offers_list_view(request):
     """Hierarchy-scoped job applications & offer letters for Managers and Superuser."""

@@ -123,7 +123,7 @@ def _pending_offers_count(request) -> int:
         return 0
     try:
         from apps.marketing.models import CareerApplication
-        qs = CareerApplication.objects.filter(offer_letters__isnull=True)
+        qs = CareerApplication.objects.filter(is_seen=False)
         if not (user.is_superuser or user.role == "SUPER_ADMIN"):
             if user.role == "SALES_MANAGER":
                 qs = qs.filter(role_applied__startswith="SALES")

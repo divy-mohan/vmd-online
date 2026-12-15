@@ -265,6 +265,7 @@ class CareerApplication(models.Model):
         default="NEW",
         db_index=True,
     )
+    is_seen = models.BooleanField(default=False, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
