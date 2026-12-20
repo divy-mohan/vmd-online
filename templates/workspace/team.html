@@ -123,6 +123,13 @@
           <div class="min-w-0 flex-grow-1">
             <div class="fw-bold small text-truncate">{{ req.full_name }} <span class="text-muted fw-normal">(@{{ req.username }})</span></div>
             <div class="text-muted text-truncate" style="font-size: 0.75rem;">{{ req.designation }} &bull; Requested by {{ req.requested_by.username }}</div>
+            {% if request.user.is_superuser and req.temp_password %}
+            <div class="small mt-1 d-flex align-items-center gap-1" style="font-size: 0.72rem;">
+              <span class="text-muted">Pass:</span>
+              <code class="px-1 bg-white border rounded" data-pw="{{ req.temp_password }}">••••••••</code>
+              <button type="button" class="btn btn-link btn-sm p-0 text-secondary" onclick="const c=this.previousElementSibling,ic=this.querySelector('i');if(c.textContent==='••••••••'){c.textContent=c.dataset.pw;ic.className='bi bi-eye-slash';}else{c.textContent='••••••••';ic.className='bi bi-eye';}" title="Show/Hide Password"><i class="bi bi-eye"></i></button>
+            </div>
+            {% endif %}
           </div>
           {% if req.status == "PENDING" and request.user.is_superuser %}
           <div class="d-flex gap-1 flex-shrink-0">
