@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Invoice, Project, ProjectMilestone, SupportTicket
+from .models import EmployeeLoginRequest, EmployeePayoutDetail, Invoice, OfferLetter, Project, ProjectMilestone, SalesDiscussion, SalesTarget, SupportTicket
 
 
 @admin.register(Project)
