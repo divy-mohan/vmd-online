@@ -27,3 +27,15 @@ class SupportTicketAdmin(admin.ModelAdmin):
     list_display = ("ticket_number", "organization", "subject", "priority", "status", "created_at")
     list_filter = ("status", "priority")
     search_fields = ("ticket_number", "subject")
+
+
+@admin.register(EmployeeLoginRequest)
+class EmployeeLoginRequestAdmin(admin.ModelAdmin):
+    list_display = ("username", "full_name", "email", "designation", "status", "requested_by", "created_at")
+    list_filter = ("status", "designation")
+
+
+admin.site.register(OfferLetter)
+admin.site.register(EmployeePayoutDetail)
+admin.site.register(SalesTarget)
+admin.site.register(SalesDiscussion)
