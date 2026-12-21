@@ -1,0 +1,130 @@
+    <!-- Plans & Pricing (Lenskart-style 1-shot mobile cards) -->
+    <div id="plans" class="mb-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+          <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold mb-1"><i class="bi bi-hospital me-1"></i>VMD HealthOS Plans</span>
+          <h2 class="h4 fw-bold mb-0">Simple, Transparent Healthcare Pricing</h2>
+          <p class="small text-muted mb-0">ClinicOS, LabOS, HospitalOS &amp; HealthOS Enterprise &mdash; choose the tier that fits your facility.</p>
+        </div>
+        <span class="badge bg-warning-subtle text-dark border border-warning rounded-pill px-3 py-1 fw-semibold"><i class="bi bi-tag-fill text-warning me-1"></i>Limited-Time Launch Offer</span>
+      </div>
+
+      <div class="row g-3">
+        <!-- Essential -->
+        <div class="col-12 col-lg-4">
+          <div class="card h-100 border rounded-4 shadow-sm p-3 p-sm-4 bg-white">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="badge bg-light text-dark border rounded-pill px-2 py-1 small mb-1">Essential</span>
+                <h3 class="h5 fw-bold mb-0">ClinicOS Starter</h3>
+              </div>
+              <i class="bi bi-heart-pulse text-primary fs-4"></i>
+            </div>
+            <p class="small text-muted mb-2">Clinics, doctor practices &amp; small consultation centres</p>
+            <div class="d-flex align-items-baseline gap-2 mb-3">
+              <span class="h3 fw-bold text-primary mb-0">&#8377;30,000</span>
+              <span class="small text-muted text-decoration-line-through">&#8377;50,000</span>
+              <span class="badge bg-success-subtle text-success rounded-pill small">Save &#8377;20,000</span>
+            </div>
+            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Single Location:</strong> Up to 5 Doctors &amp; 10 Staff</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Patients:</strong> Up to 3,000 Patient Profiles</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Website:</strong> Branded Clinic Website + Appointment Form</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>OPD &amp; Billing:</strong> Token Queue, Notes, Rx &amp; Receipts</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Reports:</strong> Daily Collection &amp; Doctor-Wise OPD</li>
+            </ul>
+            <div class="mt-auto d-grid gap-2">
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold" onclick="openHealthPlanModal('Essential', '&#8377;30,000', 'For single-doctor &amp; small clinics', ['Provider-branded responsive healthcare website &amp; custom domain assistance', 'Patient registration, UHID/profile &amp; walk-in/online appointment booking', 'OPD token queue, consultation notes, diagnosis &amp; prescription entry', 'Basic billing, receipts, discount tracking &amp; daily collection report', 'Admin dashboard with doctor-wise OPD &amp; patient summaries', 'Appointment &amp; follow-up reminders (WhatsApp/SMS/email API extra)', 'Capacity: Single location, up to 5 doctors, 10 staff, 3,000 patient profiles'])"><i class="bi bi-list-check me-1"></i>View Details</button>
+              <button type="button" class="btn btn-primary btn-sm rounded-pill fw-semibold" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Get Started</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Growth -->
+        <div class="col-12 col-lg-4">
+          <div class="card h-100 border-2 border-primary rounded-4 shadow p-3 p-sm-4 bg-white position-relative">
+            <span class="badge bg-primary text-white rounded-pill px-3 py-1 position-absolute top-0 end-0 m-3 small fw-semibold"><i class="bi bi-star-fill text-warning me-1"></i>Most Popular</span>
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1 small mb-1">Growth</span>
+                <h3 class="h5 fw-bold mb-0">ClinicOS + LabOS</h3>
+              </div>
+            </div>
+            <p class="small text-muted mb-2">Growing multi-doctor clinics, diagnostic centres &amp; small hospitals</p>
+            <div class="d-flex align-items-baseline gap-2 mb-3">
+              <span class="h3 fw-bold text-primary mb-0">&#8377;40,000</span>
+              <span class="small text-muted text-decoration-line-through">&#8377;60,000</span>
+              <span class="badge bg-success-subtle text-success rounded-pill small">Save &#8377;20,000</span>
+            </div>
+            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Everything in Essential</strong> + Multi-Doctor Workflows</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>LabOS / Diagnostics:</strong> Sample Tracking &amp; Lab Reports</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>LiveConnect AI:</strong> 24/7 Website &amp; WhatsApp Enquiry Bot</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Pharmacy &amp; Inventory:</strong> Stock &amp; Dispensing Basics</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Department Analytics:</strong> OPD, Lab &amp; Revenue Breakdown</li>
+            </ul>
+            <div class="mt-auto d-grid gap-2">
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold" onclick="openHealthPlanModal('Growth', '&#8377;40,000', 'For multi-doctor clinics, labs &amp; small hospitals', ['All Essential modules included', 'Multi-doctor &amp; multi-department OPD scheduling &amp; queue management', 'LabOS diagnostic test booking, sample status &amp; digital report delivery', 'VMD LiveConnect AI assistant for 24/7 website &amp; WhatsApp patient enquiries', 'Pharmacy &amp; basic medical inventory/stock tracking', 'Department-wise revenue, pending payments &amp; collection reports', 'Priority onboarding &amp; staff training'])"><i class="bi bi-list-check me-1"></i>View Details</button>
+              <button type="button" class="btn btn-primary btn-sm rounded-pill fw-semibold" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Book Growth Demo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Elite -->
+        <div class="col-12 col-lg-4">
+          <div class="card h-100 border-0 rounded-4 shadow-sm p-3 p-sm-4 text-white" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="badge bg-warning text-dark rounded-pill px-2 py-1 small fw-bold mb-1">Elite</span>
+                <h3 class="h5 fw-bold text-white mb-0">HospitalOS Enterprise</h3>
+              </div>
+              <i class="bi bi-building-check text-warning fs-4"></i>
+            </div>
+            <p class="small mb-2" style="color:rgba(255,255,255,0.78);">Larger hospitals, multi-department &amp; multi-branch operations</p>
+            <div class="d-flex align-items-baseline gap-2 mb-3">
+              <span class="h3 fw-bold text-warning mb-0">&#8377;1,00,000+</span>
+              <span class="small text-decoration-line-through" style="color:rgba(255,255,255,0.6);">&#8377;1,50,000</span>
+            </div>
+            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Full HospitalOS:</strong> OPD, IPD, Ward &amp; Bed Management</li>
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>OT, ICU &amp; Nursing:</strong> Complete Clinical &amp; EMR/EHR</li>
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Branded Apps:</strong> Android &amp; iOS Patient/Doctor Apps</li>
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Multi-Branch:</strong> Centralised Multi-Location Control</li>
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Custom Integrations:</strong> Tally, Biometrics &amp; Dedicated SLA</li>
+            </ul>
+            <div class="mt-auto d-grid gap-2">
+              <button type="button" class="btn btn-outline-light btn-sm rounded-pill fw-semibold" onclick="openHealthPlanModal('Elite', '&#8377;1,00,000+', 'For full hospitals &amp; multi-branch networks', ['All Growth modules included', 'Complete IPD, ward, bed occupancy &amp; discharge workflow', 'OT, ICU, nursing station &amp; comprehensive EMR/EHR', 'LIMS (Laboratory) &amp; Radiology imaging workflow integration', 'Hospital-branded Android &amp; iOS mobile applications', 'Multi-branch &amp; multi-department centralised management dashboard', 'Custom integrations, data migration &amp; dedicated account manager'])"><i class="bi bi-list-check me-1"></i>View Details</button>
+              <button type="button" class="btn btn-warning text-dark btn-sm rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Request Enterprise Quote</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<div class="modal fade" id="healthPlanDetailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+      <div class="modal-header text-white border-0" style="background:linear-gradient(135deg,#0b1120,#1e3a8a);">
+        <div>
+          <h2 class="modal-title h6 fw-bold mb-0" id="hpmTitle">Plan Details</h2>
+          <div class="small" style="opacity:0.85;" id="hpmSub"></div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-3">
+        <ul class="list-unstyled small d-flex flex-column gap-2 mb-0" id="hpmList"></ul>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold w-100" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Book Demo for This Plan</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  function openHealthPlanModal(name, price, sub, items) {
+    document.getElementById('hpmTitle').textContent = name + ' Plan — ' + price;
+    document.getElementById('hpmSub').textContent = sub;
+    document.getElementById('hpmList').innerHTML = items.map((x) => '<li><i class="bi bi-check-circle-fill text-success me-2"></i>' + x + '</li>').join('');
+    new bootstrap.Modal(document.getElementById('healthPlanDetailModal')).show();
+  }
+</script>
