@@ -1,0 +1,130 @@
+    <!-- Plans & Pricing (Lenskart-style 1-shot mobile cards) -->
+    <div id="plans" class="mb-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+          <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold mb-1"><i class="bi bi-buildings me-1"></i>VMD RealEstate OS Plans</span>
+          <h2 class="h4 fw-bold mb-0">Simple, Transparent Real Estate Pricing</h2>
+          <p class="small text-muted mb-0">Branded property websites, lead pipelines, agent CRM &amp; builder workflows.</p>
+        </div>
+        <span class="badge bg-warning-subtle text-dark border border-warning rounded-pill px-3 py-1 fw-semibold"><i class="bi bi-tag-fill text-warning me-1"></i>Limited-Time Launch Offer</span>
+      </div>
+
+      <div class="row g-3">
+        <!-- Essential -->
+        <div class="col-12 col-lg-4">
+          <div class="card h-100 border rounded-4 shadow-sm p-3 p-sm-4 bg-white">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="badge bg-light text-dark border rounded-pill px-2 py-1 small mb-1">Essential</span>
+                <h3 class="h5 fw-bold mb-0">Broker &amp; Consultant</h3>
+              </div>
+              <i class="bi bi-house-door text-primary fs-4"></i>
+            </div>
+            <p class="small text-muted mb-2">Independent property consultants &amp; small broker offices</p>
+            <div class="d-flex align-items-baseline gap-2 mb-3">
+              <span class="h3 fw-bold text-primary mb-0">&#8377;30,000</span>
+              <span class="small text-muted text-decoration-line-through">&#8377;50,000</span>
+              <span class="badge bg-success-subtle text-success rounded-pill small">Save &#8377;20,000</span>
+            </div>
+            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Website:</strong> Branded Mobile-Responsive Property Site</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Listings:</strong> Property Pages, Categories &amp; Basic Search</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Leads:</strong> Enquiry Forms, Status Tracking &amp; Routing</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Contact:</strong> Click-to-Call &amp; WhatsApp Links</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Admin:</strong> 1 Workspace + Basic SEO &amp; Handover</li>
+            </ul>
+            <div class="mt-auto d-grid gap-2">
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold" onclick="openRePlanModal('Essential', '&#8377;30,000', 'Independent brokers &amp; property consultants', ['Branded, mobile-responsive real-estate website', 'Property listing and detail pages with categories &amp; basic search/filtering', 'Property enquiry forms, lead capture &amp; basic status tracking', 'Click-to-call and WhatsApp contact links', 'Basic admin panel to manage listings &amp; website content', 'Basic SEO-ready page structure, metadata &amp; standard deployment'])"><i class="bi bi-list-check me-1"></i>View Details</button>
+              <button type="button" class="btn btn-primary btn-sm rounded-pill fw-semibold" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Get Started</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Growth -->
+        <div class="col-12 col-lg-4">
+          <div class="card h-100 border-2 border-primary rounded-4 shadow p-3 p-sm-4 bg-white position-relative">
+            <span class="badge bg-primary text-white rounded-pill px-3 py-1 position-absolute top-0 end-0 m-3 small fw-semibold"><i class="bi bi-star-fill text-warning me-1"></i>Most Popular</span>
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1 small mb-1">Growth</span>
+                <h3 class="h5 fw-bold mb-0">Agency &amp; Team CRM</h3>
+              </div>
+            </div>
+            <p class="small text-muted mb-2">Active agencies with multiple agents, listings &amp; regular enquiries</p>
+            <div class="d-flex align-items-baseline gap-2 mb-3">
+              <span class="h3 fw-bold text-primary mb-0">&#8377;40,000</span>
+              <span class="small text-muted text-decoration-line-through">&#8377;60,000</span>
+              <span class="badge bg-success-subtle text-success rounded-pill small">Save &#8377;20,000</span>
+            </div>
+            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Everything in Essential</strong> + Enhanced Search &amp; Gallery</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Lead Pipeline:</strong> Follow-up Notes, Reminders &amp; History</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Team CRM:</strong> Agent Accounts, Role Access &amp; Lead Assignment</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Property Status:</strong> Available, Sold, Rented &amp; Under Offer</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Dashboard:</strong> Listings &amp; Leads Summary + Team Onboarding</li>
+            </ul>
+            <div class="mt-auto d-grid gap-2">
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold" onclick="openRePlanModal('Growth', '&#8377;40,000', 'Active agencies with multiple agents &amp; regular enquiries', ['All Essential features included', 'Enhanced property search, filtering &amp; rich image galleries', 'Property status management (Available, Sold, Rented, Under Offer)', 'Lead &amp; enquiry management dashboard with status pipeline &amp; follow-up notes', 'Agent/team user accounts with role-based access &amp; lead assignment', 'Customer enquiry history, reminders &amp; team onboarding'])"><i class="bi bi-list-check me-1"></i>View Details</button>
+              <button type="button" class="btn btn-primary btn-sm rounded-pill fw-semibold" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Book Growth Demo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Elite -->
+        <div class="col-12 col-lg-4">
+          <div class="card h-100 border-0 rounded-4 shadow-sm p-3 p-sm-4 text-white" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="badge bg-warning text-dark rounded-pill px-2 py-1 small fw-bold mb-1">Elite</span>
+                <h3 class="h5 fw-bold text-white mb-0">Builder &amp; Enterprise</h3>
+              </div>
+              <i class="bi bi-building-check text-warning fs-4"></i>
+            </div>
+            <p class="small mb-2" style="color:rgba(255,255,255,0.78);">Builders, larger brokerages, multi-branch &amp; tailored workflows</p>
+            <div class="d-flex align-items-baseline gap-2 mb-3">
+              <span class="h3 fw-bold text-warning mb-0">&#8377;1,00,000+</span>
+              <span class="small text-decoration-line-through" style="color:rgba(255,255,255,0.6);">&#8377;1,50,000</span>
+            </div>
+            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Everything in Growth</strong> + Custom Scoped Modules</li>
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Multi-Branch:</strong> Project-Wise &amp; Branch Controls</li>
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>WhatsApp AI:</strong> Automated Lead Qualification &amp; Site Visits</li>
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Custom Workflows:</strong> Tailored CRM, Reporting &amp; Portals</li>
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Dedicated Support:</strong> Priority Implementation &amp; SLA</li>
+            </ul>
+            <div class="mt-auto d-grid gap-2">
+              <button type="button" class="btn btn-outline-light btn-sm rounded-pill fw-semibold" onclick="openRePlanModal('Elite', '&#8377;1,00,000+', 'Builders, larger brokerages &amp; multi-branch teams', ['All Growth features included', 'Multi-branch / multi-project management &amp; role hierarchies', 'Custom CRM pipelines, site-visit scheduling &amp; tailored workflows', 'WhatsApp AI lead qualification &amp; automated follow-up (API charges extra)', 'Custom integrations, data migration &amp; dedicated onboarding support'])"><i class="bi bi-list-check me-1"></i>View Details</button>
+              <button type="button" class="btn btn-warning text-dark btn-sm rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Request Enterprise Quote</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<div class="modal fade" id="rePlanDetailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+      <div class="modal-header text-white border-0" style="background:linear-gradient(135deg,#0b1120,#1e3a8a);">
+        <div>
+          <h2 class="modal-title h6 fw-bold mb-0" id="repmTitle">Plan Details</h2>
+          <div class="small" style="opacity:0.85;" id="repmSub"></div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-3">
+        <ul class="list-unstyled small d-flex flex-column gap-2 mb-0" id="repmList"></ul>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold w-100" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Book Demo for This Plan</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  function openRePlanModal(name, price, sub, items) {
+    document.getElementById('repmTitle').textContent = name + ' Plan — ' + price;
+    document.getElementById('repmSub').textContent = sub;
+    document.getElementById('repmList').innerHTML = items.map((x) => '<li><i class="bi bi-check-circle-fill text-success me-2"></i>' + x + '</li>').join('');
+    new bootstrap.Modal(document.getElementById('rePlanDetailModal')).show();
+  }
+</script>
