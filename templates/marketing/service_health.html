@@ -1,150 +1,130 @@
 {% extends "base.html" %}
+{% block extra_head %}
+<title>VMD HealthOS | Hospital Management Software, ClinicOS, LabOS &amp; LiveConnect AI — Vedmata Web Designing</title>
+<meta name="description" content="VMD HealthOS is an all-in-one Hospital Management System (HMS), ClinicOS, LabOS, and WhatsApp LiveConnect AI platform for hospitals, clinics, and diagnostic centres in India." />
+<meta name="keywords" content="Hospital Management Software India, Clinic Management System, LabOS LIMS, OPD IPD Software, UHID Patient Portal, WhatsApp Healthcare Automation, VMD HealthOS, Vedmata Web Designing" />
+<link rel="canonical" href="https://vmdonline.in/services/health/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Vedmata Web Designing (VMD)" />
+<meta property="og:title" content="VMD HealthOS — Connected Hospital, Clinic &amp; Diagnostic Management Platform" />
+<meta property="og:description" content="Unify your hospital website, OPD/IPD, UHID, LabOS, Pharmacy, Billing, Android/iOS Apps, and 24/7 WhatsApp LiveConnect AI in one branded platform." />
+<meta property="og:url" content="https://vmdonline.in/services/health/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="VMD HealthOS — Hospital &amp; Clinic Management Platform" />
+<meta name="twitter:description" content="All-in-one HMS, ClinicOS, LabOS, Billing, Patient Apps &amp; LiveConnect AI for modern healthcare providers." />
+{% endblock %}
+
 {% block content %}
 <section class="vmd-hero">
   <div class="container">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-      <span class="vmd-eyebrow mb-0">Services &bull; Health Category</span>
+      <span class="vmd-eyebrow mb-0">Healthcare Solutions &bull; VMD HealthOS</span>
       <div class="btn-group btn-group-sm" role="group" aria-label="Language toggle">
         <button type="button" id="btnHinglish" class="btn btn-warning text-dark fw-semibold rounded-start-pill px-3" onclick="setLang('hi')">Hinglish</button>
         <button type="button" id="btnEnglish" class="btn btn-outline-light fw-semibold rounded-end-pill px-3" onclick="setLang('en')">English</button>
       </div>
     </div>
-    <h1 class="vmd-h1 text-white mb-2">VMD HealthOS</h1>
-    <p class="vmd-hero-lead mb-0 lang-hi">Hospitals aur clinics ke operations ko patient ke digital journey se jodne wala complete system — HMS, Website, Apps, WhatsApp aur LiveConnect AI.</p>
-    <p class="vmd-hero-lead mb-0 lang-en d-none">Connect hospital operations with the patient's digital journey through Hospital Management Software, website, Android/iOS apps, WhatsApp, and LiveConnect AI.</p>
+    <h1 class="vmd-h1 text-white mb-2">VMD HealthOS — Connected Hospital &amp; Clinic Platform</h1>
+    <p class="vmd-hero-lead mb-0 lang-hi">Hospitals, clinics aur diagnostic centres ke operations ko patient ke digital journey se jodne wala complete system — HMS, Website, Apps, WhatsApp aur LiveConnect AI.</p>
+    <p class="vmd-hero-lead mb-0 lang-en d-none">Connect your hospital, clinic, or diagnostic centre operations with the complete patient digital journey — HMS, Website, Android/iOS Apps, WhatsApp, and LiveConnect AI.</p>
   </div>
 </section>
 
 <section class="vmd-section">
   <div class="container">
     {% include "marketing/_health_plans.html" %}
+
     <!-- Golden Feature: LiveConnect AI -->
-    <div class="p-3 p-sm-4 rounded-4 mb-4 text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);border:2px solid #f59e0b;">
+    <div class="p-3 p-sm-4 rounded-4 mb-5 text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);border:2px solid #f59e0b;">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
         <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-bold"><i class="bi bi-stars me-1"></i>Golden Feature &bull; VMD LiveConnect AI</span>
-        <span class="small text-white-50">24/7 Patient Assistant</span>
+        <span class="small text-white-50">24/7 Patient Engagement &amp; Enquiry Routing</span>
       </div>
       <h2 class="h4 fw-bold text-white mb-2">LiveConnect AI &amp; WhatsApp HealthConnect</h2>
       <p class="small mb-2 lang-hi" style="color:rgba(255,255,255,0.88);">
         Patients WhatsApp ya website se 24/7 doctor availability dekh sakte hain, diagnostic test &amp; appointment request bhej sakte hain aur automated confirmation/reminders paa sakte hain — bina reception staff par extra load daale.
       </p>
       <p class="small mb-2 lang-en d-none" style="color:rgba(255,255,255,0.88);">
-        Patients can check doctor availability, book appointments or diagnostic tests, and receive automated confirmations &amp; reminders 24/7 via WhatsApp or your website.
+        Patients can check doctor availability, submit appointment or diagnostic test requests, and receive automated confirmations and reminders 24/7 via WhatsApp or your website — with seamless human handoff to your reception team.
       </p>
       <div class="d-flex flex-wrap gap-2 mt-2">
         <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-whatsapp me-1 text-success"></i>WhatsApp HealthConnect</span>
-        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-calendar2-check me-1 text-warning"></i>Appointment Booking</span>
-        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-bell me-1 text-info"></i>Automated Reminders</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-calendar2-check me-1 text-warning"></i>24/7 Appointment Requests</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-person-check me-1 text-info"></i>Instant Staff Handoff</span>
       </div>
     </div>
 
-    <!-- Subheading: Complete Hospital Feature Catalogue -->
-    <div class="mb-3">
-      <h2 class="h4 fw-bold mb-1"><i class="bi bi-grid-1x2-fill text-primary me-2"></i>Complete Hospital Feature Catalogue</h2>
-      <p class="small text-muted mb-0 lang-hi">Hospital management ke har department ke liye ek central, role-based digital platform.</p>
-      <p class="small text-muted mb-0 lang-en d-none">One central, role-based digital platform built for every hospital department.</p>
-    </div>
+    <!-- Client-Facing Platform Capabilities -->
+    <div class="mb-5">
+      <div class="mb-4">
+        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold mb-1"><i class="bi bi-grid-1x2 me-1"></i>Modular Healthcare Suite</span>
+        <h2 class="h4 fw-bold mb-1">Everything Your Healthcare Facility Needs in One System</h2>
+        <p class="small text-muted mb-0">Built for single-doctor clinics, polyclinics, diagnostic laboratories, nursing homes, and multi-branch hospitals.</p>
+      </div>
 
-    <div class="row g-3">
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-hospital text-primary me-1"></i>Hospital Administration</h3>
-          <p class="small text-muted mb-0 lang-hi">Central dashboard par aaj ke appointments, OPD/IPD overview, bed occupancy, multi-branch aur revenue reports.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Central dashboard for daily appointments, OPD/IPD overview, bed occupancy, and collection summaries.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-person-vcard text-primary me-1"></i>Patient Registration &amp; UHID</h3>
-          <p class="small text-muted mb-0 lang-hi">Har patient ka Unique Hospital ID (UHID), duplicate check, visit history aur report attachments.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Unique Hospital ID (UHID), duplicate checks, returning patient lookup, and report attachments.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-calendar-check text-primary me-1"></i>Appointment &amp; Token Queue</h3>
-          <p class="small text-muted mb-0 lang-hi">Reception, website aur app booking, doctor-wise token queue, rescheduling aur no-show reports.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Reception, website &amp; app booking, doctor-wise token queue, rescheduling, and no-show reports.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-clipboard2-pulse text-primary me-1"></i>OPD, IPD &amp; Nursing Care</h3>
-          <p class="small text-muted mb-0 lang-hi">Doctor-wise OPD queue, IPD admissions, ward/bed allocation, nursing vitals aur discharge summary.</p>
-          <p class="small text-muted mb-0 lang-en d-none">OPD queues, IPD admissions, ward/bed management, nursing care charts, and discharge summaries.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-file-medical text-primary me-1"></i>Doctor Portal &amp; EMR/EHR</h3>
-          <p class="small text-muted mb-0 lang-hi">Digital prescriptions, clinical notes, patient medical history (EMR/EHR) aur lab/radiology reports.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Digital prescriptions, clinical notes, complete EMR/EHR history, and integrated diagnostic reports.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-eyedropper text-primary me-1"></i>Lab (LIMS) &amp; Radiology</h3>
-          <p class="small text-muted mb-0 lang-hi">Sample tracking, test reporting, radiology/imaging records aur digital report delivery.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Sample tracking, lab test reporting, radiology/imaging records, and digital report delivery.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-capsule text-primary me-1"></i>Pharmacy &amp; Inventory</h3>
-          <p class="small text-muted mb-0 lang-hi">Medicine stock, batch/expiry alerts, pharmacy billing aur hospital consumables inventory.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Medicine stock, batch/expiry alerts, pharmacy billing, and hospital consumables inventory.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-receipt text-primary me-1"></i>Billing, OT/ICU &amp; HR</h3>
-          <p class="small text-muted mb-0 lang-hi">OPD/IPD billing, OT/ICU scheduling, staff shifts/HR aur daily collection summaries.</p>
-          <p class="small text-muted mb-0 lang-en d-none">OPD/IPD billing, OT/ICU workflows, staff HR/shifts, and daily collection summaries.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-phone-fill text-primary me-1"></i>Hospital Website &amp; Apps</h3>
-          <p class="small text-muted mb-0 lang-hi">SEO-ready hospital website aur Android/iOS apps jahan se patients directly connect kar sakein.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Official SEO-ready hospital website and Android/iOS apps for seamless patient access.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section 3: Sales Executive Playbook (What to Say) -->
-    <div class="mt-4 pt-3 border-top">
-      <h2 class="h4 fw-bold mb-1"><i class="bi bi-mic-fill text-primary me-2"></i>Sales Executive Playbook (What to Say)</h2>
-      <p class="small text-muted mb-3 lang-hi">Hospital management se baat karne, workflow samajhne aur LiveConnect AI demo dene ka script.</p>
-      <p class="small text-muted mb-3 lang-en d-none">Consultant script for speaking with hospital management, identifying bottlenecks, and pitching LiveConnect AI.</p>
       <div class="row g-3">
-        <div class="col-12 col-md-4">
-          <div class="vmd-card h-100 p-3">
-            <h3 class="h6 fw-bold mb-1">1. Opening &amp; Discovery</h3>
-            <p class="small text-muted mb-0 lang-hi">"Sir/Ma'am, jab purana patient wapas aata hai to file dhoondhne mein time lagta hai? UHID digital profile se staff 2 second mein record nikaal sakta hai."</p>
-            <p class="small text-muted mb-0 lang-en d-none">"When a returning patient arrives, does finding old files take time? With UHID digital profiles, staff pull records in 2 seconds."</p>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-globe2 text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Healthcare Website &amp; Digital Presence</h3>
+            </div>
+            <p class="small text-muted mb-0">Provider-branded responsive website with doctor profiles, department pages, timings, facilities, online appointment forms, and SEO-ready structure.</p>
           </div>
         </div>
-        <div class="col-12 col-md-4">
-          <div class="vmd-card h-100 p-3">
-            <h3 class="h6 fw-bold mb-1">2. Golden Pitch (LiveConnect AI)</h3>
-            <p class="small text-muted mb-0 lang-hi">"Patient WhatsApp par doctor timing dekh kar appointment book kar sakta hai aur automated reminder se no-show kam hote hain."</p>
-            <p class="small text-muted mb-0 lang-en d-none">"Patients check doctor availability and book appointments on WhatsApp, while automated reminders cut down no-shows."</p>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-person-vcard text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Patient Registration, UHID &amp; OPD</h3>
+            </div>
+            <p class="small text-muted mb-0">Unique Hospital Identification Number (UHID), walk-in and online appointment scheduling, OPD token queues, consultation notes, and prescription records.</p>
           </div>
         </div>
-        <div class="col-12 col-md-4">
-          <div class="vmd-card h-100 p-3">
-            <h3 class="h6 fw-bold mb-1">3. Objection &amp; Soft Close</h3>
-            <p class="small text-muted mb-0 lang-hi">"Har department ka role-based access alag rahega. Chaliye 15 minute ka live demo schedule karte hain."</p>
-            <p class="small text-muted mb-0 lang-en d-none">"Every department gets strict role-based access. Let's schedule a 15-minute live walkthrough for your team."</p>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-hospital text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">IPD, Ward, Bed &amp; OT/ICU</h3>
+            </div>
+            <p class="small text-muted mb-0">Complete inpatient admissions, real-time bed and ward occupancy tracking, nursing station workflows, discharge summaries, and OT/ICU coordination.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-eyedropper text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">LabOS (LIMS) &amp; Radiology</h3>
+            </div>
+            <p class="small text-muted mb-0">Diagnostic test booking, sample collection tracking, lab report generation, digital report delivery to patients, and radiology workflow integration.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-capsule text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Pharmacy, Inventory &amp; Billing</h3>
+            </div>
+            <p class="small text-muted mb-0">OPD/IPD billing, printable &amp; downloadable receipts, pending payment tracking, daily collection reports, and pharmacy stock management.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-phone text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Android/iOS Apps &amp; Admin Analytics</h3>
+            </div>
+            <p class="small text-muted mb-0">Branded patient and doctor mobile apps alongside a central management dashboard for department-wise activity, revenue, and multi-branch control.</p>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="mt-4 text-center">
-      <button type="button" class="vmd-btn vmd-btn-primary" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">
-        Book VMD HealthOS Demo <i class="bi bi-arrow-right ms-1"></i>
-      </button>
+    <!-- CTA Banner -->
+    <div class="rounded-4 p-4 text-center bg-light border">
+      <h2 class="h5 fw-bold mb-1">Ready to Digitise Your Clinic, Lab, or Hospital?</h2>
+      <p class="small text-muted mb-3">Book a personalised 15-minute walkthrough of VMD HealthOS tailored to your facility's workflow.</p>
+      <button type="button" class="btn btn-primary rounded-pill px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Book Free HealthOS Demo</button>
     </div>
   </div>
 </section>
