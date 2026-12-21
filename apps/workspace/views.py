@@ -1049,7 +1049,7 @@ def playbooks_view(request, slug=None):
         {"slug": "edtech", "title": "VMD EducationOS", "subtitle": "Schools, Coaching & LMS", "icon": "bi-mortarboard", "html_file": "idea/VMD_EducationOS_Complete_Feature_Catalogue_and_Sales_Playbook.html", "template": "marketing/service_edtech.html"},
         {"slug": "health", "title": "VMD HealthOS", "subtitle": "Hospitals, UHID & LiveConnect AI", "icon": "bi-hospital", "html_file": "idea/VMD_HealthOS_LiveConnect_Sales_Presentation_Playbook.html", "template": "marketing/service_health.html"},
         {"slug": "realestate", "title": "VMD RealEstateOS", "subtitle": "Builders, CRM & WhatsApp AI", "icon": "bi-buildings", "html_file": "idea/VMD_RealEstateOS_Complete_Features_Golden_WhatsApp_AI_Sales_Playbook.html", "template": "marketing/service_realestate.html"},
-        {"slug": "commerce", "title": "VMD CommerceOS", "subtitle": "D2C Storefront & Cart AI", "icon": "bi-shop", "html_file": "idea/VMD_CommerceOS_Complete_Features_Golden_AI_WhatsApp_Sales_Playbook.html", "template": "marketing/service_commerce.html"},
+        {"slug": "commerce", "title": "VMD E-Commerce OS", "subtitle": "D2C Storefront & Cart AI", "icon": "bi-shop", "html_file": "idea/VMD_CommerceOS_Complete_Features_Golden_AI_WhatsApp_Sales_Playbook.html", "template": "marketing/service_commerce.html"},
         {"slug": "guest-experience", "title": "Guest Experience Suite", "subtitle": "StayOS, DineOS, VenueOS, TravelOS", "icon": "bi-cup-hot", "html_file": "idea/VMD_Guest_Experience_and_Operations_Suite_Complete_Catalogue_and_Sales_Playbook.html", "template": "marketing/service_guest_experience.html"},
     ]
     active = next((p for p in playbooks if p["slug"] == slug), None)
