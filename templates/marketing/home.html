@@ -275,7 +275,7 @@
   <div class="container position-relative" style="z-index:1;">
     <div class="row g-5 align-items-start">
       <div class="col-lg-5 vmd-reveal vmd-sticky-col">
-        <span class="vmd-eyebrow mb-3">6 Integrated Divisions</span>
+        <span class="vmd-eyebrow mb-3">5 Industry OS Platforms</span>
         <h2 class="vmd-h2 vmd-display-xl mb-4">Everything Required to Build, <span class="vmd-pencil-wrap">Launch<svg class="vmd-pencil-svg" viewBox="0 0 240 20" fill="none" aria-hidden="true">
               <path class="vmd-pencil-path" d="M4 11 Q 120 4 236 10" stroke="#2563EB" stroke-width="3"
                 stroke-linecap="round" />
@@ -293,16 +293,46 @@
 
       <div class="col-lg-7 vmd-reveal">
         <div class="vmd-editorial-list">
-          {% for div in divisions %}
-          <a href="{% url 'division_detail' div.slug %}" class="vmd-editorial-row">
-            <span class="vmd-mono small text-primary fw-bold">0{{ forloop.counter }}</span>
+          <a href="{% url 'service_edtech' %}" class="vmd-editorial-row">
+            <span class="vmd-mono small text-primary fw-bold">01</span>
             <div class="flex-grow-1">
-              <strong class="d-block h5 mb-1" style="color: #0B1228;">{{ div.name }}</strong>
-              <span class="small vmd-muted d-block">{{ div.short_summary|truncatewords:18 }}</span>
+              <strong class="d-flex align-items-center gap-2 h5 mb-1" style="color: #0B1228;"><i class="bi bi-mortarboard text-primary"></i> VMD EduCore OS</strong>
+              <span class="small vmd-muted d-block">School ERP, Coaching Management, LMS, Fee &amp; Exam Portal, Mobile Apps &amp; LiveConnect AI.</span>
             </div>
             <span class="vmd-arrow-circle" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
           </a>
-          {% endfor %}
+          <a href="{% url 'service_health' %}" class="vmd-editorial-row">
+            <span class="vmd-mono small text-primary fw-bold">02</span>
+            <div class="flex-grow-1">
+              <strong class="d-flex align-items-center gap-2 h5 mb-1" style="color: #0B1228;"><i class="bi bi-hospital text-primary"></i> VMD HealthOS</strong>
+              <span class="small vmd-muted d-block">ClinicOS, LabOS &amp; HospitalOS — UHID, OPD/IPD, Billing, Patient Apps &amp; LiveConnect AI.</span>
+            </div>
+            <span class="vmd-arrow-circle" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+          </a>
+          <a href="{% url 'service_realestate' %}" class="vmd-editorial-row">
+            <span class="vmd-mono small text-primary fw-bold">03</span>
+            <div class="flex-grow-1">
+              <strong class="d-flex align-items-center gap-2 h5 mb-1" style="color: #0B1228;"><i class="bi bi-buildings text-primary"></i> VMD RealEstate OS</strong>
+              <span class="small vmd-muted d-block">Branded Property Website, Smart Search, Agent CRM, Site-Visit Pipeline &amp; WhatsApp AI.</span>
+            </div>
+            <span class="vmd-arrow-circle" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+          </a>
+          <a href="{% url 'service_commerce' %}" class="vmd-editorial-row">
+            <span class="vmd-mono small text-primary fw-bold">04</span>
+            <div class="flex-grow-1">
+              <strong class="d-flex align-items-center gap-2 h5 mb-1" style="color: #0B1228;"><i class="bi bi-shop text-primary"></i> VMD E-Commerce OS</strong>
+              <span class="small vmd-muted d-block">Branded D2C Online Store, Catalog, Cart, Checkout, Payments, Shipping &amp; WhatsApp Cart AI.</span>
+            </div>
+            <span class="vmd-arrow-circle" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+          </a>
+          <a href="{% url 'service_guest_experience' %}" class="vmd-editorial-row">
+            <span class="vmd-mono small text-primary fw-bold">05</span>
+            <div class="flex-grow-1">
+              <strong class="d-flex align-items-center gap-2 h5 mb-1" style="color: #0B1228;"><i class="bi bi-cup-hot text-primary"></i> VMD Guest Experience Suite</strong>
+              <span class="small vmd-muted d-block">StayOS, DineOS, VenueOS, TravelOS &amp; ExperienceOS — connected booking &amp; guest operations.</span>
+            </div>
+            <span class="vmd-arrow-circle" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+          </a>
         </div>
       </div>
     </div>
@@ -430,51 +460,17 @@
           goals.</p>
       </div>
       <ul class="vmd-industry-list">
-        <li>
-          <a href="/services/edtech/" class="text-decoration-none text-reset d-block w-100">
-            <div class="d-flex align-items-center gap-2 mb-1">
-              <span class="vmd-industry-icon flex-shrink-0"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
-              <strong class="mb-0">VMD EduCore OS (EdTech)</strong>
-            </div>
-            <small class="d-block text-muted">School ERP, Coaching CRM, LMS, Fees &amp; Mobile Apps</small>
-          </a>
-        </li>
-        <li>
-          <a href="/services/health/" class="text-decoration-none text-reset d-block w-100">
-            <div class="d-flex align-items-center gap-2 mb-1">
-              <span class="vmd-industry-icon flex-shrink-0"><i class="bi bi-hospital" aria-hidden="true"></i></span>
-              <strong class="mb-0">VMD HealthOS (Healthcare)</strong>
-            </div>
-            <small class="d-block text-muted">ClinicOS, LabOS, HospitalOS, UHID &amp; LiveConnect AI</small>
-          </a>
-        </li>
-        <li>
-          <a href="/services/realestate/" class="text-decoration-none text-reset d-block w-100">
-            <div class="d-flex align-items-center gap-2 mb-1">
-              <span class="vmd-industry-icon flex-shrink-0"><i class="bi bi-buildings" aria-hidden="true"></i></span>
-              <strong class="mb-0">VMD RealEstate OS</strong>
-            </div>
-            <small class="d-block text-muted">Property Website, Agent CRM &amp; WhatsApp AI</small>
-          </a>
-        </li>
-        <li>
-          <a href="/services/commerce/" class="text-decoration-none text-reset d-block w-100">
-            <div class="d-flex align-items-center gap-2 mb-1">
-              <span class="vmd-industry-icon flex-shrink-0"><i class="bi bi-shop" aria-hidden="true"></i></span>
-              <strong class="mb-0">VMD E-Commerce OS</strong>
-            </div>
-            <small class="d-block text-muted">Branded D2C Storefront, Orders, Payments &amp; Cart AI</small>
-          </a>
-        </li>
-        <li>
-          <a href="/services/guest-experience/" class="text-decoration-none text-reset d-block w-100">
-            <div class="d-flex align-items-center gap-2 mb-1">
-              <span class="vmd-industry-icon flex-shrink-0"><i class="bi bi-cup-hot" aria-hidden="true"></i></span>
-              <strong class="mb-0">Guest Experience Suite</strong>
-            </div>
-            <small class="d-block text-muted">StayOS, DineOS, VenueOS, TravelOS &amp; ExperienceOS</small>
-          </a>
-        </li>
+        <li><span class="vmd-industry-icon"><i class="bi bi-mortarboard"
+              aria-hidden="true"></i></span><span><strong>Education &amp; EdTech</strong><small>EduCore OS (Website +
+              Admissions + Fees + Parent Portal)</small></span></li>
+        <li><span class="vmd-industry-icon"><i class="bi bi-hospital"
+              aria-hidden="true"></i></span><span><strong>Healthcare &amp; Clinics</strong><small>CareFlow OS (OPD
+              Scheduling, Records &amp; Billing)</small></span></li>
+        <li><span class="vmd-industry-icon"><i class="bi bi-building" aria-hidden="true"></i></span><span><strong>Real
+              Estate &amp; Advisory</strong><small>Fast property showcases &amp; WhatsApp routing</small></span></li>
+        <li><span class="vmd-industry-icon"><i class="bi bi-briefcase"
+              aria-hidden="true"></i></span><span><strong>Digital Agencies</strong><small>Confidential white-label
+              engineering pods</small></span></li>
       </ul>
       <a class="vmd-arch-link" href="{% url 'industries' %}">Explore Vertical Solutions <span>&rarr;</span></a>
       <div class="vmd-stack-art" aria-hidden="true"><i class="layer"></i><i class="layer"></i><i class="layer"></i>
