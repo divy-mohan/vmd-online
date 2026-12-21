@@ -274,6 +274,7 @@ class SalesDiscussion(models.Model):
     """Focused client discussion & deal tracker for Software Sales Executives."""
 
     class Status(models.TextChoices):
+        LEAD_CREATED = "LEAD_CREATED", "Lead Created"
         AGREED_SERVICE = "AGREED_SERVICE", "Agreed to Take Service"
         MEETING_DEMO = "MEETING_DEMO", "Meeting Scheduled for Demo"
         DEAL_SIGNED = "DEAL_SIGNED", "Deal Signed"
