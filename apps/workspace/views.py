@@ -942,6 +942,11 @@ def discussions_view(request):
     is_manager = request.user.is_superuser or request.user.role in (UserRole.SUPER_ADMIN, UserRole.SALES_MANAGER)
     if request.method == "POST":
         action = request.POST.get("action", "create")
+        if action == "delete_discussion" and request.user.is_superuser:
+            d = get_object_or_404(SalesDiscussion, id=request.POST.get("discussion_id"))
+            d.delete()
+            messages.info(request, "Discussion deleted.")
+            return redirect("workspace_discussions")
         if action == "update_status":
             d = get_object_or_404(SalesDiscussion, id=request.POST.get("discussion_id"))
             if d.executive_id == request.user.id or is_manager:

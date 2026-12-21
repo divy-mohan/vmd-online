@@ -124,6 +124,14 @@
               <button type="submit" class="btn btn-outline-primary btn-sm py-0 px-2 rounded-pill" style="font-size:0.7rem;">Update</button>
             </form>
             {% endif %}
+            {% if request.user.is_superuser %}
+            <form method="post" class="d-inline">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="delete_discussion">
+              <input type="hidden" name="discussion_id" value="{{ d.id }}">
+              <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2 rounded-pill" style="font-size:0.7rem;" title="Delete"><i class="bi bi-trash"></i></button>
+            </form>
+            {% endif %}
             {% if is_manager and d.status != 'PAYMENT_DONE' %}
             <form method="post" class="d-inline">
               {% csrf_token %}
