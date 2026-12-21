@@ -17,109 +17,7 @@
 
 <section class="vmd-section">
   <div class="container">
-    <!-- Plans & Pricing (Lenskart-style 1-shot mobile cards) -->
-    <div class="mb-4 pb-3 border-bottom">
-      <div class="text-center mb-3">
-        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 mb-1">Transparent Pricing</span>
-        <h2 class="h4 fw-bold mb-1"><i class="bi bi-tags-fill text-primary me-2"></i>VMD EduCore OS Plans</h2>
-        <p class="small text-muted mb-0 lang-hi">Har plan mein full core education platform included hai — apne institute ke size ke hisaab se chunein.</p>
-        <p class="small text-muted mb-0 lang-en d-none">Every plan includes the full core education platform — choose based on your institute's scale.</p>
-      </div>
-      <div class="row g-3">
-        <!-- Essential -->
-        <div class="col-12 col-lg-4">
-          <div class="vmd-card h-100 p-3 p-sm-4 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-              <h3 class="h5 fw-bold mb-0">Essential</h3>
-              <span class="badge bg-light text-secondary border">Starter</span>
-            </div>
-            <div class="mb-2">
-              <span class="text-muted text-decoration-line-through small me-1">₹50,000</span>
-              <span class="h4 fw-bold text-primary mb-0">₹30,000</span>
-            </div>
-            <p class="small text-muted mb-2">Small coaching institutes, new academies &amp; schools.</p>
-            <div class="d-flex flex-wrap gap-1 mb-3">
-              <span class="badge bg-success-subtle text-success border"><i class="bi bi-people me-1"></i>Unlimited Students (Offer)</span>
-              <span class="badge bg-success-subtle text-success border"><i class="bi bi-person-badge me-1"></i>Unlimited Staff</span>
-              <span class="badge bg-light text-dark border"><i class="bi bi-hdd me-1 text-primary"></i>25 GB</span>
-            </div>
-            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3 flex-grow-1">
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Institute Website, CMS &amp; 1 Branded Email</li>
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Courses, Batches, Tests, DPP &amp; Fees</li>
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Basic Automation &amp; AI (300 Doubts/mo)</li>
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Monthly Creative Support (5 creatives)</li>
-              <li class="text-muted"><i class="bi bi-x-circle me-2"></i>Branded Android App &amp; Parent Dashboard</li>
-            </ul>
-            <div class="d-flex gap-2">
-              <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold w-50" onclick="openPlanModal('Essential', '₹30,000', 'Unlimited Students & Staff (Offer) • 25 GB Storage', ['Unlimited Students & Unlimited Staff Logins (Offer)', 'Institute website, custom domain, CMS & 1 branded email', 'Student profiles, courses, batches, lectures, PDFs & homework', 'Online MCQ tests, DPP, auto-evaluation & ranks', 'Fee records, receipts & basic reminders', 'Basic Python automation & student inactivity alerts', 'Monthly AI: 300 doubts, 100 question-gen, 50 DPP-gen', 'Monthly Creative: 2 banners, 2 social posts, 1 admission creative', 'Not included: Branded Android App, Parent Dashboard, Multi-branch'])">View Details</button>
-              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold w-50" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Choose</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Growth -->
-        <div class="col-12 col-lg-4">
-          <div class="vmd-card h-100 p-3 p-sm-4 d-flex flex-column border-primary" style="border-width:2px!important;">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-              <h3 class="h5 fw-bold mb-0">Growth</h3>
-              <span class="badge bg-warning text-dark fw-bold"><i class="bi bi-star-fill me-1"></i>Most Popular</span>
-            </div>
-            <div class="mb-2">
-              <span class="text-muted text-decoration-line-through small me-1">₹60,000</span>
-              <span class="h4 fw-bold text-primary mb-0">₹40,000</span>
-            </div>
-            <p class="small text-muted mb-2">Growing institutes wanting automation &amp; branded app.</p>
-            <div class="d-flex flex-wrap gap-1 mb-3">
-              <span class="badge bg-success-subtle text-success border"><i class="bi bi-people me-1"></i>Unlimited Students (Offer)</span>
-              <span class="badge bg-success-subtle text-success border"><i class="bi bi-person-badge me-1"></i>Unlimited Staff</span>
-              <span class="badge bg-light text-dark border"><i class="bi bi-hdd me-1 text-primary"></i>100 GB</span>
-            </div>
-            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3 flex-grow-1">
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Everything in Essential + <strong>Branded Android App</strong></li>
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Parent Dashboard, Online Classes &amp; Admission CRM</li>
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Advanced Automation &amp; AI (1,500 Doubts/mo)</li>
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Monthly Creative Support (16 creatives)</li>
-              <li class="text-muted"><i class="bi bi-x-circle me-2"></i>Multi-Branch Head-Office &amp; iOS App</li>
-            </ul>
-            <div class="d-flex gap-2">
-              <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold w-50" onclick="openPlanModal('Growth', '₹40,000', 'Unlimited Students & Staff (Offer) • 100 GB Storage', ['Everything in Essential Plan (Unlimited Students & Staff)', 'Branded Android App + Push Notifications + Play Store assistance', 'Parent Dashboard & progress reports', 'Advanced Test Series, Analytics & Multiple Paper Versions', 'Admission CRM & automated enquiry follow-ups', 'Teacher activity reports, online class integration & AI study planner', 'Monthly AI: 1,500 doubts, 500 question-gen, 250 DPP-gen', 'Monthly Creative: 8 banners, 4 social, 2 admission, 1 poster, 1 test template', 'Not included: Multi-branch Head-Office, iOS App'])">View Details</button>
-              <button type="button" class="btn btn-primary btn-sm rounded-pill fw-semibold w-50" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Choose</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Elite -->
-        <div class="col-12 col-lg-4">
-          <div class="vmd-card h-100 p-3 p-sm-4 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-              <h3 class="h5 fw-bold mb-0">Elite</h3>
-              <span class="badge bg-dark text-white">Enterprise</span>
-            </div>
-            <div class="mb-2">
-              <span class="text-muted text-decoration-line-through small me-1">₹1,50,000</span>
-              <span class="h4 fw-bold text-primary mb-0">₹1,00,000+</span>
-            </div>
-            <p class="small text-muted mb-2">Multi-branch institutions, chains &amp; franchises.</p>
-            <div class="d-flex flex-wrap gap-1 mb-3">
-              <span class="badge bg-light text-dark border"><i class="bi bi-diagram-3 me-1 text-primary"></i>Multi-Branch</span>
-              <span class="badge bg-light text-dark border"><i class="bi bi-cpu me-1 text-primary"></i>Custom AI</span>
-              <span class="badge bg-light text-dark border"><i class="bi bi-shield-check me-1 text-primary"></i>Priority SLA</span>
-            </div>
-            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3 flex-grow-1">
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Everything in Growth + <strong>Head-Office Dashboard</strong></li>
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>AI Institute Knowledge Base &amp; Custom Reports</li>
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Optional iOS App &amp; Custom Enterprise Workflows</li>
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Dedicated Implementation &amp; Priority SLA</li>
-            </ul>
-            <div class="d-flex gap-2">
-              <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold w-50" onclick="openPlanModal('Elite', '₹1,00,000+', 'Multi-Branch • Custom Capacity • Priority SLA', ['Everything in Growth Plan', 'Multi-Branch Management & Head-Office Dashboard', 'AI Institute Knowledge Base & Custom AI Reports', 'Optional iOS App (scoped separately)', 'Custom Enterprise Workflows & Integrations', 'Dedicated Implementation & Priority SLA'])">View Details</button>
-              <button type="button" class="btn btn-dark btn-sm rounded-pill fw-semibold w-50" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Choose</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
+    {% include "marketing/_edtech_plans.html" %}
     <!-- Golden Feature: VMD LiveConnect -->
     <div class="p-3 p-sm-4 rounded-4 mb-4 text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);border:2px solid #f59e0b;">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
@@ -251,33 +149,7 @@
   </div>
 </section>
 
-<div class="modal fade" id="planDetailModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-      <div class="modal-header text-white border-0" style="background:linear-gradient(135deg,#0b1120,#1e3a8a);">
-        <div>
-          <h2 class="modal-title h6 fw-bold mb-0" id="pmTitle">Plan Details</h2>
-          <div class="small" style="opacity:0.85;" id="pmSub"></div>
-        </div>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body p-3">
-        <ul class="list-unstyled small d-flex flex-column gap-2 mb-0" id="pmList"></ul>
-      </div>
-      <div class="modal-footer border-0 pt-0">
-        <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold w-100" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Book Demo for This Plan</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script>
-  function openPlanModal(name, price, sub, items) {
-    document.getElementById('pmTitle').textContent = `${name} Plan — ${price}`;
-    document.getElementById('pmSub').textContent = sub;
-    document.getElementById('pmList').innerHTML = items.map((x) => `<li><i class="bi bi-check-circle-fill text-success me-2"></i>${x}</li>`).join('');
-    new bootstrap.Modal(document.getElementById('planDetailModal')).show();
-  }
   function setLang(lang) {
     const isHi = lang === 'hi';
     document.querySelectorAll('.lang-hi').forEach((el) => el.classList.toggle('d-none', !isHi));
