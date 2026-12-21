@@ -942,6 +942,25 @@ def discussions_view(request):
     is_manager = request.user.is_superuser or request.user.role in (UserRole.SUPER_ADMIN, UserRole.SALES_MANAGER)
     if request.method == "POST":
         action = request.POST.get("action", "create")
+        if action == "update_status":
+            d = get_object_or_404(SalesDiscussion, id=request.POST.get("discussion_id"))
+            if d.executive_id == request.user.id or is_manager:
+                new_st = (request.POST.get("status") or d.status).strip()
+                if new_st == SalesDiscussion.Status.PAYMENT_DONE and not is_manager:
+                    messages.error(request, "Only Sales Manager or Superuser can mark Payment Done.")
+                else:
+                    d.status = new_st
+                    d.save(update_fields=["status"])
+                    SystemAuditLog.objects.create(
+                        actor=request.user,
+                        action_type="DISCUSSION_STATUS_UPDATED",
+                        target_model="SalesDiscussion",
+                        target_id=str(d.id),
+                        summary=f"Updated {d.client_name} status to {d.get_status_display()}",
+                        ip_address=request.META.get("REMOTE_ADDR"),
+                    )
+                    messages.success(request, f"Status updated for {d.client_name}.")
+            return redirect("workspace_discussions")
         if action == "mark_payment_done" and is_manager:
             d = get_object_or_404(SalesDiscussion, id=request.POST.get("discussion_id"))
             d.status = SalesDiscussion.Status.PAYMENT_DONE
