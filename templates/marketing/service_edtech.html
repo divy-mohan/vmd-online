@@ -140,7 +140,10 @@
               <li class="text-muted"><i class="bi bi-x-circle me-2"></i>Branded Android / iOS App</li>
               <li class="text-muted"><i class="bi bi-x-circle me-2"></i>Multi-Branch &amp; Head-Office</li>
             </ul>
-            <button type="button" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold w-100" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Choose Essential</button>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold w-50" onclick="openPlanModal('Essential', '₹30,000', 'Small coaching institutes & new academies', ['Institute-branded website with custom domain & SEO', 'Student registration, batch/subject/teacher assignment', 'Recorded lectures, PDF notes & homework', 'Chapter-wise & full-syllabus MCQ tests + DPP', 'Fee records, receipts & basic admission CRM', 'Basic teacher tracking, Python automation & AI summaries', 'WhatsApp integration & Standard support'])">Details</button>
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold w-50" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Choose</button>
+            </div>
           </div>
         </div>
 
@@ -165,7 +168,10 @@
               <li class="text-muted"><i class="bi bi-x-circle me-2"></i>iOS App Option</li>
               <li class="text-muted"><i class="bi bi-x-circle me-2"></i>Multi-Branch &amp; Head-Office</li>
             </ul>
-            <button type="button" class="btn btn-primary btn-sm rounded-pill fw-semibold w-100" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Choose Growth</button>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold w-50" onclick="openPlanModal('Growth', '₹40,000', 'Growing coaching centres & schools', ['Everything in Essential Plan', 'Parent Dashboard & Parent Communication', 'Advanced Test Series, Analytics & Multiple Paper Versions', 'Online Class Integration & AI Study Planner', 'Branded Android App for Students/Parents', 'Advanced Admission CRM & Teacher Activity Tracking', 'Advanced Python Automation & Priority Support'])">Details</button>
+              <button type="button" class="btn btn-primary btn-sm rounded-pill fw-semibold w-50" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Choose</button>
+            </div>
           </div>
         </div>
 
@@ -188,7 +194,10 @@
               <li><i class="bi bi-check-circle-fill text-success me-2"></i>Optional iOS App &amp; Custom Workflows</li>
               <li><i class="bi bi-check-circle-fill text-success me-2"></i>Dedicated Implementation &amp; Priority SLA</li>
             </ul>
-            <button type="button" class="btn btn-outline-dark btn-sm rounded-pill fw-semibold w-100" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Choose Elite</button>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold w-50" onclick="openPlanModal('Elite', '₹1,00,000+', 'Multi-branch institutions & franchises', ['Everything in Growth Plan', 'Multi-Branch Management & Head-Office Dashboard', 'AI Institute Knowledge Base & Custom AI Reports', 'Optional iOS App (scoped separately)', 'Custom Enterprise Workflows & Integrations', 'Dedicated Implementation & Priority SLA'])">Details</button>
+              <button type="button" class="btn btn-dark btn-sm rounded-pill fw-semibold w-50" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Choose</button>
+            </div>
           </div>
         </div>
       </div>
@@ -232,7 +241,33 @@
   </div>
 </section>
 
+<div class="modal fade" id="planDetailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+      <div class="modal-header text-white border-0" style="background:linear-gradient(135deg,#0b1120,#1e3a8a);">
+        <div>
+          <h2 class="modal-title h6 fw-bold mb-0" id="pmTitle">Plan Details</h2>
+          <div class="small" style="opacity:0.85;" id="pmSub"></div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-3">
+        <ul class="list-unstyled small d-flex flex-column gap-2 mb-0" id="pmList"></ul>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold w-100" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Book Demo for This Plan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
+  function openPlanModal(name, price, sub, items) {
+    document.getElementById('pmTitle').textContent = `${name} Plan — ${price}`;
+    document.getElementById('pmSub').textContent = sub;
+    document.getElementById('pmList').innerHTML = items.map((x) => `<li><i class="bi bi-check-circle-fill text-success me-2"></i>${x}</li>`).join('');
+    new bootstrap.Modal(document.getElementById('planDetailModal')).show();
+  }
   function setLang(lang) {
     const isHi = lang === 'hi';
     document.querySelectorAll('.lang-hi').forEach((el) => el.classList.toggle('d-none', !isHi));
