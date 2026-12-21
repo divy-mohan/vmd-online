@@ -1,150 +1,130 @@
 {% extends "base.html" %}
+{% block extra_head %}
+<title>VMD EduCore OS | School ERP, Coaching Management, LMS &amp; LiveConnect AI — Vedmata Web Designing</title>
+<meta name="description" content="VMD EduCore OS is an all-in-one School Management System, Coaching Institute ERP, LMS, Fee &amp; Exam Portal, Parent/Student Apps, and WhatsApp LiveConnect AI." />
+<meta name="keywords" content="School Management Software India, Coaching Institute ERP, Education LMS Platform, Fee Management Software, Parent Student App, VMD EduCore OS, Vedmata Web Designing" />
+<link rel="canonical" href="https://vmdonline.in/services/edtech/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Vedmata Web Designing (VMD)" />
+<meta property="og:title" content="VMD EduCore OS — Complete School, Coaching &amp; LMS Platform" />
+<meta property="og:description" content="Unify Admissions, Attendance, Fee Collection, Online Exams, LMS, Parent/Student Mobile Apps, and 24/7 LiveConnect AI in one branded platform." />
+<meta property="og:url" content="https://vmdonline.in/services/edtech/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="VMD EduCore OS — School &amp; Coaching Management Platform" />
+<meta name="twitter:description" content="All-in-one School ERP, Coaching CRM, LMS, Fee Automation, Mobile Apps &amp; LiveConnect AI." />
+{% endblock %}
+
 {% block content %}
 <section class="vmd-hero">
   <div class="container">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-      <span class="vmd-eyebrow mb-0">Services &bull; EdTech Category</span>
+      <span class="vmd-eyebrow mb-0">EdTech Solutions &bull; VMD EduCore OS</span>
       <div class="btn-group btn-group-sm" role="group" aria-label="Language toggle">
         <button type="button" id="btnHinglish" class="btn btn-warning text-dark fw-semibold rounded-start-pill px-3" onclick="setLang('hi')">Hinglish</button>
         <button type="button" id="btnEnglish" class="btn btn-outline-light fw-semibold rounded-end-pill px-3" onclick="setLang('en')">English</button>
       </div>
     </div>
-    <h1 class="vmd-h1 text-white mb-2">VMD EducationOS</h1>
-    <p class="vmd-hero-lead mb-0 lang-hi">School, coaching institute, college aur training centre ke complete operations ko ek integrated digital ecosystem mein manage karne ka platform.</p>
-    <p class="vmd-hero-lead mb-0 lang-en d-none">A complete digital operating system to manage daily academic, admission, fee, and communication workflows for educational institutions.</p>
+    <h1 class="vmd-h1 text-white mb-2">VMD EduCore OS — School, Coaching &amp; LMS Platform</h1>
+    <p class="vmd-hero-lead mb-0 lang-hi">Schools, coaching institutes, colleges aur training centres ke liye complete digital ecosystem — ERP, LMS, Fee, Exams, Mobile Apps aur LiveConnect AI.</p>
+    <p class="vmd-hero-lead mb-0 lang-en d-none">A complete digital operating system for schools, coaching institutes, colleges, and training centres — ERP, LMS, Fees, Exams, Mobile Apps, and LiveConnect AI.</p>
   </div>
 </section>
 
 <section class="vmd-section">
   <div class="container">
     {% include "marketing/_edtech_plans.html" %}
+
     <!-- Golden Feature: VMD LiveConnect -->
-    <div class="p-3 p-sm-4 rounded-4 mb-4 text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);border:2px solid #f59e0b;">
+    <div class="p-3 p-sm-4 rounded-4 mb-5 text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);border:2px solid #f59e0b;">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-        <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-bold"><i class="bi bi-stars me-1"></i>Golden Feature &bull; VMD LiveConnect AI</span>
-        <span class="small text-white-50">24/7 Automated Assistant</span>
+        <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-bold"><i class="bi bi-stars me-1"></i>Golden Feature &bull; VMD LiveConnect</span>
+        <span class="small text-white-50">24/7 Admission &amp; Student Support AI</span>
       </div>
-      <h2 class="h4 fw-bold text-white mb-2">Smart Institution Chatbot (Website + WhatsApp)</h2>
+      <h2 class="h4 fw-bold text-white mb-2">LiveConnect AI &amp; WhatsApp EducationConnect</h2>
       <p class="small mb-2 lang-hi" style="color:rgba(255,255,255,0.88);">
-        Parents aur students ke har sawaal (fees, admission dates, courses, timings) ka 24/7 instant jawab — bina kisi manual staff ke. Chatbot automatically admission leads capture karta hai, counsellor ko context deta hai aur fee reminders bhejta hai.
+        Parents aur students website ya WhatsApp par 24/7 courses, fees aur admission details pooch sakte hain — aur counsellors ko har enquiry ka instant notification milta hai.
       </p>
       <p class="small mb-2 lang-en d-none" style="color:rgba(255,255,255,0.88);">
-        24/7 instant answers for parent and student queries (fees, admissions, courses, timings) without manual staff intervention. Automatically captures admission leads, briefs counsellors, and sends fee reminders.
+        Parents and students can ask about courses, batches, fees, and admissions 24/7 on your website or WhatsApp — with instant enquiry routing and human counsellor handoff.
       </p>
       <div class="d-flex flex-wrap gap-2 mt-2">
-        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-whatsapp me-1 text-success"></i>WhatsApp Integrated</span>
-        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-funnel me-1 text-warning"></i>Auto Lead Capture</span>
-        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-bell me-1 text-info"></i>Fee &amp; Notice Alerts</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-whatsapp me-1 text-success"></i>WhatsApp Automation</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-mortarboard me-1 text-warning"></i>Admission CRM</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-robot me-1 text-info"></i>AI Doubt &amp; FAQ Support</span>
       </div>
     </div>
 
-    <!-- Subheading: Complete Feature Catalogue -->
-    <div class="mb-3">
-      <h2 class="h4 fw-bold mb-1"><i class="bi bi-grid-1x2-fill text-primary me-2"></i>Complete Feature Catalogue</h2>
-      <p class="small text-muted mb-0 lang-hi">Ek connected platform jahan Admin, Teachers, Students aur Parents apne role ke hisaab se kaam kar sakte hain.</p>
-      <p class="small text-muted mb-0 lang-en d-none">One connected platform where Admins, Teachers, Students, and Parents access role-based workflows.</p>
-    </div>
+    <!-- Client-Facing Platform Capabilities -->
+    <div class="mb-5">
+      <div class="mb-4">
+        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold mb-1"><i class="bi bi-grid-1x2 me-1"></i>Complete EdTech Suite</span>
+        <h2 class="h4 fw-bold mb-1">Everything Your Institution Needs in One Platform</h2>
+        <p class="small text-muted mb-0">Designed for K-12 schools, coaching institutes, colleges, and multi-branch education groups.</p>
+      </div>
 
-    <div class="row g-3">
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-building-gear text-primary me-1"></i>School ERP &amp; Admin Portal</h3>
-          <p class="small text-muted mb-0 lang-hi">Classes, sections, timetable, attendance, certificates, staff records aur central management reports ek hi dashboard se.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Classes, sections, timetables, attendance, certificates, staff records, and executive reports in one dashboard.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-journal-code text-primary me-1"></i>Coaching &amp; Batch Management</h3>
-          <p class="small text-muted mb-0 lang-hi">Batches, faculty scheduling, test series, demo classes, rank lists aur student performance tracking.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Batch scheduling, faculty allocation, test series, demo classes, rank lists, and performance tracking.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-laptop text-primary me-1"></i>Learning Management (LMS)</h3>
-          <p class="small text-muted mb-0 lang-hi">Recorded lectures, PDF notes, assignments, live class links aur chapter-wise progress tracking.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Recorded lectures, PDF notes, assignments, live class integration, and chapter-wise progress tracking.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-clipboard-check text-primary me-1"></i>Exams &amp; Assessments</h3>
-          <p class="small text-muted mb-0 lang-hi">Online/offline exams, question banks, auto-grading, report cards aur admit card generation.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Online/offline exams, question banks, auto-grading, digital report cards, and admit card generation.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-cash-coin text-primary me-1"></i>Fee, Payments &amp; Accounts</h3>
-          <p class="small text-muted mb-0 lang-hi">Installment plans, online UPI/card fee payment, auto-receipts, late-fee rules aur pending dues alerts.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Installment plans, online UPI/card fee collection, instant receipts, late-fee rules, and dues alerts.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-funnel-fill text-primary me-1"></i>Admission CRM &amp; Enquiries</h3>
-          <p class="small text-muted mb-0 lang-hi">Website, WhatsApp aur walk-in enquiries ka follow-up, counsellor assignment aur admission conversion.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Track website, WhatsApp, and walk-in enquiries, counsellor follow-ups, and admission conversions.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-mortarboard-fill text-primary me-1"></i>Parent, Student &amp; Teacher Portals</h3>
-          <p class="small text-muted mb-0 lang-hi">Parents ke liye attendance/fees; Students ke liye notes/results; Teachers ke liye attendance aur marks entry.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Dedicated portals for Parents (attendance/fees), Students (notes/results), and Teachers (attendance/marks).</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-bus-front text-primary me-1"></i>Library, Transport &amp; Hostel</h3>
-          <p class="small text-muted mb-0 lang-hi">Book issue/return, bus routes &amp; stops, hostel room allocation, mess aur campus inventory management.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Library issue/return, transport routes, hostel room allocation, and campus inventory management.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-phone-fill text-primary me-1"></i>Website, Android &amp; iOS Apps</h3>
-          <p class="small text-muted mb-0 lang-hi">SEO-ready institution website aur dedicated Android/iOS apps with multi-branch &amp; role-based security.</p>
-          <p class="small text-muted mb-0 lang-en d-none">SEO-ready institution website and Android/iOS apps with multi-branch support and role-based security.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section 3: Sales Executive Playbook (What to Say) -->
-    <div class="mt-4 pt-3 border-top">
-      <h2 class="h4 fw-bold mb-1"><i class="bi bi-mic-fill text-primary me-2"></i>Sales Executive Playbook (What to Say)</h2>
-      <p class="small text-muted mb-3 lang-hi">Customer se baat karne, problems samajhne, demo dene aur objections handle karne ka practical script.</p>
-      <p class="small text-muted mb-3 lang-en d-none">Practical script for opening conversations, discovering pain points, running demos, and handling objections.</p>
       <div class="row g-3">
-        <div class="col-12 col-md-4">
-          <div class="vmd-card h-100 p-3">
-            <h3 class="h6 fw-bold mb-1">1. Opening &amp; Discovery</h3>
-            <p class="small text-muted mb-0 lang-hi">"Sir/Ma'am, abhi admission enquiries, fees aur attendance ke liye alag-alag registers ya Excel use hote hain? Humara EducationOS sabko ek jagah connect karta hai."</p>
-            <p class="small text-muted mb-0 lang-en d-none">"Do you currently use separate registers or Excel sheets for admissions, fees, and attendance? EducationOS unifies everything in one place."</p>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-building-check text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">School &amp; Coaching ERP</h3>
+            </div>
+            <p class="small text-muted mb-0">Student admissions, batch/class management, attendance tracking, timetable scheduling, staff roles, and multi-branch control.</p>
           </div>
         </div>
-        <div class="col-12 col-md-4">
-          <div class="vmd-card h-100 p-3">
-            <h3 class="h6 fw-bold mb-1">2. Golden Pitch (LiveConnect)</h3>
-            <p class="small text-muted mb-0 lang-hi">"Raat ko 10 baje bhi agar parent fee ya course poochhe, to WhatsApp &amp; Website AI Chatbot turant jawab dekar lead save kar leta hai."</p>
-            <p class="small text-muted mb-0 lang-en d-none">"Even at 10 PM, if a parent asks about fees or courses, the AI Chatbot replies instantly on WhatsApp/Website and captures the lead."</p>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-laptop text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">LMS, Courses &amp; Live Classes</h3>
+            </div>
+            <p class="small text-muted mb-0">Upload recorded lectures, study materials, assignments, and conduct live classes with progress tracking for every student.</p>
           </div>
         </div>
-        <div class="col-12 col-md-4">
-          <div class="vmd-card h-100 p-3">
-            <h3 class="h6 fw-bold mb-1">3. Objection &amp; Soft Close</h3>
-            <p class="small text-muted mb-0 lang-hi">"Staff ko training humari team degi. Aap 15-minute live demo dekhein, phir apne institute ke hisaab se decide karein."</p>
-            <p class="small text-muted mb-0 lang-en d-none">"Our team handles full staff onboarding. Let's do a 15-minute live demo tailored to your institute's workflow."</p>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-clipboard2-check text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Online Exams &amp; Report Cards</h3>
+            </div>
+            <p class="small text-muted mb-0">MCQ &amp; subjective test engine, automated grading, rank lists, OMR/marksheet generation, and instant performance analytics.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-cash-coin text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Fee Management &amp; Receipts</h3>
+            </div>
+            <p class="small text-muted mb-0">Installment plans, online fee collection, automated due reminders, GST/non-GST receipts, and daily collection reports.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-phone text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Branded Android &amp; iOS Apps</h3>
+            </div>
+            <p class="small text-muted mb-0">Dedicated mobile apps for Students, Parents, and Teachers under your institution's own brand name and logo.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-bus-front text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Transport, Hostel &amp; Library</h3>
+            </div>
+            <p class="small text-muted mb-0">Optional campus modules for bus route tracking, hostel room allocation, library issue/return, and inventory management.</p>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="mt-4 text-center">
-      <button type="button" class="vmd-btn vmd-btn-primary" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">
-        Book VMD EducationOS Demo <i class="bi bi-arrow-right ms-1"></i>
-      </button>
+    <!-- CTA Banner -->
+    <div class="rounded-4 p-4 text-center bg-light border">
+      <h2 class="h5 fw-bold mb-1">Ready to Digitise Your School or Coaching Institute?</h2>
+      <p class="small text-muted mb-3">Book a free 15-minute demo of VMD EduCore OS tailored to your institution's workflow.</p>
+      <button type="button" class="btn btn-primary rounded-pill px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Book Free EduCore OS Demo</button>
     </div>
   </div>
 </section>
