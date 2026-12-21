@@ -1,0 +1,130 @@
+    <!-- Plans & Pricing (Lenskart-style 1-shot mobile cards) -->
+    <div id="plans" class="mb-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+          <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold mb-1"><i class="bi bi-cup-hot me-1"></i>VMD Guest Experience &amp; Operations Suite</span>
+          <h2 class="h4 fw-bold mb-0">Simple, Transparent Hospitality &amp; Travel Pricing</h2>
+          <p class="small text-muted mb-0">StayOS, DineOS, VenueOS, TravelOS, ExperienceOS &amp; GroupOS &mdash; choose your edition &amp; tier.</p>
+        </div>
+        <span class="badge bg-warning-subtle text-dark border border-warning rounded-pill px-3 py-1 fw-semibold"><i class="bi bi-tag-fill text-warning me-1"></i>Limited-Time Launch Offer</span>
+      </div>
+
+      <div class="row g-3">
+        <!-- Essential -->
+        <div class="col-12 col-lg-4">
+          <div class="card h-100 border rounded-4 shadow-sm p-3 p-sm-4 bg-white">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="badge bg-light text-dark border rounded-pill px-2 py-1 small mb-1">Essential</span>
+                <h3 class="h5 fw-bold mb-0">Single-Location Starter</h3>
+              </div>
+              <i class="bi bi-calendar2-check text-primary fs-4"></i>
+            </div>
+            <p class="small text-muted mb-2">Small single-location operator needing online presence &amp; booking enquiries</p>
+            <div class="d-flex align-items-baseline gap-2 mb-3">
+              <span class="h3 fw-bold text-primary mb-0">&#8377;30,000</span>
+              <span class="small text-muted text-decoration-line-through">&#8377;50,000</span>
+              <span class="badge bg-success-subtle text-success rounded-pill small">Save &#8377;20,000</span>
+            </div>
+            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Website:</strong> Branded Responsive Site + Custom Domain</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Edition Pages:</strong> Rooms / Menu / Venue / Tour / Activity</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Enquiries:</strong> Booking Request Form &amp; Customer Records</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Admin:</strong> Standard Dashboard &amp; Manual Status Updates</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Scope:</strong> 1 Location + Basic Reports &amp; Handover</li>
+            </ul>
+            <div class="mt-auto d-grid gap-2">
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold" onclick="openGuestPlanModal('Essential', '&#8377;30,000', 'Small single-location hospitality &amp; travel operators', ['Responsive branded website with custom-domain connection', 'Edition-specific service pages (StayOS rooms, DineOS menu, VenueOS packages, TravelOS tours, ExperienceOS activities)', 'Basic enquiry capture, customer records &amp; manual status updates', 'Basic email notification setup &amp; standard admin dashboard', 'Basic reports for enquiries/requests &amp; initial handover walkthrough'])"><i class="bi bi-list-check me-1"></i>View Details</button>
+              <button type="button" class="btn btn-primary btn-sm rounded-pill fw-semibold" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Get Started</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Growth -->
+        <div class="col-12 col-lg-4">
+          <div class="card h-100 border-2 border-primary rounded-4 shadow p-3 p-sm-4 bg-white position-relative">
+            <span class="badge bg-primary text-white rounded-pill px-3 py-1 position-absolute top-0 end-0 m-3 small fw-semibold"><i class="bi bi-star-fill text-warning me-1"></i>Most Popular</span>
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1 small mb-1">Growth</span>
+                <h3 class="h5 fw-bold mb-0">Operations &amp; CRM</h3>
+              </div>
+            </div>
+            <p class="small text-muted mb-2">Growing single-location business needing stronger booking &amp; staff workflows</p>
+            <div class="d-flex align-items-baseline gap-2 mb-3">
+              <span class="h3 fw-bold text-primary mb-0">&#8377;40,000</span>
+              <span class="small text-muted text-decoration-line-through">&#8377;60,000</span>
+              <span class="badge bg-success-subtle text-success rounded-pill small">Save &#8377;20,000</span>
+            </div>
+            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Everything in Essential</strong> + Availability Calendar</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Workflows:</strong> Booking, Order or Event Pipeline</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Staff &amp; CRM:</strong> Role Permissions, Notes &amp; Reminders</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Payments:</strong> Deposit Tracking or 1 Payment Gateway</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Reports:</strong> Operational Reports &amp; Staff Training</li>
+            </ul>
+            <div class="mt-auto d-grid gap-2">
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold" onclick="openGuestPlanModal('Growth', '&#8377;40,000', 'Growing single-location hospitality &amp; travel businesses', ['All Essential features included', 'Complete edition-specific booking, order or event workflow + availability calendar', 'Staff accounts with role permissions &amp; customer CRM with notes/reminders', 'Deposit/payment status recording or 1 agreed payment gateway integration', 'Admin-managed offers/packages, import/export &amp; detailed operational reports', 'Staff training, launch assistance &amp; 1 agreed integration/automation'])"><i class="bi bi-list-check me-1"></i>View Details</button>
+              <button type="button" class="btn btn-primary btn-sm rounded-pill fw-semibold" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Book Growth Demo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Elite -->
+        <div class="col-12 col-lg-4">
+          <div class="card h-100 border-0 rounded-4 shadow-sm p-3 p-sm-4 text-white" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="badge bg-warning text-dark rounded-pill px-2 py-1 small fw-bold mb-1">Elite</span>
+                <h3 class="h5 fw-bold text-white mb-0">GroupOS &amp; Custom</h3>
+              </div>
+              <i class="bi bi-building-check text-warning fs-4"></i>
+            </div>
+            <p class="small mb-2" style="color:rgba(255,255,255,0.78);">Multi-property, multi-outlet &amp; custom-scoped operations</p>
+            <div class="d-flex align-items-baseline gap-2 mb-3">
+              <span class="h3 fw-bold text-warning mb-0">&#8377;1,00,000+</span>
+              <span class="small text-decoration-line-through" style="color:rgba(255,255,255,0.6);">&#8377;1,50,000</span>
+            </div>
+            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Everything in Growth</strong> + Custom Scoped Modules</li>
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>GroupOS:</strong> Multi-Property, Multi-Outlet &amp; Multi-Venue</li>
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Automation:</strong> WhatsApp AI Concierge &amp; Reminders</li>
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Integrations:</strong> Custom APIs, Migration &amp; Workflows</li>
+              <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Dedicated Support:</strong> Priority Implementation &amp; SLA</li>
+            </ul>
+            <div class="mt-auto d-grid gap-2">
+              <button type="button" class="btn btn-outline-light btn-sm rounded-pill fw-semibold" onclick="openGuestPlanModal('Elite', '&#8377;1,00,000+', 'Multi-property groups &amp; custom hospitality operations', ['All Growth features included', 'GroupOS multi-property, multi-outlet &amp; multi-venue consolidation', 'Advanced edition-specific operations &amp; custom-scoped workflows', 'WhatsApp AI guest concierge &amp; automated booking/event reminders (API extra)', 'Custom integrations, data migration &amp; dedicated implementation support'])"><i class="bi bi-list-check me-1"></i>View Details</button>
+              <button type="button" class="btn btn-warning text-dark btn-sm rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Request Enterprise Quote</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<div class="modal fade" id="guestPlanDetailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+      <div class="modal-header text-white border-0" style="background:linear-gradient(135deg,#0b1120,#1e3a8a);">
+        <div>
+          <h2 class="modal-title h6 fw-bold mb-0" id="gpmTitle">Plan Details</h2>
+          <div class="small" style="opacity:0.85;" id="gpmSub"></div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-3">
+        <ul class="list-unstyled small d-flex flex-column gap-2 mb-0" id="gpmList"></ul>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold w-100" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Book Demo for This Plan</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  function openGuestPlanModal(name, price, sub, items) {
+    document.getElementById('gpmTitle').textContent = name + ' Plan — ' + price;
+    document.getElementById('gpmSub').textContent = sub;
+    document.getElementById('gpmList').innerHTML = items.map((x) => '<li><i class="bi bi-check-circle-fill text-success me-2"></i>' + x + '</li>').join('');
+    new bootstrap.Modal(document.getElementById('guestPlanDetailModal')).show();
+  }
+</script>
