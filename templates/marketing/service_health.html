@@ -24,7 +24,7 @@
       <span class="vmd-eyebrow mb-0">Healthcare Solutions &bull; VMD HealthOS</span>
       <div class="btn-group btn-group-sm" role="group" aria-label="Language toggle">
         <button type="button" id="btnHinglish" class="btn btn-warning text-dark fw-semibold rounded-start-pill px-3" onclick="setLang('hi')">Hinglish</button>
-        <button type="button" id="btnEnglish" class="btn btn-outline-light fw-semibold rounded-end-pill px-3" onclick="setLang('en')">English</button>
+        <button type="button" id="btnEnglish" class="btn btn-light text-dark border fw-semibold rounded-end-pill px-3" onclick="setLang('en')">English</button>
       </div>
     </div>
     <h1 class="vmd-h1 text-white mb-2">VMD HealthOS — Connected Hospital &amp; Clinic Platform</h1>
@@ -157,8 +157,8 @@
     const isHi = lang === 'hi';
     document.querySelectorAll('.lang-hi').forEach((el) => el.classList.toggle('d-none', !isHi));
     document.querySelectorAll('.lang-en').forEach((el) => el.classList.toggle('d-none', isHi));
-    document.getElementById('btnHinglish').className = isHi ? 'btn btn-warning text-dark fw-semibold rounded-start-pill px-3' : 'btn btn-outline-light fw-semibold rounded-start-pill px-3';
-    document.getElementById('btnEnglish').className = !isHi ? 'btn btn-warning text-dark fw-semibold rounded-end-pill px-3' : 'btn btn-outline-light fw-semibold rounded-end-pill px-3';
+    document.getElementById('btnHinglish').className = isHi ? 'btn btn-warning text-dark fw-semibold rounded-start-pill px-3' : 'btn btn-light text-dark border fw-semibold rounded-start-pill px-3';
+    document.getElementById('btnEnglish').className = !isHi ? 'btn btn-warning text-dark fw-semibold rounded-end-pill px-3' : 'btn btn-light text-dark border fw-semibold rounded-end-pill px-3';
   }
 </script>
 {% endblock %}
