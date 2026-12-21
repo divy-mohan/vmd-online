@@ -1,129 +1,130 @@
 {% extends "base.html" %}
+{% block extra_head %}
+<title>VMD RealEstate OS | Real Estate Website, Property CRM &amp; WhatsApp AI — Vedmata Web Designing</title>
+<meta name="description" content="VMD RealEstate OS is a complete property website, lead management CRM, agent assignment, and WhatsApp AI site-visit platform for brokers, agencies, and builders." />
+<meta name="keywords" content="Real Estate CRM India, Property Website Development, Builder CRM Software, Broker Lead Management, WhatsApp Real Estate Bot, VMD RealEstate OS, Vedmata Web Designing" />
+<link rel="canonical" href="https://vmdonline.in/services/realestate/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Vedmata Web Designing (VMD)" />
+<meta property="og:title" content="VMD RealEstate OS — Property Website, Agent CRM &amp; WhatsApp AI" />
+<meta property="og:description" content="Capture more property leads, assign agents automatically, track site visits, and showcase listings on your own branded real-estate platform." />
+<meta property="og:url" content="https://vmdonline.in/services/realestate/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="VMD RealEstate OS — Real Estate Website &amp; CRM Platform" />
+<meta name="twitter:description" content="All-in-one property listings, lead pipeline, agent CRM &amp; WhatsApp AI for brokers, agencies, and builders." />
+{% endblock %}
+
 {% block content %}
 <section class="vmd-hero">
   <div class="container">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-      <span class="vmd-eyebrow mb-0">Services &bull; Real Estate Category</span>
+      <span class="vmd-eyebrow mb-0">Real Estate Solutions &bull; VMD RealEstate OS</span>
       <div class="btn-group btn-group-sm" role="group" aria-label="Language toggle">
         <button type="button" id="btnHinglish" class="btn btn-warning text-dark fw-semibold rounded-start-pill px-3" onclick="setLang('hi')">Hinglish</button>
         <button type="button" id="btnEnglish" class="btn btn-outline-light fw-semibold rounded-end-pill px-3" onclick="setLang('en')">English</button>
       </div>
     </div>
-    <h1 class="vmd-h1 text-white mb-2">VMD RealEstateOS</h1>
-    <p class="vmd-hero-lead mb-0 lang-hi">Builders, developers aur real estate agencies ke liye complete digital system — Lead CRM, Inventory, Site Visits, Broker Portal aur WhatsApp AI.</p>
-    <p class="vmd-hero-lead mb-0 lang-en d-none">Complete digital operating system for builders, developers, and real estate agencies — Lead CRM, Inventory, Site Visits, Broker Portal, and WhatsApp AI.</p>
+    <h1 class="vmd-h1 text-white mb-2">VMD RealEstate OS — Property Website &amp; Agency CRM</h1>
+    <p class="vmd-hero-lead mb-0 lang-hi">Brokers, property consultants, agencies aur builders ke liye complete digital platform — Branded Website, Property Listings, Agent CRM aur WhatsApp AI.</p>
+    <p class="vmd-hero-lead mb-0 lang-en d-none">A complete digital platform for brokers, property consultants, agencies, and builders — Branded Property Website, Listings, Agent CRM, and WhatsApp AI.</p>
   </div>
 </section>
 
 <section class="vmd-section">
   <div class="container">
     {% include "marketing/_realestate_plans.html" %}
-    <!-- Golden Feature: WhatsApp AI Property Chatbot -->
-    <div class="p-3 p-sm-4 rounded-4 mb-4 text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);border:2px solid #f59e0b;">
+
+    <!-- Golden Feature: WhatsApp AI -->
+    <div class="p-3 p-sm-4 rounded-4 mb-5 text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);border:2px solid #f59e0b;">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-        <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-bold"><i class="bi bi-stars me-1"></i>Golden Feature &bull; WhatsApp AI</span>
-        <span class="small text-white-50">24/7 Property Assistant</span>
+        <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-bold"><i class="bi bi-stars me-1"></i>Golden Feature &bull; VMD WhatsApp AI</span>
+        <span class="small text-white-50">24/7 Buyer Qualification &amp; Site Visits</span>
       </div>
-      <h2 class="h4 fw-bold text-white mb-2">WhatsApp AI Property &amp; Site-Visit Chatbot</h2>
+      <h2 class="h4 fw-bold text-white mb-2">WhatsApp AI &amp; Instant Lead Routing</h2>
       <p class="small mb-2 lang-hi" style="color:rgba(255,255,255,0.88);">
-        Buyers WhatsApp par 24/7 project details, floor plans aur pricing brochure paa sakte hain, site visit schedule kar sakte hain aur har lead automatically CRM mein save ho jaati hai.
+        Har property enquiry ko turant capture karein — WhatsApp AI buyers se budget, location aur requirement pooch kar verified lead aapke right agent ko assign karta hai.
       </p>
       <p class="small mb-2 lang-en d-none" style="color:rgba(255,255,255,0.88);">
-        Buyers get project details, floor plans, and pricing brochures 24/7 on WhatsApp, book site visits automatically, and every inquiry is captured directly into your CRM.
+        Capture every property enquiry instantly — WhatsApp AI qualifies buyers by budget, location, and property type, then routes ready-to-visit leads directly to your agents.
       </p>
       <div class="d-flex flex-wrap gap-2 mt-2">
-        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-whatsapp me-1 text-success"></i>WhatsApp Integrated</span>
-        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-geo-alt me-1 text-warning"></i>Site Visit Booking</span>
-        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-file-earmark-pdf me-1 text-info"></i>Auto Brochure Share</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-whatsapp me-1 text-success"></i>WhatsApp Lead Capture</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-geo-alt me-1 text-warning"></i>Site-Visit Scheduling</span>
+        <span class="badge rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.14);"><i class="bi bi-person-badge me-1 text-info"></i>Agent Assignment</span>
       </div>
     </div>
 
-    <!-- Subheading: Features -->
-    <div class="mb-3">
-      <h2 class="h4 fw-bold mb-1"><i class="bi bi-grid-1x2-fill text-primary me-2"></i>Features</h2>
-      <p class="small text-muted mb-0 lang-hi">Lead generation se lekar unit booking aur payment collection tak sab kuch ek hi jagah.</p>
-      <p class="small text-muted mb-0 lang-en d-none">Everything from lead capture to unit booking and payment tracking in one unified platform.</p>
-    </div>
+    <!-- Client-Facing Platform Capabilities -->
+    <div class="mb-5">
+      <div class="mb-4">
+        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold mb-1"><i class="bi bi-buildings me-1"></i>Real Estate Platform</span>
+        <h2 class="h4 fw-bold mb-1">Built for Brokers, Agencies &amp; Builders</h2>
+        <p class="small text-muted mb-0">Turn website visitors into qualified site visits with an organised, mobile-first real estate system.</p>
+      </div>
 
-    <div class="row g-3">
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-funnel-fill text-primary me-1"></i>Lead &amp; Inquiry CRM</h3>
-          <p class="small text-muted mb-0 lang-hi">Website, Meta Ads, MagicBricks/99acres aur WhatsApp ki saari leads ek central CRM mein auto-assign.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Auto-capture and assign leads from your website, Meta Ads, property portals, and WhatsApp in one CRM.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-buildings-fill text-primary me-1"></i>Project &amp; Unit Inventory</h3>
-          <p class="small text-muted mb-0 lang-hi">Plots, flats aur commercial units ka live status (Available, Hold, Booked, Sold) real-time mein dekhein.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Live unit inventory status (Available, Hold, Booked, Sold) across plots, flats, and commercial projects.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-calendar2-check-fill text-primary me-1"></i>Site Visit &amp; Follow-up</h3>
-          <p class="small text-muted mb-0 lang-hi">Sales executives ke site visits, client feedback aur automated follow-up reminders track karein.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Track sales executive site visits, client feedback, and automated follow-up reminders.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-people-fill text-primary me-1"></i>Broker &amp; Partner Portal</h3>
-          <p class="small text-muted mb-0 lang-hi">Channel partners apni leads register kar sakte hain aur commission status transparently dekh sakte hain.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Channel partners can register leads and track their commission status transparently.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-receipt-cutoff text-primary me-1"></i>Booking &amp; Payment Milestones</h3>
-          <p class="small text-muted mb-0 lang-hi">Allotment letters, installment schedules, payment receipts aur pending dues ka automated record.</p>
-          <p class="small text-muted mb-0 lang-en d-none">Automated allotment letters, installment schedules, payment receipts, and pending dues tracking.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="vmd-card h-100 p-3">
-          <h3 class="h6 fw-bold mb-1"><i class="bi bi-phone-fill text-primary me-1"></i>Website &amp; Mobile Apps</h3>
-          <p class="small text-muted mb-0 lang-hi">High-converting real estate website aur sales team ke liye dedicated mobile app.</p>
-          <p class="small text-muted mb-0 lang-en d-none">High-converting property website and dedicated mobile app for your sales team.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section 3: Sales Executive Playbook (What to Say) -->
-    <div class="mt-4 pt-3 border-top">
-      <h2 class="h4 fw-bold mb-1"><i class="bi bi-mic-fill text-primary me-2"></i>Sales Executive Playbook (What to Say)</h2>
-      <p class="small text-muted mb-3 lang-hi">Builders aur brokers ke saath discovery, site-visit pitch aur WhatsApp AI demo ka practical script.</p>
-      <p class="small text-muted mb-3 lang-en d-none">Practical script for speaking with builders and brokers, pitching site-visit automation, and demoing WhatsApp AI.</p>
       <div class="row g-3">
-        <div class="col-12 col-md-4">
-          <div class="vmd-card h-100 p-3">
-            <h3 class="h6 fw-bold mb-1">1. Opening &amp; Discovery</h3>
-            <p class="small text-muted mb-0 lang-hi">"Sir, Meta Ads ya portals se aane wali leads agar 5 minute mein call na hon to buyer thanda pad jaata hai. RealEstateOS turant WhatsApp par respond karta hai."</p>
-            <p class="small text-muted mb-0 lang-en d-none">"If portal or ad leads aren't contacted within 5 minutes, buyers go cold. RealEstateOS responds instantly on WhatsApp."</p>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-globe2 text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Branded Property Website</h3>
+            </div>
+            <p class="small text-muted mb-0">Mobile-responsive real estate website with custom domain, project showcases, rich photo galleries, location maps, and SEO-ready property pages.</p>
           </div>
         </div>
-        <div class="col-12 col-md-4">
-          <div class="vmd-card h-100 p-3">
-            <h3 class="h6 fw-bold mb-1">2. Golden Pitch (WhatsApp AI)</h3>
-            <p class="small text-muted mb-0 lang-hi">"Buyer ko WhatsApp par hi floor plan, price sheet aur site visit slot mil jaata hai, aur aapke agent ko ready hot-lead milti hai."</p>
-            <p class="small text-muted mb-0 lang-en d-none">"Buyers receive floor plans, pricing, and site-visit slots right on WhatsApp, while your agent gets a qualified hot lead."</p>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-search text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Smart Search &amp; Status Tracking</h3>
+            </div>
+            <p class="small text-muted mb-0">Filter properties by category, budget, and location, and manage live listing statuses — Available, Sold, Rented, or Under Offer.</p>
           </div>
         </div>
-        <div class="col-12 col-md-4">
-          <div class="vmd-card h-100 p-3">
-            <h3 class="h6 fw-bold mb-1">3. Objection &amp; Soft Close</h3>
-            <p class="small text-muted mb-0 lang-hi">"Aapke current project ki 1 unit inventory ke saath 15-minute live demo dekhein — phir decide karein."</p>
-            <p class="small text-muted mb-0 lang-en d-none">"Let's do a 15-minute live demo using your active project's inventory so you can see the exact buyer flow."</p>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-funnel text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Lead Pipeline &amp; Follow-Ups</h3>
+            </div>
+            <p class="small text-muted mb-0">Centralised enquiry dashboard with lead status stages, follow-up notes, reminders, and complete buyer interaction history.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-people text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Agent Accounts &amp; Role Access</h3>
+            </div>
+            <p class="small text-muted mb-0">Create team accounts with role-based permissions, assign incoming leads to specific agents, and monitor team follow-up progress.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-telephone-outbound text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Click-to-Call &amp; WhatsApp</h3>
+            </div>
+            <p class="small text-muted mb-0">Instant click-to-call and WhatsApp enquiry buttons on every property listing so interested buyers can connect with your team in one tap.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-bar-chart-line text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Management Dashboard &amp; Multi-Branch</h3>
+            </div>
+            <p class="small text-muted mb-0">Track total listings, active enquiries, and agent performance from one dashboard — with multi-branch &amp; custom workflow support in Elite.</p>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="mt-4 text-center">
-      <button type="button" class="vmd-btn vmd-btn-primary" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">
-        Book VMD RealEstateOS Demo <i class="bi bi-arrow-right ms-1"></i>
-      </button>
+    <!-- CTA Banner -->
+    <div class="rounded-4 p-4 text-center bg-light border">
+      <h2 class="h5 fw-bold mb-1">Ready to Launch Your Real Estate Platform?</h2>
+      <p class="small text-muted mb-3">Book a free 15-minute demo of VMD RealEstate OS tailored to your brokerage or builder projects.</p>
+      <button type="button" class="btn btn-primary rounded-pill px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">Book Free RealEstate OS Demo</button>
     </div>
   </div>
 </section>
