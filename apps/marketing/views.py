@@ -286,8 +286,15 @@ def partnership_whitelabel_redirect(request):
     return redirect("white_label_partner", permanent=True)
 
 
+def _has_spam_markers(text: str) -> bool:
+    low = (text or "").lower()
+    return any(m in low for m in ("<a ", "http://", "https://", "www.", "scam service", "***"))
+
+
 @require_POST
 def whitelabel_partner_submit(request):
+    if not _check_rate_limit(request, "whitelabel_partner", limit=10, window=60):
+        return JsonResponse({"ok": False, "error": "Too many requests. Please wait a minute and retry."}, status=429)
     if (request.POST.get("website_hp") or "").strip():
         return JsonResponse({"ok": True})  # Silent drop for bots
     full_name = (request.POST.get("full_name") or "").strip()
@@ -295,9 +302,7 @@ def whitelabel_partner_submit(request):
     phone = (request.POST.get("phone") or "").strip()
     email = (request.POST.get("email") or "").strip()
     notes = (request.POST.get("project_summary") or "").strip() or "White-Label Agency Partnership enquiry"
-    spam_markers = ("<a ", "http://", "https://", "www.", "scam service", "***")
-    combined_header = f"{full_name} {company_name}".lower()
-    if any(m in combined_header for m in spam_markers):
+    if _has_spam_markers(f"{full_name} {company_name}"):
         return JsonResponse({"ok": False, "error": "Invalid characters or links in name/agency."}, status=400)
     if not full_name or not company_name or not phone or not email:
         return JsonResponse({"ok": False, "error": "Please fill in all required fields."}, status=400)
@@ -703,6 +708,9 @@ def book_consultation(request):
         if not _check_rate_limit(request, "book_consultation", limit=25, window=60):
             messages.error(request, "Too many requests from your IP. Please wait a minute before trying again.")
             form = ConsultationEnquiryForm(request.POST)
+        elif _has_spam_markers(f"{request.POST.get('full_name', '')} {request.POST.get('company_name', '')}"):
+            messages.error(request, "Links or invalid characters are not allowed in name/company.")
+            form = ConsultationEnquiryForm(request.POST)
         else:
             form = ConsultationEnquiryForm(request.POST)
             if form.is_valid():
@@ -746,6 +754,11 @@ def consultation_submit_api(request):
         return JsonResponse(
             {"success": False, "errors": {"__all__": ["Too many submissions. Please wait a minute and retry."]}},
             status=429,
+        )
+    if _has_spam_markers(f"{request.POST.get('full_name', '')} {request.POST.get('company_name', '')}"):
+        return JsonResponse(
+            {"success": False, "errors": {"__all__": ["Links or invalid characters are not allowed in name/company."]}},
+            status=400,
         )
     form = ConsultationEnquiryForm(request.POST)
     if form.is_valid():
