@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_head %}
+<title>एजेंसियों के लिए व्हाइट लेबल वेब डेवलपमेंट पार्टनर | VMD</title>
+<meta name="description" content="अपनी एजेंसी के ब्रांड नाम से वेबसाइट, सॉफ्टवेयर, SaaS, WhatsApp API और डिजिटल मार्केटिंग सेवाएं दें। IITian-led टेक्निकल टीम के साथ पार्टनरशिप करें।" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://vmdonline.in/hi/white-label-partner/" />
+<link rel="alternate" hreflang="en" href="https://vmdonline.in/white-label-partner/" />
+<link rel="alternate" hreflang="hi" href="https://vmdonline.in/hi/white-label-partner/" />
+<link rel="alternate" hreflang="x-default" href="https://vmdonline.in/white-label-partner/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Vedmata Web Designing (VMD)" />
+<meta property="og:title" content="आपका ब्रांड, हमारी टेक्नोलॉजी | VMD व्हाइट-लेबल पार्टनरशिप" />
+<meta property="og:description" content="बिना इन-हाउस डेवलपर टीम बनाए अपनी डिजिटल एजेंसी का विस्तार करें। वेबसाइट, SaaS, सॉफ्टवेयर और WhatsApp API डिलीवरी आपके ब्रांड के नाम से।" />
+<meta property="og:url" content="https://vmdonline.in/hi/white-label-partner/" />
+<meta property="og:image" content="https://vmdonline.in{% static 'img/IITian-Led-Digital-Partnership-Banner.png' %}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://vmdonline.in{% static 'img/IITian-Led-Digital-Partnership-Banner.png' %}" />
+{% endblock %}
+
+{% block content %}
+<section class="vmd-hero">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <span class="vmd-eyebrow mb-0">व्हाइट-लेबल एजेंसी पार्टनरशिप</span>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Language switcher">
+        <a href="{% url 'white_label_partner' %}" class="btn btn-light text-dark border fw-semibold rounded-start-pill px-3">English</a>
+        <a href="{% url 'white_label_partner_hi' %}" class="btn btn-warning text-dark fw-semibold rounded-end-pill px-3">हिंदी</a>
+      </div>
+    </div>
+    <h1 class="vmd-h1 text-white mb-3">बिना इन-हाउस डेवलपर टीम के अपनी डिजिटल एजेंसी बढ़ाएं</h1>
+    <p class="vmd-hero-lead mb-3">
+      Vedmata Web Designing (VMD) के साथ पार्टनरशिप करें और अपने क्लाइंट्स को वेबसाइट, ई-कॉमर्स, सॉफ्टवेयर, SaaS, WhatsApp Business API और डिजिटल मार्केटिंग सेवाएं अपने ब्रांड नाम से दें। हम पर्दे के पीछे काम करते हैं, आप अपने क्लाइंट्स संभालते हैं।
+    </p>
+    <button type="button" class="btn btn-warning text-dark fw-bold rounded-pill px-4 py-2" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="AGENCY_PARTNER">
+      व्हाइट-लेबल पार्टनर बनें <i class="bi bi-arrow-right ms-1"></i>
+    </button>
+  </div>
+</section>
+
+<section class="vmd-section">
+  <div class="container">
+    <div class="rounded-4 overflow-hidden shadow-sm border mb-5 bg-white">
+      <img src="{% static 'img/IITian-Led-Digital-Partnership-Banner.png' %}" alt="Vedmata Web Designing — व्हाइट-लेबल डिजिटल पार्टनरशिप" class="w-100 h-auto d-block" loading="eager" />
+    </div>
+
+    <div class="rounded-4 p-4 p-sm-5 bg-light border mb-5">
+      <h2 class="h4 fw-bold mb-2">व्हाइट-लेबल वेब डेवलपमेंट पार्टनरशिप क्या है?</h2>
+      <p class="text-muted mb-0">व्हाइट-लेबल पार्टनरशिप में आपकी एजेंसी अपने क्लाइंट्स से प्रोजेक्ट लेती है और VMD की IITian-led टेक्निकल टीम पूरी तरह गोपनीय तरीके से आपके ब्रांड के नाम से वेबसाइट, सॉफ्टवेयर या डिजिटल मार्केटिंग डिलीवर करती है।</p>
+    </div>
+
+    <div class="mb-5">
+      <h2 class="h4 fw-bold mb-3">आपके ब्रांड के पीछे हम क्या डिलीवर करते हैं</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-4"><div class="card h-100 border rounded-4 p-3 bg-white shadow-sm"><h3 class="h6 fw-bold mb-1"><i class="bi bi-globe2 text-primary me-2"></i>वेबसाइट डेवलपमेंट</h3><p class="small text-muted mb-0">बिजनेस वेबसाइट, लैंडिंग पेज, WordPress, Next.js, Django और कस्टम वेबसाइट।</p></div></div>
+        <div class="col-12 col-md-6 col-lg-4"><div class="card h-100 border rounded-4 p-3 bg-white shadow-sm"><h3 class="h6 fw-bold mb-1"><i class="bi bi-shop text-primary me-2"></i>ई-कॉमर्स और ऑनलाइन स्टोर</h3><p class="small text-muted mb-0">प्रोडक्ट कैटलॉग, पेमेंट गेटवे इंटीग्रेशन और ऑर्डर मैनेजमेंट।</p></div></div>
+        <div class="col-12 col-md-6 col-lg-4"><div class="card h-100 border rounded-4 p-3 bg-white shadow-sm"><h3 class="h6 fw-bold mb-1"><i class="bi bi-cpu text-primary me-2"></i>कस्टम सॉफ्टवेयर और SaaS</h3><p class="small text-muted mb-0">CRM, ERP, डैशबोर्ड, पोर्टल और बिजनेस ऑटोमेशन।</p></div></div>
+      </div>
+    </div>
+
+    <div class="rounded-4 p-4 p-sm-5 text-center text-white shadow-sm" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);">
+      <h2 class="h4 fw-bold text-white mb-2">आइए मिलकर कुछ बड़ा बनाएं</h2>
+      <p class="small mb-3" style="color:rgba(255,255,255,0.85);">अपनी एजेंसी के बारे में बताएं — हमारी टीम आपसे संपर्क करेगी।</p>
+      <button type="button" class="btn btn-warning text-dark fw-bold rounded-pill px-4 py-2" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="AGENCY_PARTNER">
+        व्हाइट-लेबल पार्टनर बनें <i class="bi bi-arrow-right ms-1"></i>
+      </button>
+    </div>
+  </div>
+</section>
+{% endblock %}

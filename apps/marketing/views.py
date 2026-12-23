@@ -282,28 +282,49 @@ def division_detail(request, slug):
     )
 
 
+def partnership_whitelabel_redirect(request):
+    return redirect("white_label_partner", permanent=True)
+
+
 def partnership_whitelabel(request):
     region = request.GET.get("region", "uae").lower()
     iso = "US" if region == "usa" else "AE"
-    wl_tiers = PricingTier.objects.filter(
-        is_published=True,
-        category=PricingTier.Category.DEDICATED,
-    ).order_by("country_iso", "sort_order")
     return render(
         request,
         "marketing/partnership_whitelabel.html",
         {
-            "page_title": "White-Label Agency Partnerships (UAE & USA) | VMD",
+            "page_title": "White Label Web Development Partner for Agencies | VMD",
             "meta_description": (
-                "Scale your UAE or USA digital agency delivery margins with VMD's confidential Python/Django, "
-                "UI/UX & website white-label pods under strict NDA."
+                "Grow your agency with VMD's white-label web development, SaaS, software, WhatsApp API, "
+                "digital marketing and creative services. IITian-led technical delivery. Partner with us."
             ),
-            "wl_tiers": wl_tiers,
             "consultation_form": ConsultationEnquiryForm(
                 initial=_enquiry_initial(
                     iso,
                     ConsultationEnquiry.BuyerTrack.AGENCY_PARTNER,
-                    "/partnerships/white-label/",
+                    "/white-label-partner/",
+                    ["white_label", "technology"],
+                )
+            ),
+        },
+    )
+
+
+def partnership_whitelabel_hi(request):
+    return render(
+        request,
+        "marketing/partnership_whitelabel_hi.html",
+        {
+            "page_title": "एजेंसियों के लिए व्हाइट लेबल वेब डेवलपमेंट पार्टनर | VMD",
+            "meta_description": (
+                "अपनी एजेंसी के ब्रांड नाम से वेबसाइट, सॉफ्टवेयर, SaaS, WhatsApp API और डिजिटल मार्केटिंग सेवाएं दें। "
+                "IITian-led टेक्निकल टीम के साथ पार्टनरशिप करें।"
+            ),
+            "consultation_form": ConsultationEnquiryForm(
+                initial=_enquiry_initial(
+                    "IN",
+                    ConsultationEnquiry.BuyerTrack.AGENCY_PARTNER,
+                    "/hi/white-label-partner/",
                     ["white_label", "technology"],
                 )
             ),

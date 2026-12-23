@@ -1,30 +1,72 @@
 {% extends "base.html" %}
 {% load static %}
 {% block extra_head %}
-<title>White-Label Agency Partner | Grow Your Agency Without an In-House Dev Team — VMD</title>
-<meta name="description" content="Partner with Vedmata Web Designing (VMD) to deliver websites, e-commerce, custom software, SaaS, Meta Ads, WhatsApp Business API, and creative design under your own brand." />
-<link rel="canonical" href="https://vmdonline.in/partnerships/white-label/" />
+<title>White Label Web Development Partner for Agencies | VMD</title>
+<meta name="description" content="Grow your agency with VMD's white-label web development, SaaS, software, WhatsApp API, digital marketing and creative services. IITian-led technical delivery. Partner with us." />
+<meta name="keywords" content="White Label Web Development Partner, White Label Development Agency, White Label Software Development, Web Development Outsourcing for Agencies, White Label Digital Agency, White Label SaaS Development, IITian Led Development Team" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://vmdonline.in/white-label-partner/" />
+<link rel="alternate" hreflang="en" href="https://vmdonline.in/white-label-partner/" />
+<link rel="alternate" hreflang="hi" href="https://vmdonline.in/hi/white-label-partner/" />
+<link rel="alternate" hreflang="x-default" href="https://vmdonline.in/white-label-partner/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Vedmata Web Designing (VMD)" />
-<meta property="og:title" content="Grow Your Agency Without Building an In-House Development Team | VMD" />
-<meta property="og:description" content="Your Brand. Your Clients. Our Technology. Confidential white-label delivery for agencies, consultants, and marketing firms." />
-<meta property="og:url" content="https://vmdonline.in/partnerships/white-label/" />
+<meta property="og:title" content="Your Brand. Our Technology. | VMD White-Label Partnerships" />
+<meta property="og:description" content="Expand your agency's service portfolio with an IITian-led technical delivery partner. Websites, SaaS, software, WhatsApp API, marketing and creative solutions under your brand." />
+<meta property="og:url" content="https://vmdonline.in/white-label-partner/" />
 <meta property="og:image" content="https://vmdonline.in{% static 'img/IITian-Led-Digital-Partnership-Banner.png' %}" />
-<meta property="og:image:alt" content="Vedmata Web Designing — White-Label Digital Partnership Banner" />
+<meta property="og:image:alt" content="Vedmata Web Designing — IITian-Led White-Label Digital Partnership Banner" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Grow Your Agency Without Building an In-House Development Team | VMD" />
-<meta name="twitter:description" content="Your Brand. Your Clients. Our Technology. Confidential white-label delivery under your brand." />
+<meta name="twitter:title" content="Your Brand. Our Technology. | VMD White-Label Partnerships" />
+<meta name="twitter:description" content="Expand your agency's service portfolio with an IITian-led technical delivery partner." />
 <meta name="twitter:image" content="https://vmdonline.in{% static 'img/IITian-Led-Digital-Partnership-Banner.png' %}" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vmdonline.in/#organization",
+      "name": "Vedmata Web Designing",
+      "alternateName": "VMD Digital Agency",
+      "url": "https://vmdonline.in/",
+      "telephone": "+91-9506933715",
+      "email": "divymohan.awgp@gmail.com"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://vmdonline.in/white-label-partner/#service",
+      "name": "White-Label Web Development and Technology Partnership",
+      "serviceType": "White-Label Web Development, Software Development and Agency Technology Partnership",
+      "url": "https://vmdonline.in/white-label-partner/",
+      "provider": { "@id": "https://vmdonline.in/#organization" },
+      "description": "White-label website development, SaaS, software, WhatsApp API, digital marketing and creative delivery services for agencies and technology partners."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vmdonline.in/" },
+        { "@type": "ListItem", "position": 2, "name": "White-Label Partner", "item": "https://vmdonline.in/white-label-partner/" }
+      ]
+    }
+  ]
+}
+</script>
 {% endblock %}
 
 {% block content %}
 <section class="vmd-hero">
   <div class="container">
-    <span class="vmd-eyebrow mb-3">White-Label Agency Partnership</span>
-    <h1 class="vmd-h1 text-white mb-3">Grow Your Agency Without Building an In-House Development Team</h1>
-    <p class="h5 text-warning fw-semibold mb-2">Your Brand. Your Clients. Our Technology.</p>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <span class="vmd-eyebrow mb-0">White-Label Web Development Partner</span>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Language switcher">
+        <a href="{% url 'white_label_partner' %}" class="btn btn-warning text-dark fw-semibold rounded-start-pill px-3">English</a>
+        <a href="{% url 'white_label_partner_hi' %}" class="btn btn-light text-dark border fw-semibold rounded-end-pill px-3">हिंदी</a>
+      </div>
+    </div>
+    <h1 class="vmd-h1 text-white mb-3">Your Brand. Our Technology. Your White-Label Growth Partner.</h1>
     <p class="vmd-hero-lead mb-3">
-      Partner with Vedmata Web Designing (VMD) to deliver websites, software, digital marketing, and technology solutions to your clients under your own brand. We work behind the scenes. You manage your clients. Together, we grow.
+      Partner with Vedmata Web Designing (VMD) to deliver websites, e-commerce, SaaS, custom software, WhatsApp Business API, and digital marketing to your clients under your own brand. We work behind the scenes. You manage your clients. Together, we grow.
     </p>
     <button type="button" class="btn btn-warning text-dark fw-bold rounded-pill px-4 py-2" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="AGENCY_PARTNER">
       Become a White-Label Partner <i class="bi bi-arrow-right ms-1"></i>
@@ -34,21 +76,27 @@
 
 <section class="vmd-section">
   <div class="container">
-    <!-- Partnership Banner (Flipkart-style aspect-ratio preserved on mobile & desktop) -->
-    <div class="rounded-4 overflow-hidden shadow-sm border mb-4 bg-white">
-      <img src="{% static 'img/IITian-Led-Digital-Partnership-Banner.png' %}" alt="Vedmata Web Designing — White-Label Digital Partnership" class="w-100 h-auto d-block" loading="eager" />
+    <!-- Partnership Banner (aspect-ratio preserved on mobile & desktop) -->
+    <div class="rounded-4 overflow-hidden shadow-sm border mb-5 bg-white">
+      <img src="{% static 'img/IITian-Led-Digital-Partnership-Banner.png' %}" alt="Vedmata Web Designing — IITian-Led White-Label Digital Partnership" class="w-100 h-auto d-block" loading="eager" />
     </div>
 
-    <!-- Stronger Technical Team -->
+    <!-- H2: What Is a White-Label Web Development Partnership? -->
     <div class="rounded-4 p-4 p-sm-5 bg-light border mb-5">
-      <h2 class="h4 fw-bold mb-2">Your Agency Deserves a Stronger Technical Team</h2>
-      <p class="text-muted mb-2">You don't need to hire developers, manage technical infrastructure, or build an entire production team to expand your services.</p>
-      <p class="text-muted mb-0">VMD provides the technical expertise and delivery support your agency needs to take on more clients, offer more services, and grow its revenue.</p>
+      <h2 class="h4 fw-bold mb-2">What Is a White-Label Web Development Partnership?</h2>
+      <p class="text-muted mb-2">A white-label web development partnership allows digital marketing agencies, branding studios, IT consultants, and freelancers to sell websites, software, and digital solutions under their own brand name while VMD handles the technical execution confidentially behind the scenes.</p>
+      <p class="text-muted mb-0">You keep full ownership of your client relationships, branding, and commercial terms—without hiring an in-house engineering team.</p>
     </div>
 
-    <!-- What We Deliver Behind Your Brand -->
+    <!-- H2: How Digital Agencies Can Grow Without Hiring Developers -->
     <div class="mb-5">
-      <h2 class="h4 fw-bold mb-3">What We Deliver Behind Your Brand</h2>
+      <h2 class="h4 fw-bold mb-2">How Digital Agencies Can Grow Without Hiring Developers</h2>
+      <p class="text-muted mb-3">Recruiting, training, and retaining full-time developers slows down agency growth and increases fixed overhead. With VMD as your outsourced development team, you can say yes to complex client projects immediately, scale delivery capacity on demand, and build recurring revenue.</p>
+    </div>
+
+    <!-- H2: White-Label Website Development Services for Agencies -->
+    <div class="mb-5">
+      <h2 class="h4 fw-bold mb-3">White-Label Website Development Services for Agencies</h2>
       <div class="row g-3">
         <div class="col-12 col-md-6 col-lg-4">
           <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
@@ -56,7 +104,7 @@
               <i class="bi bi-globe2 text-primary fs-4"></i>
               <h3 class="h6 fw-bold mb-0">Website Development</h3>
             </div>
-            <p class="small text-muted mb-0">Business websites, landing pages, WordPress, Next.js, and custom websites.</p>
+            <p class="small text-muted mb-0">Business websites, high-converting landing pages, WordPress, Next.js, Django, and custom web platforms.</p>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-4">
@@ -65,43 +113,7 @@
               <i class="bi bi-shop text-primary fs-4"></i>
               <h3 class="h6 fw-bold mb-0">E-Commerce Solutions</h3>
             </div>
-            <p class="small text-muted mb-0">Online stores, product catalogs, payment integration, and order management.</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
-            <div class="d-flex align-items-center gap-2 mb-2">
-              <i class="bi bi-cpu text-primary fs-4"></i>
-              <h3 class="h6 fw-bold mb-0">Custom Software &amp; SaaS</h3>
-            </div>
-            <p class="small text-muted mb-0">CRM, ERP, dashboards, portals, and business automation.</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
-            <div class="d-flex align-items-center gap-2 mb-2">
-              <i class="bi bi-megaphone text-primary fs-4"></i>
-              <h3 class="h6 fw-bold mb-0">Digital Marketing Support</h3>
-            </div>
-            <p class="small text-muted mb-0">Meta Ads campaign setup, technical integration, and marketing execution.</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
-            <div class="d-flex align-items-center gap-2 mb-2">
-              <i class="bi bi-whatsapp text-success fs-4"></i>
-              <h3 class="h6 fw-bold mb-0">WhatsApp Business API</h3>
-            </div>
-            <p class="small text-muted mb-0">Business messaging, automation, notifications, and campaign infrastructure.</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
-            <div class="d-flex align-items-center gap-2 mb-2">
-              <i class="bi bi-palette text-primary fs-4"></i>
-              <h3 class="h6 fw-bold mb-0">Creative &amp; Graphic Design</h3>
-            </div>
-            <p class="small text-muted mb-0">Social media creatives, banners, branding, and marketing materials.</p>
+            <p class="small text-muted mb-0">Custom online stores, Shopify/D2C storefronts, product catalogs, payment gateway integration, and order management.</p>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-4">
@@ -110,67 +122,92 @@
               <i class="bi bi-wrench-adjustable text-primary fs-4"></i>
               <h3 class="h6 fw-bold mb-0">Technical Maintenance</h3>
             </div>
-            <p class="small text-muted mb-0">Website updates, bug fixes, deployment, hosting support, and ongoing maintenance.</p>
+            <p class="small text-muted mb-0">Website updates, bug fixes, server deployment, hosting support, and ongoing white-label technical care.</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- How Our Partnership Works -->
+    <!-- H2: White-Label Software and SaaS Development -->
     <div class="mb-5">
-      <h2 class="h4 fw-bold mb-3">How Our Partnership Works</h2>
+      <h2 class="h4 fw-bold mb-3">White-Label Software and SaaS Development</h2>
       <div class="row g-3">
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-md-6 col-lg-4">
           <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
-            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold mb-2 align-self-start">Step 01</span>
-            <h3 class="h6 fw-bold mb-1">You Bring the Client</h3>
-            <p class="small text-muted mb-0">Maintain your existing client relationships and brand identity.</p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-cpu text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Custom Software &amp; SaaS</h3>
+            </div>
+            <p class="small text-muted mb-0">CRM, ERP, client portals, analytics dashboards, and bespoke SaaS applications built for scale.</p>
           </div>
         </div>
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-md-6 col-lg-4">
           <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
-            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold mb-2 align-self-start">Step 02</span>
-            <h3 class="h6 fw-bold mb-1">We Handle the Delivery</h3>
-            <p class="small text-muted mb-0">VMD manages the technical execution based on your requirements.</p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-whatsapp text-success fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">WhatsApp Business API</h3>
+            </div>
+            <p class="small text-muted mb-0">Business messaging, automated lead qualification, notifications, and campaign infrastructure.</p>
           </div>
         </div>
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-md-6 col-lg-4">
           <div class="card h-100 border rounded-4 p-3 p-sm-4 bg-white shadow-sm">
-            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold mb-2 align-self-start">Step 03</span>
-            <h3 class="h6 fw-bold mb-1">You Grow Your Business</h3>
-            <p class="small text-muted mb-0">Expand your services, take on more projects, and build recurring revenue.</p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-megaphone text-primary fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">Marketing &amp; Creative Support</h3>
+            </div>
+            <p class="small text-muted mb-0">Meta Ads campaign setup, technical tracking, social media creatives, banners, and branding collateral.</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Built for Agencies & Why Partner -->
+    <!-- H2: How Our IITian-Led Technical Team Supports Your Agency -->
+    <div class="mb-5">
+      <h2 class="h4 fw-bold mb-2">How Our IITian-Led Technical Team Supports Your Agency</h2>
+      <p class="text-muted mb-3">Our IITian-led engineering team brings structured architecture, clean code standards, and reliable delivery timelines—so your agency can pitch enterprise-grade websites, SaaS, and automation with confidence.</p>
+    </div>
+
+    <!-- H2: White-Label Development vs In-House Development -->
     <div class="row g-4 mb-5">
       <div class="col-12 col-lg-6">
         <div class="card h-100 border rounded-4 p-4 bg-white shadow-sm">
-          <h2 class="h5 fw-bold mb-3">Built for Agencies That Want to Grow</h2>
-          <p class="small text-muted mb-2">Our partnership is designed for:</p>
+          <h2 class="h5 fw-bold mb-3">White-Label Development vs In-House Development</h2>
           <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
-            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Digital Marketing Agencies</li>
-            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Web Design &amp; Branding Agencies</li>
-            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Meta Ads &amp; Performance Marketing Agencies</li>
-            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>IT Consultants &amp; Technology Service Providers</li>
-            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Freelancers &amp; Independent Consultants</li>
-            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Business Development &amp; Marketing Firms</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Zero Payroll Overhead:</strong> No fixed monthly salaries, recruitment delays, or HR management.</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Multi-Stack Expertise:</strong> Access web, SaaS, WhatsApp API, and creative specialists under one roof.</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>100% Brand Confidentiality:</strong> Strict white-label execution under your agency's name.</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Flexible Engagement:</strong> Project-based or recurring delivery aligned to your client pipeline.</li>
           </ul>
         </div>
       </div>
       <div class="col-12 col-lg-6">
         <div class="card h-100 border rounded-4 p-4 bg-white shadow-sm">
-          <h2 class="h5 fw-bold mb-3">Why Partner With VMD?</h2>
-          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
-            <li><i class="bi bi-shield-check text-success me-2"></i>No need to build a large in-house technical team</li>
-            <li><i class="bi bi-shield-check text-success me-2"></i>White-label delivery under your brand</li>
-            <li><i class="bi bi-shield-check text-success me-2"></i>Access to multiple technology and creative services</li>
-            <li><i class="bi bi-shield-check text-success me-2"></i>Flexible project-based and recurring engagement</li>
-            <li><i class="bi bi-shield-check text-success me-2"></i>Support for growing client portfolios</li>
-            <li><i class="bi bi-shield-check text-success me-2"></i>One technical partner for multiple service requirements</li>
-          </ul>
+          <h2 class="h5 fw-bold mb-3">How to Become a VMD White-Label Partner</h2>
+          <ol class="small text-muted d-flex flex-column gap-2 mb-0 ps-3">
+            <li><strong>You Bring the Client:</strong> Maintain your existing client relationships and brand identity.</li>
+            <li><strong>We Handle the Delivery:</strong> VMD manages the technical execution based on your requirements.</li>
+            <li><strong>You Grow Your Business:</strong> Expand your services, take on more projects, and build recurring revenue.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- H2: Frequently Asked Questions About White-Label Partnerships -->
+    <div class="mb-5">
+      <h2 class="h4 fw-bold mb-3">Frequently Asked Questions About White-Label Partnerships</h2>
+      <div class="accordion" id="wlFaq">
+        <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
+          <h3 class="accordion-header"><button class="accordion-button collapsed fw-semibold small" type="button" data-bs-toggle="collapse" data-bs-target="#wlf1">Will VMD ever contact our clients directly?</button></h3>
+          <div id="wlf1" class="accordion-collapse collapse" data-bs-parent="#wlFaq"><div class="accordion-body small text-muted">No. All work is delivered strictly behind the scenes under your agency's brand. You own the client relationship completely.</div></div>
+        </div>
+        <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
+          <h3 class="accordion-header"><button class="accordion-button collapsed fw-semibold small" type="button" data-bs-toggle="collapse" data-bs-target="#wlf2">Who can join the VMD White-Label Partner program?</button></h3>
+          <div id="wlf2" class="accordion-collapse collapse" data-bs-parent="#wlFaq"><div class="accordion-body small text-muted">Digital marketing agencies, web design &amp; branding agencies, Meta Ads &amp; performance marketing agencies, IT consultants, freelancers, and business development firms.</div></div>
+        </div>
+        <div class="accordion-item border rounded-3 overflow-hidden">
+          <h3 class="accordion-header"><button class="accordion-button collapsed fw-semibold small" type="button" data-bs-toggle="collapse" data-bs-target="#wlf3">How do we get started and discuss partnership terms?</button></h3>
+          <div id="wlf3" class="accordion-collapse collapse" data-bs-parent="#wlFaq"><div class="accordion-body small text-muted">Click "Become a White-Label Partner" to share your agency details. Our team will connect with you to understand your requirements and discuss a suitable partnership model.</div></div>
         </div>
       </div>
     </div>
