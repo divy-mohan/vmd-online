@@ -21,6 +21,7 @@ urlpatterns = [
     path("services/video_editing/", RedirectView.as_view(url="/services/creative/", permanent=True)),
     path("services/<slug:slug>/", views.division_detail, name="division_detail"),
     path("white-label-partner/", views.partnership_whitelabel, name="white_label_partner"),
+    path("white-label-partner/submit/", views.whitelabel_partner_submit, name="whitelabel_partner_submit"),
     path("hi/white-label-partner/", views.partnership_whitelabel_hi, name="white_label_partner_hi"),
     path("partnerships/white-label/", views.partnership_whitelabel_redirect, name="partnership_whitelabel"),
     path("dedicated-teams/", views.dedicated_teams, name="dedicated_teams"),

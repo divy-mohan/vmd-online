@@ -9,7 +9,14 @@
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body p-3 p-sm-4 bg-white">
-        <form id="wlPartnerForm" method="post" action="{% url 'book_consultation' %}" class="d-grid gap-2" autocomplete="on">
+        <div id="wlSuccessBox" class="d-none text-center py-3">
+          <i class="bi bi-check-circle-fill text-success fs-1 mb-2 d-block"></i>
+          <h3 class="h6 fw-bold mb-1">Partnership Request Received!</h3>
+          <p class="small text-muted mb-3">Thank you. Our team will connect with you shortly to discuss your white-label partnership.</p>
+          <button type="button" class="btn btn-primary btn-sm rounded-pill px-4" data-bs-dismiss="modal">Done</button>
+        </div>
+        <div id="wlErrorBox" class="alert alert-danger d-none small py-2 mb-2" role="alert"></div>
+        <form id="wlPartnerForm" method="post" action="{% url 'whitelabel_partner_submit' %}" class="d-grid gap-2" autocomplete="on">
           {% csrf_token %}
           <input type="hidden" name="buyer_track" value="AGENCY_PARTNER" />
           <input type="hidden" name="source_page" value="{{ request.path }}" />
@@ -58,13 +65,33 @@
       keyInput.value = crypto.randomUUID();
     }
     let submitted = false;
-    form.addEventListener('submit', function (e) {
-      if (submitted) { e.preventDefault(); return; }
-      if (!form.checkValidity()) { return; }
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (submitted) return;
+      if (!form.checkValidity()) { form.reportValidity(); return; }
       submitted = true;
       btn.disabled = true;
       btnText.classList.add('d-none');
       btnSpin.classList.remove('d-none');
+      const errBox = document.getElementById('wlErrorBox');
+      errBox.classList.add('d-none');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          form.classList.add('d-none');
+          document.getElementById('wlSuccessBox').classList.remove('d-none');
+        } else {
+          throw new Error(data.error || 'Could not submit. Please check your details.');
+        }
+      } catch (err) {
+        submitted = false;
+        btn.disabled = false;
+        btnText.classList.remove('d-none');
+        btnSpin.classList.add('d-none');
+        errBox.textContent = err.message;
+        errBox.classList.remove('d-none');
+      }
     });
   })();
 </script>

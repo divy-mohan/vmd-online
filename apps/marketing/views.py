@@ -286,6 +286,29 @@ def partnership_whitelabel_redirect(request):
     return redirect("white_label_partner", permanent=True)
 
 
+@require_POST
+def whitelabel_partner_submit(request):
+    full_name = (request.POST.get("full_name") or "").strip()
+    company_name = (request.POST.get("company_name") or "").strip()
+    phone = (request.POST.get("phone") or "").strip()
+    email = (request.POST.get("email") or "").strip()
+    notes = (request.POST.get("project_summary") or "").strip() or "White-Label Agency Partnership enquiry"
+    if not full_name or not company_name or not phone or not email:
+        return JsonResponse({"ok": False, "error": "Please fill in all required fields."}, status=400)
+    ConsultationEnquiry.objects.create(
+        full_name=full_name[:120],
+        company_name=company_name[:140],
+        email=email[:160],
+        phone_number=phone[:32],
+        country_interest="IN",
+        country_dial_code="+91",
+        buyer_track=ConsultationEnquiry.BuyerTrack.AGENCY_PARTNER,
+        source_page=(request.POST.get("source_page") or "/white-label-partner/")[:200],
+        message=notes[:1000],
+    )
+    return JsonResponse({"ok": True})
+
+
 def partnership_whitelabel(request):
     region = request.GET.get("region", "uae").lower()
     iso = "US" if region == "usa" else "AE"
