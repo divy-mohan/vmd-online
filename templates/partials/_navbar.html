@@ -19,7 +19,7 @@
     <div class="vmd-nav-inner">
       <a href="{% url 'home' %}" class="vmd-brand-link" aria-label="VMD Home">
         <img src="{% static 'img/vmd-logo.png' %}" alt="VMD Digital Agency" height="44" style="height:44px!important;max-height:none!important;width:auto!important;filter:brightness(0) invert(1);" loading="eager">
-        <span class="vmd-brand-badge d-none d-xl-inline-block">Built by IITians</span>
+        <span class="vmd-brand-badge d-none d-xl-inline-block text-nowrap flex-shrink-0">Built by IITians</span>
       </a>
 
       <!-- Desktop Primary Navigation -->
@@ -131,7 +131,7 @@
           <a href="{% url 'country_usa' %}" class="vmd-region-pill {% if request.path == '/usa/' %}is-active{% endif %}">USA</a>
           <a href="{% url 'country_india' %}" class="vmd-region-pill {% if request.path == '/india/' %}is-active{% endif %}">India</a>
         </div>
-        <button type="button" class="vmd-btn vmd-btn-warm py-2 px-3" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">
+        <button type="button" class="vmd-btn vmd-btn-warm py-2 px-3 text-nowrap flex-shrink-0" data-bs-toggle="modal" data-bs-target="#vmdConsultationModal" data-vmd-modal-trigger data-vmd-track="GENERAL">
           Book Strategy Call
         </button>
         <a href="{% if request.user.is_authenticated and request.user.is_staff %}{% url 'workspace_home' %}{% else %}{% url 'login' %}{% endif %}" class="btn btn-outline-light btn-sm rounded-pill px-3 fw-semibold">
