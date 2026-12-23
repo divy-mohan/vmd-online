@@ -288,11 +288,17 @@ def partnership_whitelabel_redirect(request):
 
 @require_POST
 def whitelabel_partner_submit(request):
+    if (request.POST.get("website_hp") or "").strip():
+        return JsonResponse({"ok": True})  # Silent drop for bots
     full_name = (request.POST.get("full_name") or "").strip()
     company_name = (request.POST.get("company_name") or "").strip()
     phone = (request.POST.get("phone") or "").strip()
     email = (request.POST.get("email") or "").strip()
     notes = (request.POST.get("project_summary") or "").strip() or "White-Label Agency Partnership enquiry"
+    spam_markers = ("<a ", "http://", "https://", "www.", "scam service", "***")
+    combined_header = f"{full_name} {company_name}".lower()
+    if any(m in combined_header for m in spam_markers):
+        return JsonResponse({"ok": False, "error": "Invalid characters or links in name/agency."}, status=400)
     if not full_name or not company_name or not phone or not email:
         return JsonResponse({"ok": False, "error": "Please fill in all required fields."}, status=400)
     ConsultationEnquiry.objects.create(
