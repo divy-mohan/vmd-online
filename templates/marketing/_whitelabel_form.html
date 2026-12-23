@@ -9,7 +9,7 @@
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body p-3 p-sm-4 bg-white">
-        <form method="post" action="{% url 'consultation_submit' %}" class="d-grid gap-2">
+        <form method="post" action="{% url 'book_consultation' %}" class="d-grid gap-2">
           {% csrf_token %}
           <input type="hidden" name="buyer_track" value="AGENCY_PARTNER" />
           <input type="hidden" name="source_page" value="{{ request.path }}" />
