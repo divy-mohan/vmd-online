@@ -3,44 +3,68 @@
     <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
       <div class="modal-header text-white border-0 py-3 px-4" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 100%);">
         <div>
-          <h2 class="modal-title h6 fw-bold mb-0" id="wlModalTitle">Become a White-Label Partner</h2>
+          <h2 class="modal-title h6 fw-bold mb-0" id="wlModalTitle"><i class="bi bi-shield-check text-warning me-1"></i>Become a White-Label Partner</h2>
           <div class="small" style="opacity:0.82;font-size:0.78rem;">Your Brand. Our Technology.</div>
         </div>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body p-3 p-sm-4 bg-white">
-        <form method="post" action="{% url 'book_consultation' %}" class="d-grid gap-2">
+        <form id="wlPartnerForm" method="post" action="{% url 'book_consultation' %}" class="d-grid gap-2" autocomplete="on">
           {% csrf_token %}
           <input type="hidden" name="buyer_track" value="AGENCY_PARTNER" />
           <input type="hidden" name="source_page" value="{{ request.path }}" />
           <input type="hidden" name="country_iso" value="IN" />
+          <input type="hidden" id="wlIdempotencyKey" name="idempotency_key" value="" />
           <div>
-            <label class="form-label small fw-semibold mb-1" for="wlName">Your Name *</label>
-            <input type="text" id="wlName" name="full_name" class="form-control form-control-sm rounded-3" placeholder="e.g. Rahul Sharma" required />
+            <label class="form-label small fw-semibold mb-1" for="wlName"><i class="bi bi-person text-primary me-1"></i>Your Name *</label>
+            <input type="text" id="wlName" name="full_name" class="form-control form-control-sm rounded-3" placeholder="e.g. Rahul Sharma" minlength="2" maxlength="100" pattern="[A-Za-z\s.\-']{2,100}" required />
           </div>
           <div>
-            <label class="form-label small fw-semibold mb-1" for="wlAgency">Agency / Firm Name *</label>
-            <input type="text" id="wlAgency" name="company_name" class="form-control form-control-sm rounded-3" placeholder="e.g. PixelGrowth Digital" required />
+            <label class="form-label small fw-semibold mb-1" for="wlAgency"><i class="bi bi-building text-primary me-1"></i>Agency / Firm Name *</label>
+            <input type="text" id="wlAgency" name="company_name" class="form-control form-control-sm rounded-3" placeholder="e.g. PixelGrowth Digital" minlength="2" maxlength="120" required />
           </div>
           <div class="row g-2">
             <div class="col-12 col-sm-6">
-              <label class="form-label small fw-semibold mb-1" for="wlPhone">WhatsApp / Phone *</label>
-              <input type="tel" id="wlPhone" name="phone" class="form-control form-control-sm rounded-3" placeholder="+91 98XXXXXXXX" required />
+              <label class="form-label small fw-semibold mb-1" for="wlPhone"><i class="bi bi-whatsapp text-success me-1"></i>WhatsApp / Phone *</label>
+              <input type="tel" id="wlPhone" name="phone" class="form-control form-control-sm rounded-3" placeholder="+91 98XXXXXXXX" minlength="8" maxlength="20" pattern="[0-9+\-\s()]{8,20}" required />
             </div>
             <div class="col-12 col-sm-6">
-              <label class="form-label small fw-semibold mb-1" for="wlEmail">Email *</label>
-              <input type="email" id="wlEmail" name="email" class="form-control form-control-sm rounded-3" placeholder="you@agency.com" required />
+              <label class="form-label small fw-semibold mb-1" for="wlEmail"><i class="bi bi-envelope text-primary me-1"></i>Email *</label>
+              <input type="email" id="wlEmail" name="email" class="form-control form-control-sm rounded-3" placeholder="you@agency.com" maxlength="120" required />
             </div>
           </div>
           <div>
-            <label class="form-label small fw-semibold mb-1" for="wlNotes">What do you want to outsource?</label>
-            <textarea id="wlNotes" name="project_summary" rows="2" class="form-control form-control-sm rounded-3" placeholder="Websites, SaaS, E-Commerce, WhatsApp API, Meta Ads..."></textarea>
+            <label class="form-label small fw-semibold mb-1" for="wlNotes"><i class="bi bi-chat-left-text text-primary me-1"></i>What do you want to outsource?</label>
+            <textarea id="wlNotes" name="project_summary" rows="2" maxlength="500" class="form-control form-control-sm rounded-3" placeholder="Websites, SaaS, E-Commerce, WhatsApp API, Meta Ads..."></textarea>
           </div>
-          <button type="submit" class="btn btn-primary btn-sm rounded-pill fw-bold py-2 mt-1 w-100">
-            Submit Partnership Request <i class="bi bi-arrow-right ms-1"></i>
+          <button type="submit" id="wlSubmitBtn" class="btn btn-primary btn-sm rounded-pill fw-bold py-2 mt-1 w-100">
+            <span id="wlBtnText">Submit Partnership Request <i class="bi bi-arrow-right ms-1"></i></span>
+            <span id="wlBtnSpinner" class="d-none"><span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Submitting...</span>
           </button>
         </form>
       </div>
     </div>
   </div>
 </div>
+<script>
+  (function () {
+    const form = document.getElementById('wlPartnerForm');
+    const keyInput = document.getElementById('wlIdempotencyKey');
+    const btn = document.getElementById('wlSubmitBtn');
+    const btnText = document.getElementById('wlBtnText');
+    const btnSpin = document.getElementById('wlBtnSpinner');
+    if (!form) return;
+    if (keyInput && !keyInput.value && window.crypto && crypto.randomUUID) {
+      keyInput.value = crypto.randomUUID();
+    }
+    let submitted = false;
+    form.addEventListener('submit', function (e) {
+      if (submitted) { e.preventDefault(); return; }
+      if (!form.checkValidity()) { return; }
+      submitted = true;
+      btn.disabled = true;
+      btnText.classList.add('d-none');
+      btnSpin.classList.remove('d-none');
+    });
+  })();
+</script>
