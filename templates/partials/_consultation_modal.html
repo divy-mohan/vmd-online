@@ -55,7 +55,7 @@
         </div>
 
         <!-- Right Interactive Submission Form -->
-        <div class="col-lg-7 bg-white p-4 p-md-5 position-relative">
+        <div class="col-lg-7 bg-white p-3 p-md-4 position-relative">
           <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close modal"></button>
 
           <div class="d-none text-center py-4" data-vmd-form-success>
@@ -76,55 +76,41 @@
 
             <div class="alert alert-danger d-none small" role="alert" data-vmd-form-errors></div>
 
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold" for="{{ consultation_form.full_name.id_for_label }}">Full Name *</label>
+            <div class="row g-2">
+              <div class="col-12 col-sm-6">
+                <label class="form-label small fw-semibold mb-1" for="{{ consultation_form.full_name.id_for_label }}">Full Name *</label>
                 {{ consultation_form.full_name }}
               </div>
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold" for="{{ consultation_form.company_name.id_for_label }}">Company / Agency</label>
+              <div class="col-12 col-sm-6">
+                <label class="form-label small fw-semibold mb-1" for="{{ consultation_form.company_name.id_for_label }}">Company / Agency</label>
                 {{ consultation_form.company_name }}
               </div>
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold" for="{{ consultation_form.email.id_for_label }}">Work Email *</label>
+              <div class="col-12 col-sm-6">
+                <label class="form-label small fw-semibold mb-1" for="{{ consultation_form.email.id_for_label }}">Work Email *</label>
                 {{ consultation_form.email }}
               </div>
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold" for="{{ consultation_form.country_interest.id_for_label }}">Target Market</label>
+              <div class="col-12 col-sm-6">
+                <label class="form-label small fw-semibold mb-1" for="{{ consultation_form.country_interest.id_for_label }}">Country *</label>
                 {{ consultation_form.country_interest }}
               </div>
-              <div class="col-md-5">
-                <label class="form-label small fw-semibold" for="{{ consultation_form.country_dial_code.id_for_label }}">Dial Code</label>
+              <div class="col-5 col-sm-4">
+                <label class="form-label small fw-semibold mb-1" for="{{ consultation_form.country_dial_code.id_for_label }}">Dial Code</label>
                 {{ consultation_form.country_dial_code }}
               </div>
-              <div class="col-md-7">
-                <label class="form-label small fw-semibold" for="{{ consultation_form.phone_number.id_for_label }}">Phone / WhatsApp Number *</label>
+              <div class="col-7 col-sm-8">
+                <label class="form-label small fw-semibold mb-1" for="{{ consultation_form.phone_number.id_for_label }}">Phone / WhatsApp *</label>
                 {{ consultation_form.phone_number }}
               </div>
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold" for="{{ consultation_form.buyer_track.id_for_label }}">Your Profile</label>
-                {{ consultation_form.buyer_track }}
-              </div>
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold" for="{{ consultation_form.budget_band.id_for_label }}">Estimated Scope Band</label>
-                {{ consultation_form.budget_band }}
-              </div>
               <div class="col-12">
-                <span class="form-label d-block small fw-semibold mb-1">Divisions / Services Needed</span>
-                <div class="vmd-checkbox-grid">
-                  {{ consultation_form.services_interested }}
-                </div>
-              </div>
-              <div class="col-12">
-                <label class="form-label small fw-semibold" for="{{ consultation_form.message.id_for_label }}">Project Goals or Partnership Details *</label>
+                <label class="form-label small fw-semibold mb-1" for="{{ consultation_form.message.id_for_label }}">Project Goals *</label>
                 {{ consultation_form.message }}
               </div>
-              <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 pt-2">
-                <button type="submit" class="vmd-btn vmd-btn-warm">
-                  <i class="bi bi-send-check" aria-hidden="true"></i> Send Consultation Brief
+              <div class="col-12 d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-2 pt-2">
+                <button type="submit" class="btn btn-warning text-dark fw-bold rounded-pill px-4 py-2">
+                  <i class="bi bi-send-check me-1" aria-hidden="true"></i> Send Consultation Brief
                 </button>
-                <a href="{% url 'book_consultation' %}" class="small text-muted text-decoration-underline">
-                  Open full-page form instead
+                <a href="{% url 'book_consultation' %}" class="small text-muted text-decoration-underline text-center">
+                  Full-page form
                 </a>
               </div>
             </div>
@@ -134,3 +120,35 @@
     </div>
   </div>
 </div>
+<script>
+  (function () {
+    const modal = document.getElementById('vmdConsultationModal');
+    if (!modal) return;
+    const countrySel = modal.querySelector('select[name="country_interest"]');
+    const dialSel = modal.querySelector('select[name="country_dial_code"]');
+    const dialMap = { AE: '+971', US: '+1', IN: '+91', GB: '+44', SA: '+966', AU: '+61', CA: '+1', SG: '+65', GLOBAL: '' };
+    function addBlankOption(sel, label) {
+      if (!sel || sel.querySelector('option[value=""]')) return;
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = label;
+      sel.insertBefore(opt, sel.firstChild);
+    }
+    addBlankOption(countrySel, 'Select Country');
+    addBlankOption(dialSel, 'Code');
+    if (countrySel) countrySel.value = '';
+    if (dialSel) dialSel.value = '';
+    if (countrySel && dialSel) {
+      countrySel.addEventListener('change', function () {
+        const code = dialMap[countrySel.value] || '';
+        if (!code) { dialSel.value = ''; return; }
+        for (const opt of dialSel.options) {
+          if (opt.value.includes(code) || opt.textContent.includes(code)) {
+            dialSel.value = opt.value;
+            break;
+          }
+        }
+      });
+    }
+  })();
+</script>
