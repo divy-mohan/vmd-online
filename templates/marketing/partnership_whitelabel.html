@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block extra_head %}
 <title>White-Label Agency Partner | Grow Your Agency Without an In-House Dev Team — VMD</title>
 <meta name="description" content="Partner with Vedmata Web Designing (VMD) to deliver websites, e-commerce, custom software, SaaS, Meta Ads, WhatsApp Business API, and creative design under your own brand." />
@@ -8,6 +9,12 @@
 <meta property="og:title" content="Grow Your Agency Without Building an In-House Development Team | VMD" />
 <meta property="og:description" content="Your Brand. Your Clients. Our Technology. Confidential white-label delivery for agencies, consultants, and marketing firms." />
 <meta property="og:url" content="https://vmdonline.in/partnerships/white-label/" />
+<meta property="og:image" content="https://vmdonline.in{% static 'img/IITian-Led-Digital-Partnership-Banner.png' %}" />
+<meta property="og:image:alt" content="Vedmata Web Designing — White-Label Digital Partnership Banner" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Grow Your Agency Without Building an In-House Development Team | VMD" />
+<meta name="twitter:description" content="Your Brand. Your Clients. Our Technology. Confidential white-label delivery under your brand." />
+<meta name="twitter:image" content="https://vmdonline.in{% static 'img/IITian-Led-Digital-Partnership-Banner.png' %}" />
 {% endblock %}
 
 {% block content %}
@@ -27,6 +34,11 @@
 
 <section class="vmd-section">
   <div class="container">
+    <!-- Partnership Banner (Flipkart-style aspect-ratio preserved on mobile & desktop) -->
+    <div class="rounded-4 overflow-hidden shadow-sm border mb-4 bg-white">
+      <img src="{% static 'img/IITian-Led-Digital-Partnership-Banner.png' %}" alt="Vedmata Web Designing — White-Label Digital Partnership" class="w-100 h-auto d-block" loading="eager" />
+    </div>
+
     <!-- Stronger Technical Team -->
     <div class="rounded-4 p-4 p-sm-5 bg-light border mb-5">
       <h2 class="h4 fw-bold mb-2">Your Agency Deserves a Stronger Technical Team</h2>
