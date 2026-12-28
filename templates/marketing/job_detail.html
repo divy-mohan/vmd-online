@@ -1,4 +1,40 @@
 {% extends "base.html" %}
+{% block extra_head %}
+<title>{{ job.title }} ({{ job.work_mode }}) — Careers | Vedmata Web Designing (VMD)</title>
+<meta name="description" content="{{ job.title }} at Vedmata Web Designing (VMD) — {{ job.location }}, {{ job.work_mode }}, {{ job.salary_display }}. Apply online." />
+<link rel="canonical" href="https://vmdonline.in/careers/{{ job.slug }}/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "JobPosting",
+  "title": "{{ job.title|escapejs }}",
+  "description": "{{ job.short_summary|default:job.title|escapejs }}",
+  "datePosted": "{{ job.created_at|date:'Y-m-d' }}",
+  "employmentType": "FULL_TIME",
+  "hiringOrganization": {
+    "@type": "Organization",
+    "name": "Vedmata Web Designing (VMD)",
+    "sameAs": "https://vmdonline.in/"
+  },
+  "jobLocationType": "TELECOMMUTE",
+  "applicantLocationRequirements": {
+    "@type": "Country",
+    "name": "IN"
+  },
+  "baseSalary": {
+    "@type": "MonetaryAmount",
+    "currency": "INR",
+    "value": {
+      "@type": "QuantitativeValue",
+      "value": 30000,
+      "unitText": "MONTH"
+    }
+  },
+  "url": "https://vmdonline.in/careers/{{ job.slug }}/"
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <section class="vmd-hero">
   <div class="container">
