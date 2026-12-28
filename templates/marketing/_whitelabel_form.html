@@ -65,6 +65,15 @@
     if (keyInput && !keyInput.value && window.crypto && crypto.randomUUID) {
       keyInput.value = crypto.randomUUID();
     }
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('apply') === '1' || window.location.hash === '#apply') {
+      document.addEventListener('DOMContentLoaded', function () {
+        const modalEl = document.getElementById('wlPartnerModal');
+        if (modalEl && window.bootstrap) {
+          new bootstrap.Modal(modalEl).show();
+        }
+      });
+    }
     let submitted = false;
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
