@@ -89,6 +89,9 @@
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
         const data = await res.json();
         if (res.ok && data.ok) {
+          if (typeof window.fbq === 'function') {
+            window.fbq('track', 'Lead', { content_name: 'VMD White-Label Partner' });
+          }
           form.classList.add('d-none');
           document.getElementById('wlSuccessBox').classList.remove('d-none');
         } else {
